@@ -80,3 +80,12 @@ pub(super) fn push_target(dir: &Path, full_name: &str) -> Result<String> {
     }
     Ok(name)
 }
+
+pub(super) fn fetch_target(dir: &Path, full_name: &str) -> Result<String> {
+    let branch = git(dir, &["branch", "--show-current"])?;
+    let name = config(dir, &format!("branch.{branch}.remote"))?.unwrap_or_else(|| "origin".into());
+    if !matches_remote(dir, &name, full_name, false) {
+        return Err(format!("E:errNotClone|{full_name}"));
+    }
+    Ok(name)
+}

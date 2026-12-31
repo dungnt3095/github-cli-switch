@@ -21,5 +21,19 @@
   "errHeadChanged": "Commit cuối đã thay đổi. Bật lại chế độ sửa rồi thử lại.",
   "errNewSensitive": "Có file nhạy cảm chưa được xác nhận: {0}. Hãy mở lại hộp tạo repo để kiểm tra.",
   "errNotClone": "Thư mục này không phải thư mục gốc của bản clone {0}.",
-  "errPushTarget": "Đích push không khớp với {0}. Hãy kiểm tra cấu hình remote của Git."
+  "errPushTarget": "Đích push không khớp với {0}. Hãy kiểm tra cấu hình remote của Git.",
+  "errBadConfig": "Giá trị không hợp lệ cho {0}",
+  "errKeyName": "Tên khoá không hợp lệ: {0}",
+  "errKeyExists": "Đã có khoá tên {0}",
+  "errBadRepo": "Tên repo không hợp lệ",
+  "errConfirmName": "Tên gõ lại không khớp",
+  "errEnvName": "Tên environment không hợp lệ: {0}",
+  "errValueName": "Tên không hợp lệ: {0} (chữ, số, gạch dưới; không bắt đầu bằng số hoặc GITHUB_)",
+  "errNeedScope": "Token chưa có quyền {0}. Bấm \"Cấp quyền\" trong Vùng nguy hiểm.",
+  "errProtectionChanged": "Quy tắc bảo vệ đã thay đổi. Kiểm tra lại trước khi lưu.",
+  "errSwitchRule": "Kiểm tra tài khoản và hồ sơ Git của {0} trong luật tự chuyển.",
+  "errNoPush": "Tài khoản chỉ có quyền đọc hoặc repo đã lưu trữ. Bạn vẫn có thể commit trên máy.",
+  "errPushChanged": "Nhánh hoặc commit đã thay đổi. Kiểm tra lại nhánh và HEAD trước khi push.",
+  "errGitTransport": "Không xác minh được kết nối HTTPS duy nhất tới {0}. Kiểm tra URL remote và các luật đổi URL.",
+  "errPushTracking": "Push thành công nhưng chưa đặt được nhánh theo dõi."
 }

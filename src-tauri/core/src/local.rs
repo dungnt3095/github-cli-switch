@@ -27,13 +27,27 @@ pub fn check_clone(dir: &Path, full_name: &str) -> Result<()> {
 }
 
 pub(crate) fn checked_push_target(dir: &Path, full_name: &str) -> Result<String> {
+    check_root(dir, full_name)?;
+    if !remote::is_clone_of(dir, full_name)? {
+        return Err(format!("E:errNotClone|{full_name}"));
+    }
+    remote::push_target(dir, full_name)
+}
+
+pub(crate) fn checked_fetch_target(dir: &Path, full_name: &str) -> Result<String> {
+    check_root(dir, full_name)?;
+    remote::fetch_target(dir, full_name)
+}
+
+fn check_root(dir: &Path, full_name: &str) -> Result<()> {
+    crate::repo_admin::check_repo(full_name)?;
     let bad = || format!("E:errNotClone|{full_name}");
     let dir = dunce::canonicalize(dir).map_err(|_| bad())?;
     let top = git(&dir, &["rev-parse", "--show-toplevel"]).map_err(|_| bad())?;
-    if dunce::canonicalize(top).map_err(|_| bad())? != dir || !remote::is_clone_of(&dir, full_name)? {
+    if dunce::canonicalize(top).map_err(|_| bad())? != dir {
         return Err(bad());
     }
-    remote::push_target(&dir, full_name)
+    Ok(())
 }
 
 /// Chỉ cho xoá thư mục gốc của đúng repo đó, và không bao giờ là HOME, ổ đĩa hay thư mục chứa HOME.

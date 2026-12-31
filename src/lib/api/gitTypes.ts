@@ -13,6 +13,7 @@ export type WorkStatus = {
   remoteBranches: string[];
   author: Profile;
 };
+export type PushPlan = { branch: string; head: string; destination: string; protected: boolean };
 export type Commit = {
   hash: string;
   parents: string[];
@@ -27,7 +28,7 @@ export type Refs = {
   stashes: { index: number; message: string }[];
   remotes: { name: string; url: string }[];
 };
-export type GhKind = 'pulls' | 'issues' | 'actions' | 'releases';
+export type GhKind = 'pulls' | 'issues' | 'actions' | 'releases' | 'myPulls' | 'myIssues';
 export type GhStep = { name: string; status: string; conclusion: string };
 export type GhJob = GhStep & { steps: GhStep[] };
 export type GhItem = { id: number; title: string; meta: string; state: string; date: string; url: string };

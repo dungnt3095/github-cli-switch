@@ -81,7 +81,7 @@ export function RepoHeader({ repo, folder, work, actions, onWeb }: Props) {
             onClick={() => actions.onVscode(folder)}
           >
             <Code />
-            <Text as="span" className="max-[1150px]:hidden">
+            <Text as="span" className="max-[1400px]:hidden">
               {t('vscode')}
             </Text>
           </Button>
@@ -93,7 +93,7 @@ export function RepoHeader({ repo, folder, work, actions, onWeb }: Props) {
             onClick={() => actions.onShell(folder)}
           >
             <SquareTerminal />
-            <Text as="span" className="max-[1150px]:hidden">
+            <Text as="span" className="max-[1400px]:hidden">
               {t('terminal')}
             </Text>
           </Button>
@@ -101,7 +101,7 @@ export function RepoHeader({ repo, folder, work, actions, onWeb }: Props) {
       )}
       <Button variant="outline" size="sm" title={t('openOnGithub')} onClick={onWeb}>
         <ExternalLink />
-        <Text as="span" className="max-[1150px]:hidden">
+        <Text as="span" className="max-[1400px]:hidden">
           {t('openOnGithub')}
         </Text>
       </Button>

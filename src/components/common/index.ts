@@ -11,6 +11,7 @@ export { Image } from './Image';
 export { PlainButton } from './PlainButton';
 export { Select } from './Select';
 export { SplitPane } from './SplitPane';
+export { Switch } from './Switch';
 export { Splitter } from './Splitter';
 export { Heading, Text } from './Text';
 export { TextArea } from './TextArea';

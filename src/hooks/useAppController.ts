@@ -3,9 +3,12 @@ import type { FolderActions } from '@/components/repo/actions';
 import { api } from '@/lib/api';
 import { openShell } from '@/lib/terminal/shell';
 import { useAccounts } from './useAccounts';
+import { useAutoFetch } from './useAutoFetch';
+import { useAutoSwitch } from './useAutoSwitch';
 import { useClone } from './useClone';
 import { useCreateRepo } from './useCreateRepo';
 import { useFolder } from './useFolder';
+import { useIdentity } from './useIdentity';
 import { useNotify } from './useNotify';
 import { useRemove } from './useRemove';
 import { useRunner } from './useRunner';
@@ -19,7 +22,14 @@ export function useAppController() {
   const accounts = useAccounts(fail);
   const { state, selected, active, repo } = accounts;
   const { folder, choose, refresh } = useFolder(repo?.fullName ?? null, fail);
-  const work = useWorkTree(folder, repo?.fullName ?? null, fail);
+  const switching = useAutoSwitch(folder, accounts, fail);
+  const work = useWorkTree(
+    switching ? null : folder,
+    repo?.fullName ?? null,
+    fail,
+    !switching && repo?.canPush && !repo.archived ? selected : null,
+  );
+  useAutoFetch(work, selected);
   const { view, change } = useView(repo?.fullName ?? null);
   const runner = useRunner({ fail, reload: accounts.reload, load: accounts.load });
   const clone = useClone(fail, refresh);
@@ -30,6 +40,8 @@ export function useAppController() {
   const profile = selected ? state?.profiles[selected] : undefined;
   const otherAccount: [string, string] | null =
     selected && active && selected !== active ? [selected, active] : null;
+
+  const identity = useIdentity({ accounts, fail, onEdit: () => setDialog('settings') });
 
   const actions: FolderActions = {
     onOpen: (dir) => api.openFolder(dir).catch(fail),
@@ -50,12 +62,14 @@ export function useAppController() {
     dialog,
     fail,
     folder,
+    ...identity,
     otherAccount,
     profile,
     remove,
     repo,
     runner,
     selected,
+    switching,
     setDialog,
     state,
     view,

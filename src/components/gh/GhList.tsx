@@ -11,6 +11,8 @@ const titles = {
   issues: 'navIssues',
   actions: 'navActions',
   releases: 'navReleases',
+  myPulls: 'myPullsTitle',
+  myIssues: 'myIssuesTitle',
 } as const;
 
 export function GhList({ kind, repo, login }: { kind: GhKind; repo: string; login: string }) {

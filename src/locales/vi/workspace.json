@@ -1,0 +1,15 @@
+{
+  "workspaceTitle": "Không gian làm việc",
+  "navRepos": "Repositories",
+  "navSnippets": "Snippets",
+  "myPullsTitle": "Pull request đang mở của tôi",
+  "myIssuesTitle": "Issue đang mở của tôi",
+  "snippetsNote": "Lệnh hay đoạn chữ hay dùng, chỉ lưu trên máy này.",
+  "snippetName": "Tên",
+  "snippetText": "Nội dung",
+  "addSnippet": "Thêm snippet",
+  "noSnippets": "Chưa có snippet nào.",
+  "copySnippet": "Copy",
+  "removeSnippetTitle": "Xoá snippet {0}?",
+  "removeSnippetText": "Không lấy lại được."
+}

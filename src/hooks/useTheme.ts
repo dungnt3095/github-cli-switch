@@ -1,12 +1,8 @@
-import { useState } from 'react';
-import { applyTheme, readTheme } from '@/lib/theme';
+import { useSyncExternalStore } from 'react';
+import { applyTheme, themeStore } from '@/lib/theme';
 
 export function useTheme() {
-  const [theme, setTheme] = useState(readTheme);
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    setTheme(next);
-  };
+  const theme = useSyncExternalStore(themeStore.subscribe, themeStore.get);
+  const toggle = () => applyTheme(theme === 'dark' ? 'light' : 'dark');
   return { theme, toggle };
 }

@@ -1,0 +1,15 @@
+{
+  "workspaceTitle": "Workspace",
+  "navRepos": "Repositories",
+  "navSnippets": "Snippets",
+  "myPullsTitle": "My open pull requests",
+  "myIssuesTitle": "My open issues",
+  "snippetsNote": "Commands or text you reuse, stored on this computer only.",
+  "snippetName": "Name",
+  "snippetText": "Content",
+  "addSnippet": "Add snippet",
+  "noSnippets": "No snippets yet.",
+  "copySnippet": "Copy",
+  "removeSnippetTitle": "Delete snippet {0}?",
+  "removeSnippetText": "This cannot be recovered."
+}

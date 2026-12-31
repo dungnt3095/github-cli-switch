@@ -21,5 +21,4 @@ export const kindColors: Record<string, string> = {
   R: 'bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300',
 };
 
-export type GitTab =
-  'code' | 'changes' | 'history' | 'terminal' | 'notes' | 'branches' | 'stash' | 'tags' | 'remote';
+export type GitTab = 'code' | 'changes' | 'history' | 'branches' | 'stash' | 'tags' | 'remote';

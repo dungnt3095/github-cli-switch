@@ -16,6 +16,9 @@
 - **Lệnh gh:** danh sách lệnh kèm mô tả, điền sẵn repo đang chọn, chạy ngay trong app.
 - **Terminal tích hợp:** Git Bash / shell ngay trong thư mục của repo, kéo chỉnh được chiều cao.
 - **Tự cập nhật:** khi mở app, nếu có bản mới thì phải cập nhật rồi mới dùng tiếp. Bản `.deb` và Windows cài ngay trong app; bản khác mở trang tải.
+- **Khung làm việc:** PR và issue đang mở của bạn trên mọi repo, Snippets, luật tự chuyển tài khoản theo thư mục, trang tài khoản (xác thực, khoá, tổ chức).
+- **Cài đặt:** danh tính theo tài khoản, sửa git config toàn cục, quản lý khoá SSH, chọn thao tác mặc định (pull rebase, stash khi chuyển nhánh, hỏi trước khi push, tự fetch), giao diện và phiên bản công cụ.
+- **Quản lý repo (theo đúng quyền GitHub):** thông tin chung và chế độ hiển thị, người cộng tác, bảo vệ nhánh, environments và lịch sử triển khai, secrets/variables, deploy keys, webhooks, Actions, Pages, bảo mật, chuyển chủ và xoá repo; danh tính và remote của bản clone.
 - **Hai ngôn ngữ:** Tiếng Việt và English.
 
 ## Cài đặt

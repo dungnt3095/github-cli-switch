@@ -56,7 +56,29 @@ fn parse(kind: &str, repo: &str, json: &str) -> Result<Vec<Item>> {
     Ok(values.iter().map(|v| item(kind, repo, v)).collect())
 }
 
+/// PR hoặc issue đang mở có liên quan đến tài khoản, trên mọi repo.
+fn mine(kind: &str, login: &str) -> Result<Vec<Item>> {
+    let command = if kind == "myPulls" { "prs" } else { "issues" };
+    let fields = "number,title,state,author,updatedAt,url,repository";
+    let args = ["search", command, "--involves", "@me", "--state", "open", "-L", "50", "--json", fields];
+    parse_mine(&run("gh", &args, Some(&accounts::token_for(login)?))?)
+}
+
+fn parse_mine(json: &str) -> Result<Vec<Item>> {
+    let values: Vec<Value> = serde_json::from_str(json).map_err(|e| e.to_string())?;
+    let with_repo = |v: &Value| {
+        let mut found = item("pulls", "", v);
+        let repo = v["repository"]["nameWithOwner"].as_str().unwrap_or_default();
+        found.meta = format!("{repo} {}", found.meta);
+        found
+    };
+    Ok(values.iter().map(with_repo).collect())
+}
+
 pub fn list(kind: &str, repo: &str, login: &str) -> Result<Vec<Item>> {
+    if matches!(kind, "myPulls" | "myIssues") {
+        return mine(kind, login);
+    }
     let (command, fields) = match kind {
         "pulls" => ("pr", "number,title,state,author,updatedAt,url"),
         "issues" => ("issue", "number,title,state,author,updatedAt,url"),
@@ -71,6 +93,13 @@ pub fn list(kind: &str, repo: &str, login: &str) -> Result<Vec<Item>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn names_the_repo_in_cross_repo_results() {
+        let json = r#"[{"number":3,"title":"t","state":"open","author":{"login":"an"},
+            "repository":{"nameWithOwner":"a/b"}}]"#;
+        assert_eq!(parse_mine(json).unwrap()[0].meta, "a/b #3 · an");
+    }
 
     #[test]
     fn normalizes_each_kind() {

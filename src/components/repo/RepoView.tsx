@@ -4,6 +4,7 @@ import { CommandList } from '@/components/commands/CommandList';
 import { EmptyState } from '@/components/commands/EmptyState';
 import { GhList } from '@/components/gh/GhList';
 import { GitView } from '@/components/git/GitView';
+import { RepoAdmin } from '@/components/repo-admin/RepoAdmin';
 import type { Ask } from '@/components/git/types';
 import type { Command } from '@/hooks/useRunner';
 import type { View } from '@/hooks/useView';
@@ -13,6 +14,7 @@ import { api, type Profile, type Repo } from '@/lib/api';
 import type { FolderActions } from './actions';
 import { NotCloned } from './NotCloned';
 import { RepoHeader } from './RepoHeader';
+import { RepoTabs } from './RepoTabs';
 
 type Props = {
   repo: Repo | null;
@@ -26,6 +28,8 @@ type Props = {
   actions: FolderActions;
   onRun: (command: Command) => void;
   onCopy: (text: string) => void;
+  onPatch: (repo: Repo) => void;
+  onGone: () => void;
   ask: Ask;
   fail: (error: unknown) => void;
 };
@@ -61,7 +65,25 @@ export function RepoView({ repo, folder, work, view, onView, login, ...props }: 
         </Box>
       );
     }
-    if (section !== 'git')
+    if (section === 'repo')
+      return (
+        login && (
+          <RepoAdmin
+            key={login}
+            repo={repo}
+            login={login}
+            folder={folder}
+            profile={props.profile}
+            active={!props.otherAccount}
+            onPatch={props.onPatch}
+            onGone={props.onGone}
+            onRun={props.onRun}
+            ask={props.ask}
+            fail={props.fail}
+          />
+        )
+      );
+    if (section === 'pulls' || section === 'issues' || section === 'actions' || section === 'releases')
       return login && <GhList key={section} kind={section} repo={repo.fullName} login={login} />;
     if (!folder) return <NotCloned actions={props.actions} />;
     return (
@@ -93,6 +115,7 @@ export function RepoView({ repo, folder, work, view, onView, login, ...props }: 
         actions={props.actions}
         onWeb={() => api.open(repo.url).catch(props.fail)}
       />
+      <RepoTabs view={view} work={work} onView={onView} />
       {content()}
     </>
   );

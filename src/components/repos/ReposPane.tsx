@@ -38,7 +38,7 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
   ];
 
   return (
-    <Col as="section" className="min-h-0 flex-[3] border-t pt-1.5">
+    <Col as="section" className="min-h-0 flex-[3]">
       <Row justify="between" gap={2}>
         <Row as="h2" gap={1.5} className="min-w-0 font-bold">
           <BookMarked className="size-4 shrink-0" />

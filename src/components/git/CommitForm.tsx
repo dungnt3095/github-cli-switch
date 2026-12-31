@@ -72,7 +72,7 @@ export function CommitForm({ work, status, login, profile, last }: Props) {
           type="button"
           size="sm"
           variant="outline"
-          disabled={form.disabled || amend}
+          disabled={form.disabled || amend || !work.canPush}
           onClick={form.commitAndPush}
         >
           {t('commitAndPush')}

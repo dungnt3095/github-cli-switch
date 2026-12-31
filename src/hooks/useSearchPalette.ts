@@ -25,8 +25,11 @@ export function useSearchPalette({ repos, work, onRepo, onView, onClose }: Optio
   ];
   const pick = (hit: Hit) => {
     const repo = repos.find((r) => r.fullName === hit.id);
-    if (hit.kind === 'repo' && repo) onRepo(repo);
-    else if (hit.kind === 'branch') onView({ section: 'git', tab: 'history', revision: hit.id });
+    if (hit.kind === 'repo' && repo) {
+      onRepo(repo);
+      // Đang ở trang không hiện repo (Cài đặt, Snippets...) thì quay về.
+      onView({ section: 'git' });
+    } else if (hit.kind === 'branch') onView({ section: 'git', tab: 'history', revision: hit.id });
     else
       onView({ section: 'git', tab: 'history', revision: '', selection: { type: 'commit', hash: hit.id } });
     onClose();

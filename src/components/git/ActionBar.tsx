@@ -31,7 +31,7 @@ export function ActionBar(props: Props) {
           id="push"
           variant="outline"
           size="sm"
-          disabled={busy}
+          disabled={busy || !work.canPush || status.head === '(initial)'}
           onClick={() => actions.sync('push', t('pushed'))}
         >
           <ArrowUp />
@@ -71,12 +71,22 @@ export function ActionBar(props: Props) {
               </Text>
             </Row>
           )}
-          <Button id="sync" size="sm" disabled={busy} onClick={actions.syncAll}>
+          <Button
+            id="sync"
+            size="sm"
+            disabled={busy || !work.canPush || status.head === '(initial)'}
+            onClick={actions.syncAll}
+          >
             <RefreshCw />
             {t('syncAll')}
           </Button>
         </Row>
       </Row>
+      {!work.canPush && (
+        <Text size="xs" tone="muted">
+          {t(status.branch === '(detached)' ? 'errPushChanged' : 'errNoPush')}
+        </Text>
+      )}
       {name !== null && (
         <Row as="form" onSubmit={submit} gap={2} className="mt-1.5">
           <Input

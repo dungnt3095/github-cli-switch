@@ -35,7 +35,7 @@ fn merges_cleanly_and_aborts_on_conflict() {
     assert_eq!(std::fs::read_to_string(dir.join("a.txt")).unwrap(), "resolved by hand");
     git(&dir, &["merge", "--abort"]).unwrap();
     assert!(git(&dir, &["rebase", "clash"]).is_err());
-    assert_eq!(sync(&dir, "acme/web", "rebase", None).unwrap_err(), "E:errRebaseInProgress");
+    assert_eq!(sync(&dir, "acme/web", "rebase", "test", None).unwrap_err(), "E:errRebaseInProgress");
     assert!(dir.join(".git/rebase-merge").is_dir());
     std::fs::remove_dir_all(dir).unwrap();
 }

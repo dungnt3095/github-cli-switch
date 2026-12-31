@@ -9,10 +9,10 @@ export function useAccounts(fail: Fail) {
   const selectedRef = useRef<string | null>(null);
   const repos = useRepos();
 
-  const select = async (login: string | null) => {
+  const select = async (login: string | null, keep?: string) => {
     selectedRef.current = login;
     setSelected(login);
-    await repos.show(login);
+    await repos.show(login, keep);
   };
 
   const load = async () => {

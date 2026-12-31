@@ -3,7 +3,9 @@
 
 mod commands;
 
-use commands::{accounts, files, folders, history, login, notes, terminal, update, work};
+use commands::{
+    accounts, files, folders, history, login, notes, repo_admin, settings, terminal, update, work,
+};
 use tauri::Manager;
 
 fn main() {
@@ -69,10 +71,35 @@ fn main() {
             history::gh_jobs,
             work::work_commit,
             work::work_switch,
+            work::work_prepare_push,
             work::work_sync,
             work::work_merge,
             files::files_list,
             files::files_read,
+            repo_admin::admin_info,
+            repo_admin::admin_update,
+            repo_admin::admin_transfer,
+            repo_admin::admin_delete,
+            repo_admin::admin_people,
+            repo_admin::admin_invite,
+            repo_admin::admin_uninvite,
+            repo_admin::admin_environments,
+            repo_admin::admin_environment,
+            repo_admin::admin_values,
+            repo_admin::admin_value_set,
+            repo_admin::admin_value_delete,
+            repo_admin::admin_read,
+            repo_admin::admin_write,
+            repo_admin::admin_local,
+            settings::config_list,
+            settings::config_set,
+            settings::open_gitconfig,
+            settings::ssh_list,
+            settings::ssh_create,
+            settings::ssh_remove,
+            settings::tool_versions,
+            settings::account_info,
+            settings::set_credential_helper,
             notes::notes_list,
             notes::notes_read,
             notes::notes_save,

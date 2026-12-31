@@ -6,6 +6,7 @@ export type Repo = {
   private: boolean;
   fork: boolean;
   archived: boolean;
+  canPush: boolean;
   url: string;
 };
 export type State = { accounts: Account[]; git: Profile; profiles: Record<string, Profile> };

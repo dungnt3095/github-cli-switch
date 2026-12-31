@@ -13,20 +13,36 @@ export function useRepos() {
   const cache = useRef(new Map<string, Repo[]>());
   const current = useRef<string | null>(null);
 
-  const show = async (login: string | null) => {
+  const show = async (login: string | null, keep?: string) => {
     current.current = login;
-    setRepo(null);
+    if (!keep) setRepo(null);
+    const restore = (list: Repo[]) => {
+      if (keep && current.current === login) {
+        setRepo((now) => (now?.fullName === keep ? (list.find((r) => r.fullName === keep) ?? null) : now));
+      }
+    };
     const cached = login ? cache.current.get(login) : [];
     setRepos({ ...none, list: cached ?? [], loading: !cached });
-    if (cached || !login) return;
+    if (cached || !login) return restore(cached ?? []);
     try {
       const list = await api.repos(login);
       cache.current.set(login, list);
+      restore(list);
       if (current.current === login) setRepos({ ...none, list });
     } catch (error) {
+      restore([]);
       if (current.current === login) setRepos({ ...none, error: errorText(t, error) });
     }
   };
 
-  return { repos, repo, setRepo, show, clearCache: () => cache.current.clear() };
+  /** Sửa tại chỗ sau khi đổi cài đặt, để không phải tải lại và mất repo đang chọn. */
+  const patch = (next: Repo) => {
+    const swap = (list: Repo[]) =>
+      list.map((r) => (r.fullName === next.fullName ? { ...next, canPush: r.canPush } : r));
+    cache.current.forEach((list, login) => cache.current.set(login, swap(list)));
+    setRepo((now) => (now?.fullName === next.fullName ? { ...next, canPush: now.canPush } : now));
+    setRepos((now) => ({ ...now, list: swap(now.list) }));
+  };
+
+  return { repos, repo, setRepo, show, patch, clearCache: () => cache.current.clear() };
 }

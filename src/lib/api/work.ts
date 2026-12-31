@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { Change, Commit, GhItem, GhJob, GhKind, Refs, WorkStatus } from './gitTypes';
+import type { Change, Commit, GhItem, GhJob, GhKind, PushPlan, Refs, WorkStatus } from './gitTypes';
 
 export type SyncAction = 'fetch' | 'pull' | 'rebase' | 'push';
 export type StashAction = 'push' | 'pop' | 'apply' | 'drop';
@@ -16,8 +16,10 @@ export const workApi = {
   workSwitch: (dir: string, name: string, create: boolean) =>
     invoke<void>('work_switch', { dir, name, create }),
   workMerge: (dir: string, name: string) => invoke<void>('work_merge', { dir, name }),
-  workSync: (dir: string, fullName: string, action: SyncAction, login: string | null) =>
-    invoke<void>('work_sync', { dir, fullName, action, login }),
+  workPreparePush: (dir: string, fullName: string, login: string, branch: string) =>
+    invoke<PushPlan>('work_prepare_push', { dir, fullName, login, branch }),
+  workSync: (dir: string, fullName: string, action: SyncAction, login: string, plan?: PushPlan) =>
+    invoke<void>('work_sync', { dir, fullName, action, login, plan }),
   historyLog: (dir: string, revision: string) => invoke<Commit[]>('history_log', { dir, revision }),
   commitFiles: (dir: string, hash: string) => invoke<Change[]>('commit_files', { dir, hash }),
   commitDiff: (dir: string, hash: string, path: string) => invoke<string>('commit_diff', { dir, hash, path }),

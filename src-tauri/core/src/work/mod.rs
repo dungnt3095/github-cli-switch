@@ -1,13 +1,16 @@
 //! Làm việc với một bản clone: xem thay đổi, xem diff, commit.
 #[cfg(test)]
 mod merge_tests;
+mod push;
 mod status;
 mod sync;
 #[cfg(test)]
 mod tests;
+mod transport;
 
 use std::path::Path;
 
+pub use push::{prepare_push, PushPlan};
 pub use status::{status, Change, WorkStatus};
 pub use sync::{merge, switch_branch, sync};
 

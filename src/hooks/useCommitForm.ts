@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useI18n } from '@/i18n/useI18n';
 import { api, type Commit, type Profile, type WorkStatus } from '@/lib/api';
+import { pushWork } from '@/lib/confirmPush';
 import type { WorkTree } from './useWorkTree';
 
 type Options = { login: string | null; work: WorkTree; status: WorkStatus; profile?: Profile; last?: Commit };
@@ -43,8 +44,11 @@ export function useCommitForm({ login, work, status, profile, last }: Options) {
     commit();
   };
   const commitAndPush = async () => {
-    if (await commit())
-      await work.act(() => api.workSync(work.dir!, work.fullName!, 'push', login), t('pushed'));
+    if (!login || disabled || amend) return;
+    await pushWork(work, login, t('pushed'), async () => {
+      await api.workCommit(work.dir!, subject, body, null);
+      toggleAmend(false);
+    });
   };
   const applyProfile = () => profile && work.act(() => api.setIdentity(work.dir!, profile), t('saved'));
 

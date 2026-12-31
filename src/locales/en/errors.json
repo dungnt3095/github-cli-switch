@@ -21,5 +21,19 @@
   "errHeadChanged": "The last commit has changed. Turn amend on again and retry.",
   "errNewSensitive": "A sensitive file has not been confirmed: {0}. Reopen the create dialog to check it.",
   "errNotClone": "This folder is not the root of a clone of {0}.",
-  "errPushTarget": "The push destination does not match {0}. Check the Git remote settings."
+  "errPushTarget": "The push destination does not match {0}. Check the Git remote settings.",
+  "errBadConfig": "Invalid value for {0}",
+  "errKeyName": "Invalid key name: {0}",
+  "errKeyExists": "A key named {0} already exists",
+  "errBadRepo": "Invalid repository name",
+  "errConfirmName": "The typed name does not match",
+  "errEnvName": "Invalid environment name: {0}",
+  "errValueName": "Invalid name: {0} (letters, digits, underscore; cannot start with a digit or GITHUB_)",
+  "errNeedScope": "The token is missing the {0} scope. Use \"Grant scope\" in the Danger zone.",
+  "errProtectionChanged": "Branch protection changed. Review the latest rules before saving.",
+  "errSwitchRule": "Check the account and Git profile for {0} in your automatic switch rule.",
+  "errNoPush": "This account lacks push access or the repository is archived. You can still commit locally.",
+  "errPushChanged": "The branch or commit changed. Check the branch and HEAD before pushing.",
+  "errGitTransport": "Could not verify a single HTTPS destination for {0}. Check remote URLs and rewrite rules.",
+  "errPushTracking": "Push succeeded but the upstream could not be set."
 }

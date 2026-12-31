@@ -14,7 +14,7 @@ pub fn list(login: &str) -> Result<Vec<Repo>> {
             "--paginate",
             "user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator,organization_member",
             "--jq",
-            ".[] | {fullName: .full_name, description, private, fork, archived, url: .html_url}",
+            ".[] | {fullName: .full_name, description, private, fork, archived, canPush: (.permissions.push == true), url: .html_url}",
         ],
         Some(&accounts::token_for(login)?),
     )?;

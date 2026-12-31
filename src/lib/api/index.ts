@@ -2,6 +2,8 @@
 import { accountsApi } from './accounts';
 import { filesApi } from './files';
 import { notesApi } from './notes';
+import { repoAdminApi } from './repoAdmin';
+import { settingsApi } from './settings';
 import { systemApi } from './system';
 import { terminalApi } from './terminal';
 import { updateApi } from './update';
@@ -15,9 +17,14 @@ export const api = {
   ...updateApi,
   ...notesApi,
   ...filesApi,
+  ...settingsApi,
+  ...repoAdminApi,
 };
 export type { Note } from './notes';
 export type { FileContent } from './files';
 export type { StashAction, SyncAction } from './work';
 export type * from './gitTypes';
 export type * from './types';
+export type { AccountInfo, ConfigEntry, SshKey } from './settings';
+export type { AdminInfo, Person, RepoValue, RepoValues } from './repoAdmin';
+export type * from './repoAdminTypes';

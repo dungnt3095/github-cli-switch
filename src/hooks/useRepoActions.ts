@@ -1,6 +1,8 @@
 import type { Ask, GitTab } from '@/components/git/types';
 import { useI18n } from '@/i18n/useI18n';
 import { api, type WorkStatus } from '@/lib/api';
+import { pushWork } from '@/lib/confirmPush';
+import { prefs } from '@/lib/prefs';
 import { useBranchActions } from './useBranchActions';
 import { useNewBranch } from './useNewBranch';
 import type { WorkTree } from './useWorkTree';
@@ -20,7 +22,10 @@ export function useRepoActions({ work, status, login, ask, onTab }: Options) {
   const branch = useNewBranch((name) => change(name, true));
 
   const syncAll = async () => {
-    if (!status.upstream || (await sync('pull', t('pulled')))) await sync('push', t('pushed'));
+    if (!login) return;
+    const pull = () =>
+      api.workSync(work.dir!, work.fullName!, prefs.get().pullRebase ? 'rebase' : 'pull', login);
+    await pushWork(work, login, t('pushed'), status.upstream ? pull : undefined);
   };
   const merge = (name: string) => {
     // Nhánh chỉ có trên GitHub thì gộp từ origin.

@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use switch_core::work::{self, Amend, WorkStatus};
+use switch_core::work::{self, Amend, PushPlan, WorkStatus};
 use switch_core::{accounts, Result};
 
 use super::blocking;
@@ -31,10 +31,26 @@ pub async fn work_switch(dir: PathBuf, name: String, create: bool) -> Result<()>
 }
 
 #[tauri::command]
-pub async fn work_sync(dir: PathBuf, full_name: String, action: String, login: Option<String>) -> Result<()> {
+pub async fn work_prepare_push(
+    dir: PathBuf,
+    full_name: String,
+    login: String,
+    branch: String,
+) -> Result<PushPlan> {
+    blocking(move || work::prepare_push(&dir, &full_name, &login, &branch)).await
+}
+
+#[tauri::command]
+pub async fn work_sync(
+    dir: PathBuf,
+    full_name: String,
+    action: String,
+    login: String,
+    plan: Option<PushPlan>,
+) -> Result<()> {
     blocking(move || {
-        let token = login.as_deref().map(accounts::token_for).transpose()?;
-        work::sync(&dir, &full_name, &action, token.as_deref())
+        let token = accounts::token_for(&login)?;
+        work::sync(&dir, &full_name, &action, &token, plan.as_ref())
     })
     .await
 }

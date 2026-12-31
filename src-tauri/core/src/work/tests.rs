@@ -2,7 +2,7 @@ use std::path::PathBuf;
 
 use super::*;
 
-fn repo(name: &str) -> PathBuf {
+pub(super) fn repo(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("switch-work-{name}-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     for args in [
@@ -60,7 +60,7 @@ fn creates_and_switches_branches() {
     for bad in ["-c", "a b", "x..y"] {
         assert!(switch_branch(&dir, bad, true).unwrap_err().starts_with("E:errBadBranch"), "{bad}");
     }
-    assert!(sync(&dir, "acme/web", "rm", None).is_err());
+    assert!(sync(&dir, "acme/web", "rm", "test", None).is_err());
     std::fs::remove_dir_all(dir).unwrap();
 }
 
@@ -83,7 +83,7 @@ fn rechecks_push_destination_after_selecting_a_clone() {
     crate::local::check_clone(&dir, full_name).unwrap();
 
     let blocked = || {
-        assert_eq!(sync(&dir, full_name, "push", None).unwrap_err(), "E:errPushTarget|acme/web");
+        assert_eq!(sync(&dir, full_name, "push", "test", None).unwrap_err(), "E:errPushTarget|acme/web");
         assert!(git(&other, &["for-each-ref"]).unwrap().is_empty());
     };
     git(&dir, &["config", "remote.pushDefault", "other"]).unwrap();
@@ -98,6 +98,29 @@ fn rechecks_push_destination_after_selecting_a_clone() {
     git(&dir, &["remote", "set-url", "--add", "--push", "other", "other.git"]).unwrap();
     blocked();
     git(&dir, &["remote", "set-url", "origin", "other.git"]).unwrap();
-    assert_eq!(sync(&dir, full_name, "push", None).unwrap_err(), "E:errNotClone|acme/web");
+    assert_eq!(sync(&dir, full_name, "push", "test", None).unwrap_err(), "E:errNotClone|acme/web");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn remote_transport_is_scoped_to_the_command() {
+    let dir = repo("transport");
+    let name = "acme/web";
+    let ssh = "git@github.com:acme/web.git";
+    git(&dir, &["remote", "add", "origin", ssh]).unwrap();
+    for push in [false, true] {
+        let rule = transport::rewrite(&dir, name, "origin", push).unwrap();
+        assert_eq!(
+            git(&dir, &["-c", &rule, "remote", "get-url", "origin"]).unwrap(),
+            "https://github.com/acme/web.git"
+        );
+    }
+    assert_eq!(git(&dir, &["remote", "get-url", "origin"]).unwrap(), ssh);
+    git(&dir, &["remote", "set-url", "origin", "https://github.com/acme/web.git"]).unwrap();
+    transport::rewrite(&dir, name, "origin", true).unwrap();
+    git(&dir, &["remote", "set-url", "origin", "https://github.com/acme/other.git"]).unwrap();
+    for action in ["pull", "fetch", "rebase"] {
+        assert_eq!(sync(&dir, name, action, "test", None).unwrap_err(), "E:errNotClone|acme/web");
+    }
     std::fs::remove_dir_all(dir).unwrap();
 }

@@ -1,7 +1,7 @@
 //! Chạy chương trình trực tiếp (không qua shell) nên giống nhau trên Linux và Windows.
-use std::io::ErrorKind;
+use std::io::{ErrorKind, Write};
 use std::path::Path;
-use std::process::Command;
+use std::process::{Command, Stdio};
 
 use crate::Result;
 
@@ -77,6 +77,26 @@ pub fn run(program: &str, args: &[&str], token: Option<&str>) -> Result<String> 
     } else {
         Err(out.stderr)
     }
+}
+
+/// Như `run` nhưng đưa dữ liệu qua stdin: giá trị bí mật không lộ trên dòng lệnh.
+pub fn run_input(program: &str, args: &[&str], token: Option<&str>, input: &str) -> Result<Output> {
+    let mut child = command(program, args, token)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| launch_error(program, e))?;
+    if let Some(mut stdin) = child.stdin.take() {
+        // Chương trình thoát sớm thì ghi lỗi; lý do thật nằm ở stderr của nó.
+        let _ = stdin.write_all(input.as_bytes());
+    }
+    let out = child.wait_with_output().map_err(|e| e.to_string())?;
+    Ok(Output {
+        code: out.status.code(),
+        stdout: String::from_utf8_lossy(&out.stdout).trim().to_string(),
+        stderr: String::from_utf8_lossy(&out.stderr).trim().to_string(),
+    })
 }
 
 pub fn open_in_vscode(dir: &Path) -> Result<()> {

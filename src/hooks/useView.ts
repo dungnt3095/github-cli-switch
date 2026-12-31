@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { GitTab, Selection } from '@/components/git/types';
-import type { Section } from '@/components/layout/NavList';
+import type { Section } from '@/components/layout/sections';
 
 export type View = {
   section: Section;

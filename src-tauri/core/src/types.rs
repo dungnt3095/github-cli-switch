@@ -26,6 +26,8 @@ pub struct Repo {
     pub private: bool,
     pub fork: bool,
     pub archived: bool,
+    #[serde(default, rename = "canPush")]
+    pub can_push: bool,
     pub url: String,
 }
 
