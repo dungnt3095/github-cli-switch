@@ -1,5 +1,6 @@
 import { cn } from 'cn';
 import { Check, ChevronRight, Plus, User } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/useI18n';
@@ -10,9 +11,11 @@ type Props = {
   selected: string | null;
   onSelect: (login: string) => void;
   onLogin: () => void;
+  /** Nút chuyển / sửa, nằm ngay dưới danh sách. */
+  children?: ReactNode;
 };
 
-export function AccountSwitcher({ accounts, selected, onSelect, onLogin }: Props) {
+export function AccountSwitcher({ accounts, selected, onSelect, onLogin, children }: Props) {
   const { t } = useI18n();
   return (
     <section className="shrink-0">
@@ -48,6 +51,7 @@ export function AccountSwitcher({ accounts, selected, onSelect, onLogin }: Props
           </li>
         ))}
       </ul>
+      {children}
     </section>
   );
 }

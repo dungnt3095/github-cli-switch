@@ -50,5 +50,7 @@
   "amend": "Amend last commit",
   "amendPushed": "⚠ The last commit is already pushed. Amending it means a normal push will be rejected.",
   "commitBody": "Details (optional)...",
-  "commitButton": "Commit ({0})"
+  "commitButton": "Commit ({0})",
+  "switchAccount": "Switch",
+  "editProfile": "Edit name, email"
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Dialogs } from '@/components/dialogs/Dialogs';
+import { AccountActions } from '@/components/layout/AccountActions';
 import { AccountSwitcher } from '@/components/layout/AccountSwitcher';
 import { CliStatus } from '@/components/layout/CliStatus';
 import { NavList } from '@/components/layout/NavList';
@@ -63,7 +64,18 @@ export function App() {
             selected={selected}
             onSelect={accounts.select}
             onLogin={runner.login}
-          />
+          >
+            {state && selected && (
+              <AccountActions
+                key={selected}
+                login={selected}
+                state={state}
+                onEdit={() => setDialog('settings')}
+                onChanged={accounts.load}
+                fail={fail}
+              />
+            )}
+          </AccountSwitcher>
           <ReposPane
             key={selected}
             repos={accounts.repos}
