@@ -75,13 +75,13 @@ Bộ cài của hệ nào phải build trên hệ đó, nên việc đóng gói 
 | `.github/dependabot.yml`             | Tự mở pull request nâng cấp thư viện                                                  |
 | `.github/workflows/release.yml`      | Đẩy tag `v*` để build bộ cài vào bản nháp Release                                     |
 
-Phát hành một phiên bản: đổi số phiên bản trong `package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, rồi:
+Phát hành một phiên bản: commit xong code, rồi chạy:
 
 ```bash
-git tag v0.7.0 && git push origin v0.7.0
+npm run release -- 0.8.0
 ```
 
-Đợi Actions chạy xong, vào **Releases** kiểm tra bản nháp và bấm **Publish**. Các lệnh cài ở trên chỉ chạy được khi repo ở chế độ public và đã có bản Release được publish.
+Script đổi số phiên bản, chạy `npm run check`, commit, push, đợi CI xanh rồi đẩy tag `v0.8.0`. Khi workflow **Release** xong, vào **Releases** kiểm tra bản nháp và bấm **Publish**. Người dùng cập nhật bằng cách chạy lại lệnh cài.
 
 ## Cấu trúc
 

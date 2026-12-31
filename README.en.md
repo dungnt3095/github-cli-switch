@@ -75,13 +75,13 @@ Each system's installer must be built on that system, so GitHub Actions builds a
 | `.github/dependabot.yml`             | Opens pull requests for library upgrades                                       |
 | `.github/workflows/release.yml`      | Pushing a `v*` tag builds the installers into a draft Release                  |
 
-To release: bump the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`, then:
+To release: commit your code, then run:
 
 ```bash
-git tag v0.7.0 && git push origin v0.7.0
+npm run release -- 0.8.0
 ```
 
-When Actions finishes, review the draft under **Releases** and press **Publish**. The install commands above only work once the repository is public and a Release is published.
+The script bumps the version, runs `npm run check`, commits, pushes, waits for CI to pass and pushes the `v0.8.0` tag. When the **Release** workflow finishes, review the draft under **Releases** and press **Publish**. Users update by running the install command again.
 
 ## Layout
 
