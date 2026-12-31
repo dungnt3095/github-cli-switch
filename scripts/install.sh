@@ -4,7 +4,7 @@
 #   macOS (Homebrew):       bash install.sh
 # REPO=owner/name chọn nơi tải bản phát hành.
 set -euo pipefail
-REPO="${REPO:-OWNER/github-cli-switch}"
+REPO="${REPO:-dungnt3095/github-cli-switch}"
 
 say() { case "${LANG:-}" in vi*) echo "$1" ;; *) echo "$2" ;; esac }
 die() { say "$1" "$2" >&2; exit 1; }

@@ -15,24 +15,24 @@
 
 ## Cài đặt
 
-Thay `OWNER` bằng tài khoản GitHub đang phát hành dự án. Có thể tải bộ cài trực tiếp ở trang **Releases**, hoặc cài bằng lệnh (script cài luôn `git` và `gh` nếu thiếu).
+Bản phát hành nằm ở `dungnt3095/github-cli-switch`. Có thể tải bộ cài trực tiếp ở trang **Releases**, hoặc cài bằng lệnh (script cài luôn `git` và `gh` nếu thiếu).
 
 **Ubuntu / Debian**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/github-cli-switch/main/scripts/install.sh | sudo REPO=OWNER/github-cli-switch bash
+curl -fsSL https://raw.githubusercontent.com/dungnt3095/github-cli-switch/main/scripts/install.sh | sudo REPO=dungnt3095/github-cli-switch bash
 ```
 
 **macOS** (cần [Homebrew](https://brew.sh))
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/github-cli-switch/main/scripts/install.sh | REPO=OWNER/github-cli-switch bash
+curl -fsSL https://raw.githubusercontent.com/dungnt3095/github-cli-switch/main/scripts/install.sh | REPO=dungnt3095/github-cli-switch bash
 ```
 
 **Windows** (PowerShell, cần `winget`)
 
 ```powershell
-$env:REPO="OWNER/github-cli-switch"; irm https://raw.githubusercontent.com/OWNER/github-cli-switch/main/scripts/install.ps1 | iex
+$env:REPO="dungnt3095/github-cli-switch"; irm https://raw.githubusercontent.com/dungnt3095/github-cli-switch/main/scripts/install.ps1 | iex
 ```
 
 | Hệ điều hành     | File trong Releases                                |

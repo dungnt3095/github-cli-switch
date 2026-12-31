@@ -1,7 +1,7 @@
 ﻿# Install GitHub CLI Switch with Git and GitHub CLI. / Cài app cùng Git và GitHub CLI.
 # $env:REPO = "owner/name" chọn nơi tải bản phát hành.
 $ErrorActionPreference = "Stop"
-$repo = if ($env:REPO) { $env:REPO } else { "OWNER/github-cli-switch" }
+$repo = if ($env:REPO) { $env:REPO } else { "dungnt3095/github-cli-switch" }
 $vi = (Get-UICulture).TwoLetterISOLanguageName -eq "vi"
 function Say($viText, $enText) { if ($vi) { Write-Host $viText } else { Write-Host $enText } }
 

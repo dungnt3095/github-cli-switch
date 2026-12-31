@@ -15,24 +15,24 @@ A desktop app for switching between GitHub accounts and managing repositories wi
 
 ## Install
 
-Replace `OWNER` with the GitHub account that publishes the project. Download an installer from **Releases**, or use a command (the script also installs `git` and `gh` if missing).
+Releases live at `dungnt3095/github-cli-switch`. Download an installer from **Releases**, or use a command (the script also installs `git` and `gh` if missing).
 
 **Ubuntu / Debian**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/github-cli-switch/main/scripts/install.sh | sudo REPO=OWNER/github-cli-switch bash
+curl -fsSL https://raw.githubusercontent.com/dungnt3095/github-cli-switch/main/scripts/install.sh | sudo REPO=dungnt3095/github-cli-switch bash
 ```
 
 **macOS** (requires [Homebrew](https://brew.sh))
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/github-cli-switch/main/scripts/install.sh | REPO=OWNER/github-cli-switch bash
+curl -fsSL https://raw.githubusercontent.com/dungnt3095/github-cli-switch/main/scripts/install.sh | REPO=dungnt3095/github-cli-switch bash
 ```
 
 **Windows** (PowerShell, requires `winget`)
 
 ```powershell
-$env:REPO="OWNER/github-cli-switch"; irm https://raw.githubusercontent.com/OWNER/github-cli-switch/main/scripts/install.ps1 | iex
+$env:REPO="dungnt3095/github-cli-switch"; irm https://raw.githubusercontent.com/dungnt3095/github-cli-switch/main/scripts/install.ps1 | iex
 ```
 
 | System           | File in Releases                                      |
