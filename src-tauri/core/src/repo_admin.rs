@@ -1,6 +1,6 @@
 //! Cài đặt của một repo trên GitHub. Quyền do GitHub kiểm tra theo token của tài khoản đang chọn.
 pub mod actions;
-mod api;
+pub(crate) mod api;
 pub mod local;
 pub mod people;
 pub mod read;

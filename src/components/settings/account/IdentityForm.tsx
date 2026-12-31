@@ -41,7 +41,7 @@ export function IdentityForm({ login, state, onChanged, fail }: Props) {
         )}
         <Row gap={2}>
           <Button id="account-save" type="submit" size="sm">
-            {t('saveOnly')}
+            {t('saveValue')}
           </Button>
         </Row>
       </Grid>

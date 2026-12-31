@@ -29,7 +29,7 @@
   "errConfirmName": "The typed name does not match",
   "errEnvName": "Invalid environment name: {0}",
   "errValueName": "Invalid name: {0} (letters, digits, underscore; cannot start with a digit or GITHUB_)",
-  "errNeedScope": "The token is missing the {0} scope. Use \"Grant scope\" in the Danger zone.",
+  "errNeedScope": "The token is missing the {0} scope. Use \"Grant scope\", then try again.",
   "errProtectionChanged": "Branch protection changed. Review the latest rules before saving.",
   "errSwitchRule": "Check the account and Git profile for {0} in your automatic switch rule.",
   "errNoPush": "This account lacks push access or the repository is archived. You can still commit locally.",

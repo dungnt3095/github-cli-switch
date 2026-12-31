@@ -1,6 +1,4 @@
 {
-  "workspaceTitle": "Workspace",
-  "navRepos": "Repositories",
   "navSnippets": "Snippets",
   "myPullsTitle": "My open pull requests",
   "myIssuesTitle": "My open issues",
@@ -11,5 +9,9 @@
   "noSnippets": "No snippets yet.",
   "copySnippet": "Copy",
   "removeSnippetTitle": "Delete snippet {0}?",
-  "removeSnippetText": "This cannot be recovered."
+  "removeSnippetText": "This cannot be recovered.",
+  "accountHint": "Right-click to switch, edit or remove",
+  "navMine": "Mine",
+  "navPullsShort": "PRs",
+  "navCommandsShort": "gh CLI"
 }

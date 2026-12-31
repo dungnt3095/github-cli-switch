@@ -5,10 +5,19 @@ use serde_json::Value;
 use crate::process::{exec, run_input, Output};
 use crate::{accounts, Result};
 
+/// gh gợi ý lệnh `gh auth refresh -s <quyền>` khi token thiếu quyền.
+fn missing_scope(stderr: &str) -> Option<&str> {
+    if !stderr.contains("gh auth refresh") {
+        return None;
+    }
+    let (_, rest) = stderr.split_once(" -s ")?;
+    rest.split_whitespace().next()
+}
+
 /// `gh api` chỉ in "Validation Failed" ra stderr, lý do cụ thể nằm trong JSON ở stdout.
-pub(super) fn api_error(out: &Output) -> String {
-    if out.stderr.contains("delete_repo") {
-        return "E:errNeedScope|delete_repo".into();
+pub(crate) fn api_error(out: &Output) -> String {
+    if let Some(scope) = missing_scope(&out.stderr) {
+        return format!("E:errNeedScope|{scope}");
     }
     let body: Value = serde_json::from_str(&out.stdout).unwrap_or_default();
     let details = body["errors"].as_array().into_iter().flatten();
@@ -20,7 +29,7 @@ pub(super) fn api_error(out: &Output) -> String {
     }
 }
 
-pub(super) fn call(login: &str, method: &str, path: &str, body: Option<&Value>) -> Result<String> {
+pub(crate) fn call(login: &str, method: &str, path: &str, body: Option<&Value>) -> Result<String> {
     let token = accounts::token_for(login)?;
     let mut args = vec!["api", "--method", method, path];
     let out = match body {
@@ -38,7 +47,7 @@ pub(super) fn call(login: &str, method: &str, path: &str, body: Option<&Value>) 
 }
 
 /// Đọc hết các trang của một danh sách; `filter` là biểu thức jq cho ra mỗi mục một dòng JSON.
-pub(super) fn list<T: DeserializeOwned>(login: &str, path: &str, filter: &str) -> Result<Vec<T>> {
+pub(crate) fn list<T: DeserializeOwned>(login: &str, path: &str, filter: &str) -> Result<Vec<T>> {
     let token = accounts::token_for(login)?;
     let out = exec("gh", &["api", "--paginate", path, "--jq", filter], Some(&token))?;
     if out.code != Some(0) {

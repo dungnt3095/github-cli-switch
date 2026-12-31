@@ -7,6 +7,7 @@ import { settingsApi } from './settings';
 import { systemApi } from './system';
 import { terminalApi } from './terminal';
 import { updateApi } from './update';
+import { userApi } from './user';
 import { workApi } from './work';
 
 export const api = {
@@ -15,6 +16,7 @@ export const api = {
   ...terminalApi,
   ...workApi,
   ...updateApi,
+  ...userApi,
   ...notesApi,
   ...filesApi,
   ...settingsApi,

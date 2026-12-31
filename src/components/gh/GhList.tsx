@@ -15,9 +15,22 @@ const titles = {
   myIssues: 'myIssuesTitle',
 } as const;
 
-export function GhList({ kind, repo, login }: { kind: GhKind; repo: string; login: string }) {
+type Props = { kind: GhKind; repo: string; login: string };
+
+export function GhList(props: Props) {
+  const list = useGhList(props.kind, props.repo, props.login);
+  return <GhListContent {...props} {...list} />;
+}
+
+export function GhListContent({
+  kind,
+  repo,
+  login,
+  items,
+  error,
+  reload,
+}: Props & ReturnType<typeof useGhList>) {
   const { t } = useI18n();
-  const { items, error, reload } = useGhList(kind, repo, login);
   return (
     <>
       <Row justify="between" className="shrink-0">

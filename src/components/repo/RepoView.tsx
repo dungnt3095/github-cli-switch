@@ -115,7 +115,7 @@ export function RepoView({ repo, folder, work, view, onView, login, ...props }: 
         actions={props.actions}
         onWeb={() => api.open(repo.url).catch(props.fail)}
       />
-      <RepoTabs view={view} work={work} onView={onView} />
+      {(section === 'git' || section === 'repo') && <RepoTabs view={view} work={work} onView={onView} />}
       {content()}
     </>
   );

@@ -19,6 +19,7 @@ pub mod repos;
 pub mod ssh;
 pub mod types;
 pub mod update;
+pub mod user;
 pub mod work;
 
 pub use types::{Account, Profile, Profiles, Repo, Result, State};

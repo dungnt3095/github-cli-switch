@@ -1,5 +1,18 @@
 import { cn } from 'cn';
-import { BookMarked, GitBranch, Info, KeyRound, Palette, Repeat, UserRound, Zap } from 'lucide-react';
+import type { ReactNode } from 'react';
+import {
+  BookMarked,
+  CloudCog,
+  GitBranch,
+  IdCard,
+  Info,
+  KeyRound,
+  Palette,
+  Repeat,
+  Ticket,
+  UserRound,
+  Zap,
+} from 'lucide-react';
 import { Col, Heading, PlainButton, Text } from '@/components/common';
 import { useI18n } from '@/i18n/useI18n';
 
@@ -17,6 +30,9 @@ const groups = [
     'groupAccount',
     [
       ['accounts', UserRound, 'pageAccounts'],
+      ['profile', IdCard, 'profileTitle'],
+      ['tokens', Ticket, 'pageTokens'],
+      ['cloudKeys', CloudCog, 'pageCloudKeys'],
       ['ssh', KeyRound, 'sshTitle'],
       ['rules', Repeat, 'pageRules'],
     ],
@@ -25,17 +41,24 @@ const groups = [
 
 export type SettingsPage = (typeof groups)[number][1][number][0];
 
-type Props = { page: SettingsPage; onPage: (page: SettingsPage) => void; onRepo?: () => void };
+type Props = {
+  page: SettingsPage;
+  onPage: (page: SettingsPage) => void;
+  onRepo?: () => void;
+  /** Danh sách tài khoản: các trang tài khoản áp dụng cho mục đang chọn ở đây. */
+  children?: ReactNode;
+};
 
 const item = 'flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-secondary';
 
-export function SettingsNav({ page, onPage, onRepo }: Props) {
+export function SettingsNav({ page, onPage, onRepo, children }: Props) {
   const { t } = useI18n();
   return (
     <Col gap={0.5} className="w-52 shrink-0 overflow-y-auto rounded-2xl bg-card p-2 shadow-sm">
       <Heading as="h2" className="p-2">
         {t('settings')}
       </Heading>
+      {children}
       {groups.map(([group, pages]) => (
         <Col key={group} gap={0.5}>
           <Text size="xs" tone="muted" weight="semibold" className="px-2 pt-2">

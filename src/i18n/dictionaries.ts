@@ -7,6 +7,7 @@ import enCommon from '@/locales/en/common.json';
 import enCreate from '@/locales/en/create.json';
 import enErrors from '@/locales/en/errors.json';
 import enNotes from '@/locales/en/notes.json';
+import enPersonal from '@/locales/en/personal.json';
 import enRepoAdmin from '@/locales/en/repoAdmin.json';
 import enRepoPages from '@/locales/en/repoPages.json';
 import enRepos from '@/locales/en/repos.json';
@@ -24,6 +25,7 @@ import viCommon from '@/locales/vi/common.json';
 import viCreate from '@/locales/vi/create.json';
 import viErrors from '@/locales/vi/errors.json';
 import viNotes from '@/locales/vi/notes.json';
+import viPersonal from '@/locales/vi/personal.json';
 import viRepoAdmin from '@/locales/vi/repoAdmin.json';
 import viRepoPages from '@/locales/vi/repoPages.json';
 import viRepos from '@/locales/vi/repos.json';
@@ -41,6 +43,7 @@ const vi = {
   ...viAccount,
   ...viWorkspace,
   ...viRepos,
+  ...viPersonal,
   ...viRepoAdmin,
   ...viRepoPages,
   ...viCommands,
@@ -60,6 +63,7 @@ const en: typeof vi = {
   ...enAccount,
   ...enWorkspace,
   ...enRepos,
+  ...enPersonal,
   ...enRepoAdmin,
   ...enRepoPages,
   ...enCommands,

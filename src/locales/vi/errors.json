@@ -29,7 +29,7 @@
   "errConfirmName": "Tên gõ lại không khớp",
   "errEnvName": "Tên environment không hợp lệ: {0}",
   "errValueName": "Tên không hợp lệ: {0} (chữ, số, gạch dưới; không bắt đầu bằng số hoặc GITHUB_)",
-  "errNeedScope": "Token chưa có quyền {0}. Bấm \"Cấp quyền\" trong Vùng nguy hiểm.",
+  "errNeedScope": "Token chưa có quyền {0}. Bấm \"Cấp quyền\" rồi thử lại.",
   "errProtectionChanged": "Quy tắc bảo vệ đã thay đổi. Kiểm tra lại trước khi lưu.",
   "errSwitchRule": "Kiểm tra tài khoản và hồ sơ Git của {0} trong luật tự chuyển.",
   "errNoPush": "Tài khoản chỉ có quyền đọc hoặc repo đã lưu trữ. Bạn vẫn có thể commit trên máy.",

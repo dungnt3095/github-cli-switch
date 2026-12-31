@@ -8,12 +8,13 @@ import { SettingsCard } from './SettingsCard';
 type Props = {
   state: State;
   onUse: (login: string) => void;
+  busy: boolean;
   onEdit: (login: string) => void;
   onLogin: () => void;
 };
 
 /** Mỗi tài khoản gh một danh tính user.name / email; bấm để dùng. */
-export function IdentityCard({ state, onUse, onEdit, onLogin }: Props) {
+export function IdentityCard({ state, onUse, busy, onEdit, onLogin }: Props) {
   const { t } = useI18n();
   return (
     <SettingsCard icon={User} title={t('identityTitle')} note={t('identityNote')}>
@@ -27,6 +28,7 @@ export function IdentityCard({ state, onUse, onEdit, onLogin }: Props) {
                 id={`identity-${login}`}
                 className="min-w-0 flex-1 text-left"
                 aria-pressed={used}
+                disabled={busy}
                 onClick={() => onUse(login)}
               >
                 <Text size="sm" weight="semibold" truncate>

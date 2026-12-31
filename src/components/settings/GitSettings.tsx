@@ -11,6 +11,7 @@ import { SettingsCard } from './SettingsCard';
 type Props = {
   state: State | null;
   onUse: (login: string) => void;
+  busy: boolean;
   onEdit: (login: string) => void;
   onLogin: () => void;
   fail: Fail;

@@ -1,10 +1,12 @@
-import { Box, Row, Text } from '@/components/common';
+import { SquareTerminal } from 'lucide-react';
+import { openShell } from '@/lib/terminal/shell';
+import { Box, Button, Row, Text } from '@/components/common';
 import { cn } from 'cn';
 import { useI18n } from '@/i18n/useI18n';
 import type { State } from '@/lib/api';
 
 /** Tình trạng gh và git config chung. */
-export function CliStatus({ state }: { state: State | null }) {
+export function CliStatus({ state, folder }: { state: State | null; folder: string | null }) {
   const { t } = useI18n();
   const active = state?.accounts.find((a) => a.active)?.login;
   const profile = active ? state?.profiles[active] : undefined;
@@ -14,12 +16,23 @@ export function CliStatus({ state }: { state: State | null }) {
       title={state ? `git: ${state.git.name} <${state.git.email}>` : undefined}
       className="shrink-0 rounded-lg bg-secondary px-2 py-1.5 text-xs"
     >
-      <Row as="p" gap={1.5}>
+      <Row gap={1.5}>
         <Text as="b">GitHub CLI</Text>
         <Text as="span" className={cn('size-2 rounded-full', active ? 'bg-emerald-500' : 'bg-gray-400')} />
         <Text as="span" truncate>
           {t(state ? (active ? 'connected' : 'notLoggedIn') : 'loading')}
         </Text>
+        <Button
+          id="nav-terminal"
+          size="icon-xs"
+          variant="ghost"
+          className="ml-auto shrink-0"
+          title={t(folder ? 'tabTerminal' : 'newTerminal')}
+          aria-label={t('tabTerminal')}
+          onClick={() => openShell(folder)}
+        >
+          <SquareTerminal />
+        </Button>
       </Row>
       {mismatch && <Text tone="warning">{t('mismatch')}</Text>}
     </Box>

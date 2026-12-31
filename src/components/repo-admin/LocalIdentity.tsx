@@ -28,7 +28,7 @@ export function LocalIdentity({ folder, login, profile, fail }: Props) {
           </Grid>
         ))}
         <Button type="submit" size="sm" className="justify-self-start">
-          {t('saveOnly')}
+          {t('saveValue')}
         </Button>
       </Grid>
       {profile && (
