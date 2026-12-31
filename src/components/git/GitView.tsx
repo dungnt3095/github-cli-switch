@@ -1,6 +1,17 @@
 import { cn } from 'cn';
-import { Archive, Cloud, FileDiff, GitBranch, History, NotebookPen, SquareTerminal, Tag } from 'lucide-react';
+import {
+  Archive,
+  Cloud,
+  Code,
+  FileDiff,
+  GitBranch,
+  History,
+  NotebookPen,
+  SquareTerminal,
+  Tag,
+} from 'lucide-react';
 import { PlainButton, Row, Text } from '@/components/common';
+import { CodeView } from '@/components/code/CodeView';
 import { NotesView } from '@/components/notes/NotesView';
 import type { Fail } from '@/hooks/useNotify';
 import type { WorkTree } from '@/hooks/useWorkTree';
@@ -18,6 +29,7 @@ import { TagsView } from './TagsView';
 import type { Ask, GitTab, Selection } from './types';
 
 const tabs = [
+  ['code', Code, 'tabCode'],
   ['changes', FileDiff, 'tabChanges'],
   ['history', History, 'tabHistory'],
   ['terminal', SquareTerminal, 'tabTerminal'],
@@ -52,6 +64,7 @@ export function GitView(props: Props) {
 
   const content = () => {
     if (tab === 'notes') return <NotesView repo={props.repo} folder={dir} ask={ask} fail={props.fail} />;
+    if (tab === 'code' && dir) return <CodeView dir={dir} onCopy={props.onCopy} />;
     if (work.error) {
       return (
         <Text tone="danger" className="selectable">

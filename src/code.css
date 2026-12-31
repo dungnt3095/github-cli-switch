@@ -1,0 +1,52 @@
+/* Màu cú pháp trong tab Code. */
+.code .hljs-comment,
+.code .hljs-quote {
+  color: #6a737d;
+}
+.code :is(.hljs-keyword, .hljs-selector-tag, .hljs-type, .hljs-doctag) {
+  color: #d73a49;
+}
+.code :is(.hljs-string, .hljs-regexp, .hljs-meta .hljs-string) {
+  color: #032f62;
+}
+.code :is(.hljs-number, .hljs-literal, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-meta) {
+  color: #005cc5;
+}
+.code :is(.hljs-title, .hljs-section) {
+  color: #6f42c1;
+}
+.code :is(.hljs-built_in, .hljs-symbol, .hljs-bullet) {
+  color: #e36209;
+}
+.code :is(.hljs-name, .hljs-selector-class, .hljs-selector-id, .hljs-addition) {
+  color: #22863a;
+}
+.code .hljs-deletion {
+  color: #b31d28;
+}
+
+.dark .code .hljs-comment,
+.dark .code .hljs-quote {
+  color: #8b949e;
+}
+.dark .code :is(.hljs-keyword, .hljs-selector-tag, .hljs-type, .hljs-doctag) {
+  color: #ff7b72;
+}
+.dark .code :is(.hljs-string, .hljs-regexp, .hljs-meta .hljs-string) {
+  color: #a5d6ff;
+}
+.dark .code :is(.hljs-number, .hljs-literal, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-meta) {
+  color: #79c0ff;
+}
+.dark .code :is(.hljs-title, .hljs-section) {
+  color: #d2a8ff;
+}
+.dark .code :is(.hljs-built_in, .hljs-symbol, .hljs-bullet) {
+  color: #ffa657;
+}
+.dark .code :is(.hljs-name, .hljs-selector-class, .hljs-selector-id, .hljs-addition) {
+  color: #7ee787;
+}
+.dark .code .hljs-deletion {
+  color: #ffa198;
+}

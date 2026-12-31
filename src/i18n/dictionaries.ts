@@ -1,5 +1,6 @@
 import enAccounts from '@/locales/en/accounts.json';
 import enApp from '@/locales/en/app.json';
+import enCode from '@/locales/en/code.json';
 import enCommands from '@/locales/en/commands.json';
 import enCommon from '@/locales/en/common.json';
 import enCreate from '@/locales/en/create.json';
@@ -11,6 +12,7 @@ import enUpdate from '@/locales/en/update.json';
 import enWork from '@/locales/en/work.json';
 import viAccounts from '@/locales/vi/accounts.json';
 import viApp from '@/locales/vi/app.json';
+import viCode from '@/locales/vi/code.json';
 import viCommands from '@/locales/vi/commands.json';
 import viCommon from '@/locales/vi/common.json';
 import viCreate from '@/locales/vi/create.json';
@@ -34,6 +36,7 @@ const vi = {
   ...viWork,
   ...viUpdate,
   ...viNotes,
+  ...viCode,
 };
 const en: typeof vi = {
   ...enCommon,
@@ -47,6 +50,7 @@ const en: typeof vi = {
   ...enWork,
   ...enUpdate,
   ...enNotes,
+  ...enCode,
 };
 
 export const dictionaries = { vi, en };

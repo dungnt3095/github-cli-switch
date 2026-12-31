@@ -1,6 +1,7 @@
 //! Phần gọi gh/git, không phụ thuộc giao diện nên test được mà không cần WebKitGTK.
 //! Lỗi của app có dạng "E:khoá|chi tiết" để giao diện dịch ra ngôn ngữ đang chọn.
 pub mod accounts;
+pub mod files;
 pub mod gh_list;
 pub mod gh_run;
 pub mod git;

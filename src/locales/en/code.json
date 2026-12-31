@@ -1,0 +1,14 @@
+{
+  "tabCode": "Code",
+  "searchFile": "Search files...",
+  "noFile": "No matching files.",
+  "noFiles": "This repository has no files yet.",
+  "moreFiles": "{0} more files, type to narrow down.",
+  "pickFile": "Pick a file to view it.",
+  "lineCount": "{0} lines",
+  "binaryFile": "This is a binary file and cannot be shown as text.",
+  "fileTooBig": "The file is larger than 500 KB, open it in VS Code.",
+  "copyContent": "Copy content",
+  "markdownPreview": "Preview markdown",
+  "markdownSource": "View source"
+}

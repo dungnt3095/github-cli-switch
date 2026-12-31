@@ -3,7 +3,7 @@
 
 mod commands;
 
-use commands::{accounts, folders, history, login, notes, terminal, update, work};
+use commands::{accounts, files, folders, history, login, notes, terminal, update, work};
 use tauri::Manager;
 
 fn main() {
@@ -70,6 +70,8 @@ fn main() {
             work::work_switch,
             work::work_sync,
             work::work_merge,
+            files::files_list,
+            files::files_read,
             notes::notes_list,
             notes::notes_read,
             notes::notes_save,

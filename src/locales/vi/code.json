@@ -1,0 +1,14 @@
+{
+  "tabCode": "Code",
+  "searchFile": "Tìm file...",
+  "noFile": "Không có file nào khớp.",
+  "noFiles": "Repo chưa có file nào.",
+  "moreFiles": "Còn {0} file nữa, gõ thêm để lọc.",
+  "pickFile": "Chọn một file để xem nội dung.",
+  "lineCount": "{0} dòng",
+  "binaryFile": "Đây là file nhị phân, không xem được dạng chữ.",
+  "fileTooBig": "File lớn hơn 500 KB, hãy mở bằng VS Code.",
+  "copyContent": "Copy nội dung",
+  "markdownPreview": "Xem markdown",
+  "markdownSource": "Xem mã nguồn"
+}
