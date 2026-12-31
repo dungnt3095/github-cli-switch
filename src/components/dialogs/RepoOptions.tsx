@@ -36,13 +36,13 @@ export function RepoOptions({ repo, change, fail }: Props) {
       <Label htmlFor="repo-visibility">{t('visibility')}</Label>
       <Select
         id="repo-visibility"
-        className="h-9 rounded-md border bg-popover px-2"
+        className="h-9"
         value={repo.isPublic ? 'public' : 'private'}
         options={[
           ['private', t('visibilityPrivate')],
           ['public', t('visibilityPublic')],
         ]}
-        onChange={(e) => change({ isPublic: e.target.value === 'public' })}
+        onChange={(value) => change({ isPublic: value === 'public' })}
       />
       {repo.mode === 'new' && (
         <>

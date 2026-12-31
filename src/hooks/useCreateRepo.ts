@@ -15,6 +15,8 @@ export type NewRepo = {
   readme: boolean;
   clone: boolean;
   folder: string;
+  /** File nhạy cảm đã được người dùng xem và đồng ý đưa lên. */
+  accepted: string[];
 };
 
 const argvFor = (repo: NewRepo) => [
@@ -46,7 +48,7 @@ export function useCreateRepo(fail: Fail, reload: () => Promise<void>) {
     const { login, profile } = request;
     setRequest(null);
     try {
-      if (repo.mode === 'folder') await api.prepareFolder(repo.folder, profile ?? null);
+      if (repo.mode === 'folder') await api.prepareFolder(repo.folder, profile ?? null, repo.accepted);
       const cwd = repo.mode === 'folder' ? repo.folder : repo.folder || request.parent;
       const code = await runGh({ argv: argvFor(repo), cwd, login, loginWindowTitle: t('loginWindow') });
       if (code !== 0) return;

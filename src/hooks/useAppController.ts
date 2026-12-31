@@ -19,7 +19,7 @@ export function useAppController() {
   const accounts = useAccounts(fail);
   const { state, selected, active, repo } = accounts;
   const { folder, choose, refresh } = useFolder(repo?.fullName ?? null, fail);
-  const work = useWorkTree(folder, fail);
+  const work = useWorkTree(folder, repo?.fullName ?? null, fail);
   const { view, change } = useView(repo?.fullName ?? null);
   const runner = useRunner({ fail, reload: accounts.reload, load: accounts.load });
   const clone = useClone(fail, refresh);

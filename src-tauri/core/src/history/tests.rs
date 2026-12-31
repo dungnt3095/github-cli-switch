@@ -15,10 +15,10 @@ fn reads_history_stashes_and_tags() {
     assert!(log(&dir, "").unwrap().is_empty());
     std::fs::write(dir.join("a b.txt"), "1\n").unwrap();
     stage(&dir, &["a b.txt".into()], true).unwrap();
-    commit(&dir, "first", "details", false).unwrap();
+    commit(&dir, "first", "details", None).unwrap();
     std::fs::write(dir.join("a b.txt"), "2\n").unwrap();
     stage(&dir, &["a b.txt".into()], true).unwrap();
-    commit(&dir, "second", "", false).unwrap();
+    commit(&dir, "second", "", None).unwrap();
 
     let commits = log(&dir, "").unwrap();
     assert_eq!((commits.len(), commits[1].body.as_str()), (2, "details"));

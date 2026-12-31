@@ -28,6 +28,7 @@ export function useFolder(repo: string | null, fail: Fail) {
     try {
       const picked = await api.pickFolder(t('chooseFolder'), null);
       if (!picked) return;
+      await api.checkClone(picked, repo);
       setFolder(repo, picked);
       refresh();
     } catch (error) {

@@ -71,13 +71,23 @@ pub async fn trash_repo(app: AppHandle, dir: String, full_name: String) -> Resul
 }
 
 #[tauri::command]
+pub async fn check_clone(dir: String, full_name: String) -> Result<()> {
+    blocking(move || local::check_clone(Path::new(&dir), &full_name)).await
+}
+
+#[tauri::command]
 pub async fn inspect_folder(app: AppHandle, dir: String) -> Result<FolderPreview> {
     let home = home(&app)?;
     blocking(move || publish::inspect(Path::new(&dir), &home)).await
 }
 
 #[tauri::command]
-pub async fn prepare_folder(app: AppHandle, dir: String, profile: Option<Profile>) -> Result<()> {
+pub async fn prepare_folder(
+    app: AppHandle,
+    dir: String,
+    profile: Option<Profile>,
+    accepted: Vec<String>,
+) -> Result<()> {
     let home = home(&app)?;
-    blocking(move || publish::prepare(Path::new(&dir), &home, profile.as_ref())).await
+    blocking(move || publish::prepare(Path::new(&dir), &home, profile.as_ref(), &accepted)).await
 }

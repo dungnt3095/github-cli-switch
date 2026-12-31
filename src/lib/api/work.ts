@@ -10,13 +10,14 @@ export const workApi = {
     invoke<string>('work_diff', { dir, path, staged, untracked }),
   workStage: (dir: string, paths: string[], staged: boolean) =>
     invoke<void>('work_stage', { dir, paths, staged }),
-  workCommit: (dir: string, subject: string, body: string, amend: boolean) =>
+  /** `amend` là nhánh và commit muốn sửa, null là commit mới. */
+  workCommit: (dir: string, subject: string, body: string, amend: { branch: string; head: string } | null) =>
     invoke<void>('work_commit', { dir, subject, body, amend }),
   workSwitch: (dir: string, name: string, create: boolean) =>
     invoke<void>('work_switch', { dir, name, create }),
   workMerge: (dir: string, name: string) => invoke<void>('work_merge', { dir, name }),
-  workSync: (dir: string, action: SyncAction, login: string | null) =>
-    invoke<void>('work_sync', { dir, action, login }),
+  workSync: (dir: string, fullName: string, action: SyncAction, login: string | null) =>
+    invoke<void>('work_sync', { dir, fullName, action, login }),
   historyLog: (dir: string, revision: string) => invoke<Commit[]>('history_log', { dir, revision }),
   commitFiles: (dir: string, hash: string) => invoke<Change[]>('commit_files', { dir, hash }),
   commitDiff: (dir: string, hash: string, path: string) => invoke<string>('commit_diff', { dir, hash, path }),

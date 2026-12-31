@@ -15,6 +15,8 @@ export const systemApi = {
   setIdentity: (dir: string, profile: Profile) => invoke<void>('set_identity', { dir, profile }),
   inspectRepo: (dir: string, fullName: string) => invoke<LocalStatus>('inspect_repo', { dir, fullName }),
   inspectFolder: (dir: string) => invoke<FolderPreview>('inspect_folder', { dir }),
-  prepareFolder: (dir: string, profile: Profile | null) => invoke<void>('prepare_folder', { dir, profile }),
+  prepareFolder: (dir: string, profile: Profile | null, accepted: string[]) =>
+    invoke<void>('prepare_folder', { dir, profile, accepted }),
+  checkClone: (dir: string, fullName: string) => invoke<void>('check_clone', { dir, fullName }),
   trashRepo: (dir: string, fullName: string) => invoke<void>('trash_repo', { dir, fullName }),
 };

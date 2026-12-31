@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useBranchPicker } from '@/hooks/useBranchPicker';
 import { Box, Button, Input, PlainButton, Text } from '@/components/common';
 import { cn } from 'cn';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, GitBranch } from 'lucide-react';
 import { Popover } from 'radix-ui';
 import { useI18n } from '@/i18n/useI18n';
 import type { WorkStatus } from '@/lib/api';
@@ -14,9 +14,12 @@ type Props = {
   /** Mặc định là ô chuyển nhánh; truyền vào để dùng cho việc khác, ví dụ merge. */
   id?: string;
   label?: ReactNode;
+  className?: string;
+  /** Thêm mục đầu danh sách để bỏ chọn, ví dụ "tất cả nhánh". */
+  all?: { label: string; pick: () => void };
 };
 
-export function BranchPicker({ status, disabled, onSwitch, id = 'branch', label }: Props) {
+export function BranchPicker({ status, disabled, onSwitch, id = 'branch', label, className, all }: Props) {
   const { t } = useI18n();
   const picker = useBranchPicker(status, onSwitch);
   const { local, remote, active, hidden } = picker;
@@ -51,18 +54,24 @@ export function BranchPicker({ status, disabled, onSwitch, id = 'branch', label 
         <Button
           id={id}
           variant="outline"
-          size="xs"
-          aria-label={label ? undefined : t('branch')}
-          title={label ? undefined : status.branch}
+          size="sm"
+          aria-label={label && !all ? undefined : t('branch')}
+          title={status.branch || undefined}
           disabled={disabled}
-          className="max-w-48 min-w-0 font-semibold"
+          className={cn(
+            'max-w-56 min-w-0 data-[state=open]:border-primary data-[state=open]:bg-secondary',
+            className,
+          )}
         >
           {label ?? (
-            <Text as="span" truncate>
-              {status.branch}
-            </Text>
+            <>
+              <GitBranch className="text-primary" />
+              <Text as="span" truncate>
+                {status.branch}
+              </Text>
+            </>
           )}
-          <ChevronDown />
+          <ChevronDown className="size-3.5 text-muted-foreground" />
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
@@ -81,6 +90,21 @@ export function BranchPicker({ status, disabled, onSwitch, id = 'branch', label 
             onKeyDown={picker.keys}
           />
           <Box className="min-h-0 overflow-y-auto">
+            {all && !picker.query && (
+              <PlainButton
+                id={`${id}-all`}
+                className="flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-left hover:bg-secondary"
+                onClick={() => {
+                  picker.toggle(false);
+                  all.pick();
+                }}
+              >
+                <Text as="span" className="min-w-0 flex-1">
+                  {all.label}
+                </Text>
+                {!status.branch && <Check className="size-3.5 text-primary" />}
+              </PlainButton>
+            )}
             {group(t('localBranches'), local, 0)}
             {group(t('remoteBranches'), remote, local.length)}
             {picker.empty && (

@@ -53,14 +53,14 @@ export function NoteToolbar({ mode, onMode, onMark }: Props) {
       <Select
         id="note-mode"
         aria-label={t('modePreview')}
-        className="ml-auto h-6 rounded-md border bg-popover px-1 text-xs"
+        className="ml-auto h-6 w-24 text-xs"
         value={mode}
         options={[
           ['edit', t('modeEdit')],
           ['split', t('modeSplit')],
           ['preview', t('modePreview')],
         ]}
-        onChange={(e) => onMode(e.target.value as Mode)}
+        onChange={(value) => onMode(value as Mode)}
       />
     </Row>
   );

@@ -40,11 +40,11 @@ export function NotesView({ repo, folder, ask, fail, compact }: Props) {
         </Text>
       )}
       {compact ? (
-        <NoteEditor key={notes.doc.name ?? ''} notes={notes} compact />
+        <NoteEditor key={notes.doc.id} notes={notes} compact />
       ) : (
         <SplitPane id="notes" initial={22}>
           <NoteList notes={notes} />
-          <NoteEditor key={notes.doc.name ?? ''} notes={notes} />
+          <NoteEditor key={notes.doc.id} notes={notes} />
         </SplitPane>
       )}
     </Col>

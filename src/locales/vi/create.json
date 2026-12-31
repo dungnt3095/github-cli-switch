@@ -16,7 +16,7 @@
   "willCommit": "{0} file sẽ được commit và đẩy lên (file trong .gitignore được bỏ qua).",
   "willPush": "Đẩy các commit đã có lên repo mới.",
   "notPushed": "⚠ {0} thay đổi chưa commit sẽ KHÔNG được đẩy lên.",
-  "secretFiles": "⚠ Các file này trông như chứa bí mật:",
+  "secretFiles": "⚠ Các file này (kể cả trong lịch sử commit) trông như chứa bí mật:",
   "secretConfirm": "Tôi đã kiểm tra, vẫn đưa lên",
   "create": "Tạo repo",
   "created": "Đã tạo repo {0}",

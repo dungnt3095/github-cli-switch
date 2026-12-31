@@ -53,8 +53,24 @@ pub fn stage(dir: &Path, paths: &[String], staged: bool) -> Result<()> {
     Ok(())
 }
 
-/// Commit phần đang staged. `amend` sửa commit cuối.
-pub fn commit(dir: &Path, subject: &str, body: &str, amend: bool) -> Result<()> {
+/// Commit cần sửa, như giao diện đang thấy. `branch` là "(detached)" khi HEAD rời nhánh.
+#[derive(Debug, serde::Deserialize)]
+pub struct Amend {
+    pub branch: String,
+    pub head: String,
+}
+
+fn check_amend(dir: &Path, expected: &Amend) -> Result<()> {
+    let branch = git(dir, &["branch", "--show-current"])?;
+    let branch = if branch.trim().is_empty() { "(detached)" } else { branch.trim() };
+    if branch != expected.branch || git(dir, &["rev-parse", "HEAD"])?.trim() != expected.head {
+        return Err("E:errHeadChanged".into());
+    }
+    Ok(())
+}
+
+/// Commit phần đang staged. `amend` sửa commit cuối, nhưng HEAD đã khác đi thì không sửa nhầm.
+pub fn commit(dir: &Path, subject: &str, body: &str, amend: Option<&Amend>) -> Result<()> {
     let (subject, body) = (subject.trim(), body.trim());
     if subject.is_empty() {
         return Err("E:errNothingToCommit".into());
@@ -63,7 +79,8 @@ pub fn commit(dir: &Path, subject: &str, body: &str, amend: bool) -> Result<()> 
     if !body.is_empty() {
         args.extend(["-m", body]);
     }
-    if amend {
+    if let Some(expected) = amend {
+        check_amend(dir, expected)?;
         args.push("--amend");
     }
     git(dir, &args)?;

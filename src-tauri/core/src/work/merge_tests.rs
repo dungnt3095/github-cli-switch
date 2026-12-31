@@ -1,4 +1,4 @@
-use super::{commit, git, merge, stage, switch_branch};
+use super::{commit, git, merge, stage, switch_branch, sync};
 
 #[test]
 fn merges_cleanly_and_aborts_on_conflict() {
@@ -11,7 +11,7 @@ fn merges_cleanly_and_aborts_on_conflict() {
     let save = |file: &str, text: &str| {
         std::fs::write(dir.join(file), text).unwrap();
         stage(&dir, &[file.into()], true).unwrap();
-        commit(&dir, text, "", false).unwrap();
+        commit(&dir, text, "", None).unwrap();
     };
     save("a.txt", "base");
     switch_branch(&dir, "clean", true).unwrap();
@@ -27,5 +27,15 @@ fn merges_cleanly_and_aborts_on_conflict() {
     assert_eq!(std::fs::read_to_string(dir.join("a.txt")).unwrap(), "ours");
     assert!(git(&dir, &["status", "--porcelain"]).unwrap().is_empty());
     assert!(merge(&dir, "-x").is_err());
+
+    // Người dùng đang tự sửa xung đột thì app không được huỷ.
+    assert!(git(&dir, &["merge", "clash"]).is_err());
+    std::fs::write(dir.join("a.txt"), "resolved by hand").unwrap();
+    assert_eq!(merge(&dir, "clash").unwrap_err(), "E:errMergeInProgress");
+    assert_eq!(std::fs::read_to_string(dir.join("a.txt")).unwrap(), "resolved by hand");
+    git(&dir, &["merge", "--abort"]).unwrap();
+    assert!(git(&dir, &["rebase", "clash"]).is_err());
+    assert_eq!(sync(&dir, "acme/web", "rebase", None).unwrap_err(), "E:errRebaseInProgress");
+    assert!(dir.join(".git/rebase-merge").is_dir());
     std::fs::remove_dir_all(dir).unwrap();
 }

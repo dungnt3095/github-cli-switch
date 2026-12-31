@@ -54,6 +54,7 @@ fn main() {
             folders::inspect_repo,
             folders::trash_repo,
             folders::inspect_folder,
+            folders::check_clone,
             folders::prepare_folder,
             work::work_status,
             work::work_diff,

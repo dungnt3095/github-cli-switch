@@ -66,6 +66,28 @@ fn list_files(dir: &Path) -> Result<Vec<String>> {
     Ok(out.split('\0').filter(|f| !f.is_empty()).map(String::from).collect())
 }
 
+/// Mọi file từng xuất hiện trong các commit sẽ được push.
+fn committed_files(dir: &str) -> Result<Vec<String>> {
+    // Luôn xét commit đầu tiên, kể cả khi Git đặt log.showRoot=false.
+    let args = ["-C", dir, "log", "HEAD", "--root", "-z", "-m", "--no-renames", "--name-only", "--format="];
+    let out = run("git", &args, None)?;
+    Ok(out.split('\0').map(|f| f.trim_start_matches('\n').to_string()).filter(|f| !f.is_empty()).collect())
+}
+
+fn secrets(files: Vec<String>) -> Vec<String> {
+    let mut found: Vec<String> = files.into_iter().filter(|f| looks_secret(f)).collect();
+    found.sort();
+    found.dedup();
+    found
+}
+
+fn unseen(files: &[String], accepted: &[String]) -> Result<()> {
+    match files.iter().find(|file| !accepted.contains(file)) {
+        Some(file) => Err(format!("E:errNewSensitive|{file}")),
+        None => Ok(()),
+    }
+}
+
 pub fn inspect(dir: &Path, home: &Path) -> Result<FolderPreview> {
     let dir = checked_dir(dir, home)?;
     let path = text(&dir)?;
@@ -79,12 +101,18 @@ pub fn inspect(dir: &Path, home: &Path) -> Result<FolderPreview> {
     } else {
         listed.len()
     };
-    let sensitive = listed.into_iter().filter(|f| looks_secret(f)).take(20).collect();
+    // Push đẩy cả lịch sử, nên file đã xoá hay `git rm` chưa commit vẫn lên GitHub.
+    let mut all = listed;
+    if has_commits {
+        all.extend(committed_files(path)?);
+    }
+    let sensitive = secrets(all);
     Ok(FolderPreview { has_remote, has_commits, files, sensitive })
 }
 
 /// Đưa thư mục về trạng thái push được: có repo git và ít nhất một commit.
-pub fn prepare(dir: &Path, home: &Path, profile: Option<&Profile>) -> Result<()> {
+/// `accepted` là các file nhạy cảm người dùng đã xem và đồng ý ở bước xem trước.
+pub fn prepare(dir: &Path, home: &Path, profile: Option<&Profile>, accepted: &[String]) -> Result<()> {
     let preview = inspect(dir, home)?;
     if preview.has_remote {
         return Err("E:errHasRemote".into());
@@ -92,6 +120,7 @@ pub fn prepare(dir: &Path, home: &Path, profile: Option<&Profile>) -> Result<()>
     if !preview.has_commits && preview.files == 0 {
         return Err("E:errNothingToCommit".into());
     }
+    unseen(&preview.sensitive, accepted)?;
     // Commit đầu tiên phải mang đúng tên của tài khoản này, không mượn git config chung của acc khác.
     if !preview.has_commits && profile.is_none() {
         return Err("E:errNoIdentity".into());
@@ -106,6 +135,8 @@ pub fn prepare(dir: &Path, home: &Path, profile: Option<&Profile>) -> Result<()>
     }
     if !preview.has_commits {
         run("git", &["-C", path, "add", "-A"], None)?;
+        // Kiểm tra đúng những gì sắp được commit: file có thể vừa xuất hiện sau bước xem trước.
+        unseen(&secrets(list_files(&dir)?), accepted)?;
         run("git", &["-C", path, "commit", "-q", "-m", "Initial commit"], None)?;
     }
     Ok(())

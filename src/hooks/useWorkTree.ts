@@ -6,7 +6,7 @@ import type { Fail } from './useNotify';
 type Found = { dir: string; status?: WorkStatus; refs?: Refs; error?: unknown };
 
 /** Trạng thái git của thư mục, tự làm mới để thấy file vừa sửa. */
-export function useWorkTree(dir: string | null, fail: Fail) {
+export function useWorkTree(dir: string | null, fullName: string | null, fail: Fail) {
   const [found, setFound] = useState<Found | null>(null);
   const [busy, setBusy] = useState(false);
   /** Tăng sau mỗi lần làm mới bằng tay, để diff và lịch sử đọc lại. */
@@ -54,6 +54,7 @@ export function useWorkTree(dir: string | null, fail: Fail) {
   const reload = () => refresh().then(() => setVersion((v) => v + 1));
   return {
     dir,
+    fullName,
     status: current?.status,
     refs: current?.refs,
     error: current?.error,

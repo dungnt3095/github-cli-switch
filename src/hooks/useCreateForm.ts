@@ -13,6 +13,7 @@ export function useCreateForm(request: CreateRequest, onCreate: (repo: NewRepo) 
     readme: true,
     clone: true,
     folder: request.parent,
+    accepted: [],
   });
   const [accepted, setAccepted] = useState(false);
   const change = (patch: Partial<NewRepo>) => setRepo((current) => ({ ...current, ...patch }));
@@ -36,7 +37,7 @@ export function useCreateForm(request: CreateRequest, onCreate: (repo: NewRepo) 
   };
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (ready) onCreate(repo);
+    if (ready) onCreate({ ...repo, accepted: preview?.sensitive ?? [] });
   };
 
   return {

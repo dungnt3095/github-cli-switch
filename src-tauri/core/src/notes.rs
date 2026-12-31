@@ -3,7 +3,7 @@
 mod tests;
 
 use std::fs;
-use std::io::Write;
+use std::io::{ErrorKind, Write};
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
@@ -64,9 +64,18 @@ pub fn read(dir: &Path, name: &str) -> Result<String> {
 /// `expected` là nội dung lúc mở (`None` khi tạo mới): file khác đi thì không ghi đè.
 pub fn save(dir: &Path, name: &str, content: &str, expected: Option<&str>) -> Result<()> {
     let path = path_of(dir, name)?;
-    match (fs::read_to_string(&path), expected) {
+    // Lưu được thì phải mở lại được.
+    if content.len() as u64 > MAX_BYTES {
+        return Err(format!("E:errNoteTooBig|{name}"));
+    }
+    // So theo byte: file không phải UTF-8 cũng là file đang có, không được ghi đè.
+    match (fs::read(&path), expected) {
         (Ok(_), None) => return Err(format!("E:errNoteExists|{name}")),
-        (Ok(now), Some(before)) if now != before => return Err(format!("E:errNoteChanged|{name}")),
+        (Ok(now), Some(before)) if now != before.as_bytes() => {
+            return Err(format!("E:errNoteChanged|{name}"))
+        }
+        (Err(error), _) if error.kind() != ErrorKind::NotFound => return Err(fail(error)),
+        (Err(_), Some(_)) => return Err(format!("E:errNoteChanged|{name}")),
         _ => {}
     }
     // Ghi ra file tạm rồi đổi tên, để mất điện giữa chừng không làm hỏng bản cũ.

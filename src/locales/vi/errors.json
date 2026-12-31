@@ -15,5 +15,11 @@
   "errNoteTooBig": "File quá lớn: {0}",
   "errNoteExists": "Đã có file {0} trong thư mục này, hãy đổi tiêu đề.",
   "errNoteChanged": "{0} đã bị sửa bên ngoài app. Mở lại file trước khi lưu.",
-  "errMergeConflict": "Gộp {0} bị xung đột nên đã huỷ. Hãy gộp bằng terminal để sửa xung đột."
+  "errMergeConflict": "Gộp {0} bị xung đột nên đã huỷ. Hãy gộp bằng terminal để sửa xung đột.",
+  "errRebaseInProgress": "Repo đang rebase dở. Hãy làm xong hoặc huỷ nó trong terminal trước.",
+  "errMergeInProgress": "Repo đang merge dở. Hãy commit hoặc huỷ nó trong terminal trước.",
+  "errHeadChanged": "Commit cuối đã thay đổi. Bật lại chế độ sửa rồi thử lại.",
+  "errNewSensitive": "Có file nhạy cảm chưa được xác nhận: {0}. Hãy mở lại hộp tạo repo để kiểm tra.",
+  "errNotClone": "Thư mục này không phải thư mục gốc của bản clone {0}.",
+  "errPushTarget": "Đích push không khớp với {0}. Hãy kiểm tra cấu hình remote của Git."
 }

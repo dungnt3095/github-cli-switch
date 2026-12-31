@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use switch_core::work::{self, WorkStatus};
+use switch_core::work::{self, Amend, WorkStatus};
 use switch_core::{accounts, Result};
 
 use super::blocking;
@@ -21,8 +21,8 @@ pub async fn work_stage(dir: PathBuf, paths: Vec<String>, staged: bool) -> Resul
 }
 
 #[tauri::command]
-pub async fn work_commit(dir: PathBuf, subject: String, body: String, amend: bool) -> Result<()> {
-    blocking(move || work::commit(&dir, &subject, &body, amend)).await
+pub async fn work_commit(dir: PathBuf, subject: String, body: String, amend: Option<Amend>) -> Result<()> {
+    blocking(move || work::commit(&dir, &subject, &body, amend.as_ref())).await
 }
 
 #[tauri::command]
@@ -31,10 +31,10 @@ pub async fn work_switch(dir: PathBuf, name: String, create: bool) -> Result<()>
 }
 
 #[tauri::command]
-pub async fn work_sync(dir: PathBuf, action: String, login: Option<String>) -> Result<()> {
+pub async fn work_sync(dir: PathBuf, full_name: String, action: String, login: Option<String>) -> Result<()> {
     blocking(move || {
         let token = login.as_deref().map(accounts::token_for).transpose()?;
-        work::sync(&dir, &action, token.as_deref())
+        work::sync(&dir, &full_name, &action, token.as_deref())
     })
     .await
 }

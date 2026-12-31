@@ -15,5 +15,11 @@
   "errNoteTooBig": "File too large: {0}",
   "errNoteExists": "{0} already exists in this folder, change the title.",
   "errNoteChanged": "{0} was changed outside the app. Reopen it before saving.",
-  "errMergeConflict": "Merging {0} hit conflicts and was cancelled. Merge in the terminal to resolve them."
+  "errMergeConflict": "Merging {0} hit conflicts and was cancelled. Merge in the terminal to resolve them.",
+  "errRebaseInProgress": "A rebase is already in progress. Finish or abort it in a terminal first.",
+  "errMergeInProgress": "A merge is already in progress. Commit or abort it in a terminal first.",
+  "errHeadChanged": "The last commit has changed. Turn amend on again and retry.",
+  "errNewSensitive": "A sensitive file has not been confirmed: {0}. Reopen the create dialog to check it.",
+  "errNotClone": "This folder is not the root of a clone of {0}.",
+  "errPushTarget": "The push destination does not match {0}. Check the Git remote settings."
 }

@@ -16,7 +16,7 @@
   "willCommit": "{0} files will be committed and pushed (.gitignore is respected).",
   "willPush": "Pushes the existing commits to the new repository.",
   "notPushed": "⚠ {0} uncommitted changes will NOT be pushed.",
-  "secretFiles": "⚠ These files look like they contain secrets:",
+  "secretFiles": "⚠ These files (including in commit history) look like they contain secrets:",
   "secretConfirm": "I have checked them, publish anyway",
   "create": "Create",
   "created": "Created repository {0}",
