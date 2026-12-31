@@ -1,7 +1,8 @@
 import type { Change } from '@/lib/api';
 
 /** Đang xem diff của gì: một file trong thư mục làm việc, hay một commit. */
-export type Selection = { type: 'work'; file: Change; staged: boolean } | { type: 'commit'; hash: string };
+export type Selection =
+  { type: 'work'; file: Change; staged: boolean } | { type: 'commit'; hash: string; path?: string };
 export type Ask = (request: {
   title: string;
   text: string;

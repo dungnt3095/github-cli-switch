@@ -43,7 +43,7 @@
   "current": "Current",
   "switchTo": "Switch",
   "pickDiff": "Select a commit or a file to see the diff.",
-  "changedFiles": "Files in this commit",
+  "commitFiles": "Files in {0} ({1})",
   "stagedFiles": "Staged ({0})",
   "unstagedFiles": "Unstaged ({0})",
   "commitInfo": "Commit details",

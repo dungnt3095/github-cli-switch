@@ -43,7 +43,7 @@
   "current": "Đang ở đây",
   "switchTo": "Chuyển sang",
   "pickDiff": "Chọn một commit hoặc file để xem khác biệt.",
-  "changedFiles": "File trong commit",
+  "commitFiles": "File trong {0} ({1})",
   "stagedFiles": "Đã staged ({0})",
   "unstagedFiles": "Chưa staged ({0})",
   "commitInfo": "Thông tin commit",

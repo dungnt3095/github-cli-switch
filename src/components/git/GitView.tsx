@@ -31,7 +31,7 @@ type Props = {
   revision: string;
   onRevision: (revision: string) => void;
   selection: Selection | null;
-  onSelect: (selection: Selection) => void;
+  onSelect: (selection: Selection | null) => void;
   onCopy: (text: string) => void;
   ask: Ask;
 };

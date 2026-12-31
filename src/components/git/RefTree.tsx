@@ -11,9 +11,10 @@ type Props = {
   onRevision: (revision: string) => void;
   onSwitch: (branch: string) => void;
   onStash: () => void;
+  onChanges: () => void;
 };
 
-export function RefTree({ status, refs, revision, onRevision, onSwitch, onStash }: Props) {
+export function RefTree({ status, refs, revision, onRevision, onSwitch, onStash, onChanges }: Props) {
   const { t } = useI18n();
   const branch = (name: string, ref: string, current: boolean) => (
     <TreeRow
@@ -30,7 +31,12 @@ export function RefTree({ status, refs, revision, onRevision, onSwitch, onStash 
   return (
     <Col gap={2} className="min-h-0 overflow-y-auto pr-1 text-xs max-[1150px]:hidden">
       <TreeSection title={t('workspace')}>
-        <TreeRow icon={FileDiff} label={t('tabChanges')} suffix={status.files.length || null} />
+        <TreeRow
+          icon={FileDiff}
+          label={t('tabChanges')}
+          onClick={onChanges}
+          suffix={status.files.length || null}
+        />
         <TreeRow
           icon={Archive}
           label={t('tabStash')}
