@@ -1,11 +1,13 @@
-import { Box, Button, Col, Flex, Input, Row, Text } from '@/components/common';
+import { cn } from 'cn';
+import { addRecent } from '@/lib/repoMarks';
+import { Box, Button, Col, Flex, Input, Row, Text, PlainButton } from '@/components/common';
 import { ArrowDownUp, Filter, Plus, Search } from 'lucide-react';
 import { BookMarked } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
 import type { Repo } from '@/lib/api';
 import { MenuButton } from './MenuButton';
 import { RepoItem } from './RepoItem';
-import { useRepoFilters, type FilterId, type SortId } from './useRepoFilters';
+import { useRepoFilters, type FilterId, type SortId, type TabId } from './useRepoFilters';
 
 type Props = {
   repos: { list: Repo[]; loading: boolean; error: string };
@@ -19,7 +21,6 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
   const f = useRepoFilters(list);
   const filters: [FilterId, string][] = [
     ['all', t('filterAll')],
-    ['favorite', t('filterFavorite')],
     ['private', t('visPrivate')],
     ['public', t('visPublic')],
     ['fork', t('tagFork')],
@@ -30,8 +31,14 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
     ['name', t('sortName')],
   ];
 
+  const tabs: [TabId, string][] = [
+    ['all', t('tabAll')],
+    ['favorite', t('filterFavorite')],
+    ['recent', t('tabRecent')],
+  ];
+
   return (
-    <Col as="section" className="min-h-0 flex-1 border-t pt-1.5">
+    <Col as="section" className="min-h-0 flex-[3] border-t pt-1.5">
       <Row justify="between" gap={2}>
         <Row as="h2" gap={1.5} className="min-w-0 font-bold">
           <BookMarked className="size-4 shrink-0" />
@@ -78,9 +85,26 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
           value={f.query}
           onChange={(e) => f.setQuery(e.target.value)}
           placeholder={t('searchRepo')}
-          className="h-8 bg-white pl-8"
+          className="h-8 bg-popover pl-8"
         />
       </Box>
+      <Row gap={1} role="tablist" className="mb-1 shrink-0 border-b text-xs">
+        {tabs.map(([id, label]) => (
+          <PlainButton
+            key={id}
+            id={`repos-${id}`}
+            role="tab"
+            aria-selected={f.tab === id}
+            className={cn(
+              'flex-1 border-b-2 border-transparent py-1',
+              f.tab === id && 'border-primary font-bold',
+            )}
+            onClick={() => f.setTab(id)}
+          >
+            {label}
+          </PlainButton>
+        ))}
+      </Row>
       <Box as="ul" className="min-h-0 flex-1 overflow-y-auto">
         {loading && (
           <Box as="li" className="p-2 text-muted-foreground">
@@ -98,7 +122,10 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
             repo={r}
             selected={r.fullName === selected}
             pinned={f.favorites.has(r.fullName)}
-            onSelect={() => onSelect(r)}
+            onSelect={() => {
+              addRecent(r.fullName);
+              onSelect(r);
+            }}
             onPin={() => f.toggleFavorite(r.fullName)}
           />
         ))}

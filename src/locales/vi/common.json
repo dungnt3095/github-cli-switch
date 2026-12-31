@@ -15,5 +15,7 @@
   "copied": "Đã sao chép",
   "cancel": "Huỷ",
   "choose": "Chọn",
-  "chooseFolder": "Chọn thư mục"
+  "chooseFolder": "Chọn thư mục",
+  "resizePane": "Kéo để đổi kích thước (bấm đúp để về mặc định)",
+  "wrapLines": "Tự xuống dòng"
 }

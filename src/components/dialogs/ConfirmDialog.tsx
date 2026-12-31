@@ -1,5 +1,5 @@
 import { Box, Button } from '@/components/common';
-import { Trash2 } from 'lucide-react';
+import { Check, Trash2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -19,11 +19,16 @@ export function ConfirmDialog({ request, onClose, onConfirm }: Props) {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="wrap-anywhere text-destructive">{request.title}</DialogTitle>
+          <DialogTitle className={request.tone ? 'wrap-anywhere' : 'wrap-anywhere text-destructive'}>
+            {request.title}
+          </DialogTitle>
           <DialogDescription className="selectable wrap-anywhere">{request.text}</DialogDescription>
         </DialogHeader>
         {request.warnings.length > 0 && (
-          <Box as="ul" className="rounded-lg bg-amber-100 p-2 text-xs text-amber-900">
+          <Box
+            as="ul"
+            className="rounded-lg bg-amber-100 p-2 text-xs text-amber-900 dark:bg-amber-500/15 dark:text-amber-200"
+          >
             {request.warnings.map((warning) => (
               <Box as="li" key={warning}>
                 {warning}
@@ -35,8 +40,8 @@ export function ConfirmDialog({ request, onClose, onConfirm }: Props) {
           <Button variant="outline" onClick={onClose}>
             {t('cancel')}
           </Button>
-          <Button id="confirm" variant="destructive" onClick={onConfirm}>
-            <Trash2 />
+          <Button id="confirm" variant={request.tone ? 'default' : 'destructive'} onClick={onConfirm}>
+            {request.tone ? <Check /> : <Trash2 />}
             {request.confirm}
           </Button>
         </DialogFooter>

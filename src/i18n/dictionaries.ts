@@ -4,6 +4,7 @@ import enCommands from '@/locales/en/commands.json';
 import enCommon from '@/locales/en/common.json';
 import enCreate from '@/locales/en/create.json';
 import enErrors from '@/locales/en/errors.json';
+import enNotes from '@/locales/en/notes.json';
 import enRepos from '@/locales/en/repos.json';
 import enTerminal from '@/locales/en/terminal.json';
 import enUpdate from '@/locales/en/update.json';
@@ -14,6 +15,7 @@ import viCommands from '@/locales/vi/commands.json';
 import viCommon from '@/locales/vi/common.json';
 import viCreate from '@/locales/vi/create.json';
 import viErrors from '@/locales/vi/errors.json';
+import viNotes from '@/locales/vi/notes.json';
 import viRepos from '@/locales/vi/repos.json';
 import viTerminal from '@/locales/vi/terminal.json';
 import viUpdate from '@/locales/vi/update.json';
@@ -31,6 +33,7 @@ const vi = {
   ...viErrors,
   ...viWork,
   ...viUpdate,
+  ...viNotes,
 };
 const en: typeof vi = {
   ...enCommon,
@@ -43,6 +46,7 @@ const en: typeof vi = {
   ...enErrors,
   ...enWork,
   ...enUpdate,
+  ...enNotes,
 };
 
 export const dictionaries = { vi, en };

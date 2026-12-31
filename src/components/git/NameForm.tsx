@@ -18,7 +18,7 @@ export function NameForm({ placeholder, label, required = true, onSubmit }: Prop
         required={required}
         autoComplete="off"
         placeholder={placeholder}
-        className="h-8 bg-white"
+        className="h-8 bg-popover"
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />

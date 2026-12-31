@@ -38,3 +38,8 @@ pub async fn work_sync(dir: PathBuf, action: String, login: Option<String>) -> R
     })
     .await
 }
+
+#[tauri::command]
+pub async fn work_merge(dir: PathBuf, name: String) -> Result<()> {
+    blocking(move || work::merge(&dir, &name)).await
+}

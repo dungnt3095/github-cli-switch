@@ -10,7 +10,7 @@ type Props = { work: WorkTree; status: WorkStatus; login: string | null; profile
 
 export function CommitForm({ work, status, login, profile, last }: Props) {
   const { t } = useI18n();
-  const form = useCommitForm({ work, status, profile, last });
+  const form = useCommitForm({ login, work, status, profile, last });
   const { subject, body, amend, staged, author, differs } = form;
 
   return (
@@ -48,7 +48,7 @@ export function CommitForm({ work, status, login, profile, last }: Props) {
         value={body}
         onChange={(e) => form.setBody(e.target.value)}
       />
-      <Row gap={2}>
+      <Row gap={2} wrap>
         {login && <Avatar login={login} className="size-6 text-[10px]" />}
         <Text size="xs" className="min-w-0 flex-1">
           <Text as="span" truncate title={`${author.name} <${author.email}>`} className="block">
@@ -66,6 +66,16 @@ export function CommitForm({ work, status, login, profile, last }: Props) {
         <Button id="commit" type="submit" size="sm" disabled={form.disabled}>
           <Check />
           {t('commitButton', staged)}
+        </Button>
+        <Button
+          id="commit-push"
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={form.disabled || amend}
+          onClick={form.commitAndPush}
+        >
+          {t('commitAndPush')}
         </Button>
       </Row>
     </Col>

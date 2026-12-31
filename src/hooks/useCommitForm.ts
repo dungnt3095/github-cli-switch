@@ -3,9 +3,9 @@ import { useI18n } from '@/i18n/useI18n';
 import { api, type Commit, type Profile, type WorkStatus } from '@/lib/api';
 import type { WorkTree } from './useWorkTree';
 
-type Options = { work: WorkTree; status: WorkStatus; profile?: Profile; last?: Commit };
+type Options = { login: string | null; work: WorkTree; status: WorkStatus; profile?: Profile; last?: Commit };
 
-export function useCommitForm({ work, status, profile, last }: Options) {
+export function useCommitForm({ login, work, status, profile, last }: Options) {
   const { t } = useI18n();
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
@@ -21,10 +21,17 @@ export function useCommitForm({ work, status, profile, last }: Options) {
     setSubject(on && last ? last.subject : '');
     setBody(on && last ? last.body : '');
   };
-  const submit = async (event: FormEvent) => {
+  const commit = async () => {
+    const done = await work.act(() => api.workCommit(work.dir!, subject, body, amend), t('committed'));
+    if (done) toggleAmend(false);
+    return done;
+  };
+  const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (await work.act(() => api.workCommit(work.dir!, subject, body, amend), t('committed')))
-      toggleAmend(false);
+    commit();
+  };
+  const commitAndPush = async () => {
+    if (await commit()) await work.act(() => api.workSync(work.dir!, 'push', login), t('pushed'));
   };
   const applyProfile = () => profile && work.act(() => api.setIdentity(work.dir!, profile), t('saved'));
 
@@ -40,6 +47,7 @@ export function useCommitForm({ work, status, profile, last }: Options) {
     differs,
     disabled,
     submit,
+    commitAndPush,
     applyProfile,
   };
 }

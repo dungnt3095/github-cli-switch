@@ -8,7 +8,7 @@ const tones = {
   muted: 'text-muted-foreground',
   primary: 'text-primary',
   danger: 'text-destructive',
-  warning: 'text-amber-700',
+  warning: 'text-amber-700 dark:text-amber-300',
 };
 const weights = { medium: 'font-medium', semibold: 'font-semibold', bold: 'font-bold' };
 

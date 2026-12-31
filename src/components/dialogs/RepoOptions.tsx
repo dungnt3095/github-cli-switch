@@ -36,7 +36,7 @@ export function RepoOptions({ repo, change, fail }: Props) {
       <Label htmlFor="repo-visibility">{t('visibility')}</Label>
       <Select
         id="repo-visibility"
-        className="h-9 rounded-md border bg-white px-2"
+        className="h-9 rounded-md border bg-popover px-2"
         value={repo.isPublic ? 'public' : 'private'}
         options={[
           ['private', t('visibilityPrivate')],

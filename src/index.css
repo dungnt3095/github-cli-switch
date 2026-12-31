@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   color-scheme: light;
   --radius: 0.6rem;
@@ -22,6 +24,33 @@
   --border: #e3e0f3;
   --input: #e3e0f3;
   --ring: #6247d9;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #100d21;
+  --foreground: #eceaf8;
+  --card: #1a1632;
+  --card-foreground: #eceaf8;
+  --popover: #201b3b;
+  --popover-foreground: #eceaf8;
+  --primary: #7354e8;
+  --primary-foreground: #ffffff;
+  --secondary: #2c2552;
+  --secondary-foreground: #e4e0fb;
+  --muted: #2c2552;
+  --muted-foreground: #a7a2c8;
+  --accent: #2c2552;
+  --accent-foreground: #e4e0fb;
+  --destructive: #f0586c;
+  --border: #322c58;
+  --input: #3a3365;
+  --ring: #8b6cf5;
+}
+
+/* Chữ tím đậm khó đọc trên nền tối. */
+.dark .text-primary {
+  color: #b4a1ff;
 }
 
 @theme inline {
@@ -69,4 +98,48 @@
   button:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* Xem trước markdown trong phần ghi chú. */
+.markdown :is(h1, h2, h3, h4) {
+  @apply mt-3 mb-1.5 font-bold text-primary first:mt-0;
+}
+.markdown h1 {
+  @apply text-lg;
+}
+.markdown h2 {
+  @apply text-base;
+}
+.markdown :is(p, ul, ol, pre, table, blockquote) {
+  @apply mb-2;
+}
+.markdown ul {
+  @apply list-disc pl-5;
+}
+.markdown ol {
+  @apply list-decimal pl-5;
+}
+.markdown li.task-list-item {
+  @apply -ml-5 list-none;
+}
+.markdown :is(code, pre) {
+  @apply rounded bg-secondary px-1 font-mono text-xs;
+}
+.markdown pre {
+  @apply overflow-x-auto p-2;
+}
+.markdown pre code {
+  @apply p-0;
+}
+.markdown blockquote {
+  @apply border-l-2 pl-3 text-muted-foreground;
+}
+.markdown :is(th, td) {
+  @apply border px-2 py-1 text-left;
+}
+.markdown a {
+  @apply cursor-pointer text-primary underline;
+}
+.markdown img {
+  @apply max-w-full;
 }

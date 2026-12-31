@@ -12,6 +12,7 @@ const allowed = new Set([
   'git:',
   'gh auth login --web',
   'GitHub CLI',
+  'origin',
   'Ctrl K',
   'Tiếng Việt',
   'English',

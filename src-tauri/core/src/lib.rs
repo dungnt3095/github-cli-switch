@@ -6,6 +6,7 @@ pub mod gh_run;
 pub mod git;
 pub mod history;
 pub mod local;
+pub mod notes;
 pub mod process;
 pub mod profiles;
 pub mod pty;

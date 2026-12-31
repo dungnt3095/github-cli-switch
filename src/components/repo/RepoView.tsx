@@ -1,3 +1,4 @@
+import { NotesView } from '@/components/notes/NotesView';
 import { Box, Text } from '@/components/common';
 import { CommandList } from '@/components/commands/CommandList';
 import { EmptyState } from '@/components/commands/EmptyState';
@@ -35,11 +36,24 @@ export function RepoView({ repo, folder, work, view, onView, login, ...props }: 
   if (!repo) return <EmptyState />;
 
   const content = () => {
+    if (section === 'notes')
+      return (
+        <NotesView
+          key={repo.fullName}
+          repo={repo.fullName}
+          folder={folder}
+          ask={props.ask}
+          fail={props.fail}
+        />
+      );
     if (section === 'commands') {
       return (
         <Box className="min-h-0 flex-1 overflow-y-auto">
           {props.otherAccount && (
-            <Text size="xs" className="mb-2 rounded-lg bg-amber-100 p-2 text-amber-900">
+            <Text
+              size="xs"
+              className="mb-2 rounded-lg bg-amber-100 p-2 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200"
+            >
               {t('otherAccount', ...props.otherAccount)}
             </Text>
           )}
@@ -54,6 +68,8 @@ export function RepoView({ repo, folder, work, view, onView, login, ...props }: 
       <GitView
         key={folder}
         work={work}
+        repo={repo.fullName}
+        fail={props.fail}
         tab={view.tab}
         onTab={(tab) => onView({ tab })}
         login={login}
@@ -73,6 +89,7 @@ export function RepoView({ repo, folder, work, view, onView, login, ...props }: 
       <RepoHeader
         repo={repo}
         folder={folder}
+        work={work}
         actions={props.actions}
         onWeb={() => api.open(repo.url).catch(props.fail)}
       />

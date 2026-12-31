@@ -10,5 +10,7 @@ export { Grid } from './Grid';
 export { Image } from './Image';
 export { PlainButton } from './PlainButton';
 export { Select } from './Select';
+export { SplitPane } from './SplitPane';
+export { Splitter } from './Splitter';
 export { Heading, Text } from './Text';
 export { TextArea } from './TextArea';

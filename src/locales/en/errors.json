@@ -10,5 +10,10 @@
   "errGithubOnly": "Only github.com links can be opened",
   "errBadFolderName": "Invalid folder name",
   "errUnsafeDelete": "Not deleted: {0} is not the root folder of a git repository",
-  "errWrongRepo": "Not deleted: this folder is not a clone of {0}"
+  "errWrongRepo": "Not deleted: this folder is not a clone of {0}",
+  "errNoteName": "Invalid note name: {0}",
+  "errNoteTooBig": "File too large: {0}",
+  "errNoteExists": "{0} already exists in this folder, change the title.",
+  "errNoteChanged": "{0} was changed outside the app. Reopen it before saving.",
+  "errMergeConflict": "Merging {0} hit conflicts and was cancelled. Merge in the terminal to resolve them."
 }

@@ -11,6 +11,7 @@ export type Confirm = {
   text: string;
   warnings: string[];
   confirm: string;
+  tone?: 'primary';
   action: () => Promise<void>;
 };
 

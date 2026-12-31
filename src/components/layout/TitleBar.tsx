@@ -1,5 +1,6 @@
+import { useTheme } from '@/hooks/useTheme';
 import { Box, Grid, Heading, PlainButton, Row, Text } from '@/components/common';
-import { ArrowLeftRight, RefreshCw, Search, Settings } from 'lucide-react';
+import { ArrowLeftRight, RefreshCw, Search, Settings, Moon, Sun } from 'lucide-react';
 import { LanguageMenu } from '@/components/header/LanguageMenu';
 import { WindowButtons } from '@/components/header/WindowButtons';
 import type { Fail } from '@/hooks/useNotify';
@@ -11,6 +12,8 @@ const button = 'flex items-center gap-1.5 rounded-lg p-1.5 hover:bg-white/15 [&>
 
 export function TitleBar({ onSearch, onReload, onSettings, fail }: Props) {
   const { t } = useI18n();
+  const theme = useTheme();
+  const themeLabel = t(theme.theme === 'dark' ? 'themeLight' : 'themeDark');
   return (
     <Row as="header" gap={3} data-tauri-drag-region className="shrink-0 bg-[#1d1843] px-3 py-2 text-white">
       <Grid
@@ -42,6 +45,15 @@ export function TitleBar({ onSearch, onReload, onSettings, fail }: Props) {
       </PlainButton>
       <Row justify="end" gap={1} className="flex-1">
         <LanguageMenu />
+        <PlainButton
+          id="theme"
+          className={button}
+          title={themeLabel}
+          aria-label={themeLabel}
+          onClick={theme.toggle}
+        >
+          {theme.theme === 'dark' ? <Sun /> : <Moon />}
+        </PlainButton>
         <PlainButton className={button} title={t('reload')} aria-label={t('reload')} onClick={onReload}>
           <RefreshCw />
         </PlainButton>

@@ -1,5 +1,7 @@
+import { useSplit } from '@/hooks/useSplit';
+import { SidebarBranches } from '@/components/layout/SidebarBranches';
 import { useAppController } from '@/hooks/useAppController';
-import { Col, Grid } from '@/components/common';
+import { Col, Grid, Splitter } from '@/components/common';
 import { Dialogs } from '@/components/dialogs/Dialogs';
 import { AccountActions } from '@/components/layout/AccountActions';
 import { AccountSwitcher } from '@/components/layout/AccountSwitcher';
@@ -17,6 +19,8 @@ export function App() {
   const app = useAppController();
   const { accounts, state, selected, repo, folder, work, view, change, profile, fail, copy } = app;
   const { actions, clone, create, dialog, remove, runner, setDialog } = app;
+  // Vị trí tính từ mép trái của lưới, gồm cả thanh biểu tượng và khoảng cách.
+  const sidebar = useSplit({ id: 'sidebar', initial: 312, min: 270, max: 500, unit: 'px' });
 
   return (
     <Col className="h-full">
@@ -29,8 +33,10 @@ export function App() {
       <Grid
         as="main"
         gap={2}
-        className="min-h-0 flex-1 grid-cols-[232px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] p-2"
+        style={{ gridTemplateColumns: `64px ${sidebar.size - 80}px 0 minmax(0,1fr)` }}
+        className="min-h-0 flex-1 grid-rows-[minmax(0,1fr)] p-2"
       >
+        <NavList section={view.section} onSection={(section) => change({ section })} />
         <Col as="aside" gap={2} className="min-h-0 rounded-2xl bg-card p-2 shadow-sm">
           <AccountSwitcher
             accounts={state?.accounts ?? []}
@@ -50,15 +56,16 @@ export function App() {
             )}
           </AccountSwitcher>
           <ReposPane
-            key={selected}
+            key={`repos-${selected}`}
             repos={accounts.repos}
             selected={repo?.fullName ?? null}
             onSelect={accounts.setRepo}
             onCreate={() => selected && create.open(selected, profile)}
           />
-          <NavList section={view.section} onSection={(section) => change({ section })} />
+          <SidebarBranches key={`branches-${folder}`} work={work} view={view} onView={change} />
           <CliStatus state={state} />
         </Col>
+        <Splitter {...sidebar.handle} className="-ml-2 h-full" />
         <Col as="section" gap={2} className="min-h-0 min-w-0 rounded-2xl bg-card p-3 shadow-sm">
           <RepoView
             key={repo?.fullName}

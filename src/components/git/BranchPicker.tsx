@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useBranchPicker } from '@/hooks/useBranchPicker';
 import { Box, Button, Input, PlainButton, Text } from '@/components/common';
 import { cn } from 'cn';
@@ -6,9 +7,16 @@ import { Popover } from 'radix-ui';
 import { useI18n } from '@/i18n/useI18n';
 import type { WorkStatus } from '@/lib/api';
 
-type Props = { status: WorkStatus; disabled: boolean; onSwitch: (branch: string) => void };
+type Props = {
+  status: WorkStatus;
+  disabled: boolean;
+  onSwitch: (branch: string) => void;
+  /** Mặc định là ô chuyển nhánh; truyền vào để dùng cho việc khác, ví dụ merge. */
+  id?: string;
+  label?: ReactNode;
+};
 
-export function BranchPicker({ status, disabled, onSwitch }: Props) {
+export function BranchPicker({ status, disabled, onSwitch, id = 'branch', label }: Props) {
   const { t } = useI18n();
   const picker = useBranchPicker(status, onSwitch);
   const { local, remote, active, hidden } = picker;
@@ -41,17 +49,19 @@ export function BranchPicker({ status, disabled, onSwitch }: Props) {
     <Popover.Root open={picker.open} onOpenChange={picker.toggle}>
       <Popover.Trigger asChild>
         <Button
-          id="branch"
+          id={id}
           variant="outline"
           size="xs"
-          aria-label={t('branch')}
-          title={status.branch}
+          aria-label={label ? undefined : t('branch')}
+          title={label ? undefined : status.branch}
           disabled={disabled}
           className="max-w-48 min-w-0 font-semibold"
         >
-          <Text as="span" truncate>
-            {status.branch}
-          </Text>
+          {label ?? (
+            <Text as="span" truncate>
+              {status.branch}
+            </Text>
+          )}
           <ChevronDown />
         </Button>
       </Popover.Trigger>
@@ -59,7 +69,7 @@ export function BranchPicker({ status, disabled, onSwitch }: Props) {
         <Popover.Content
           align="start"
           sideOffset={4}
-          className="z-50 flex max-h-96 w-80 flex-col gap-1 rounded-md border bg-white p-1.5 text-xs shadow-lg"
+          className="z-50 flex max-h-96 w-80 flex-col gap-1 rounded-md border bg-popover p-1.5 text-xs shadow-lg"
         >
           <Input
             type="search"

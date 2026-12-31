@@ -19,7 +19,7 @@ export const stateKeys: Record<string, Key> = {
 };
 
 export const tone = (state: string) => {
-  if (state === 'open' || state === 'success') return 'text-emerald-700';
-  if (['failure', 'cancelled', 'closed'].includes(state)) return 'text-red-700';
-  return runningStates.includes(state) ? 'text-amber-700' : '';
+  if (state === 'open' || state === 'success') return 'text-emerald-700 dark:text-emerald-300';
+  if (['failure', 'cancelled', 'closed'].includes(state)) return 'text-red-700 dark:text-red-300';
+  return runningStates.includes(state) ? 'text-amber-700 dark:text-amber-300' : '';
 };

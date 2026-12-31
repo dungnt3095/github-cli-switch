@@ -34,7 +34,7 @@ export function AccountSwitcher({ accounts, selected, onSelect, onLogin, childre
           <Box as="li" key={a.login}>
             <PlainButton
               className={cn(
-                'account flex w-full items-center gap-2 rounded-lg border bg-white px-2 py-1 text-left',
+                'account flex w-full items-center gap-2 rounded-lg border bg-popover px-2 py-1 text-left',
                 a.login === selected && 'border-ring bg-secondary font-semibold',
               )}
               title={a.active ? t('active') : undefined}

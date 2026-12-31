@@ -10,5 +10,10 @@
   "errGithubOnly": "Chỉ mở link github.com",
   "errBadFolderName": "Tên thư mục không hợp lệ",
   "errUnsafeDelete": "Không xoá: {0} không phải thư mục gốc của một repo git",
-  "errWrongRepo": "Không xoá: thư mục này không phải bản clone của {0}"
+  "errWrongRepo": "Không xoá: thư mục này không phải bản clone của {0}",
+  "errNoteName": "Tên ghi chú không hợp lệ: {0}",
+  "errNoteTooBig": "File quá lớn: {0}",
+  "errNoteExists": "Đã có file {0} trong thư mục này, hãy đổi tiêu đề.",
+  "errNoteChanged": "{0} đã bị sửa bên ngoài app. Mở lại file trước khi lưu.",
+  "errMergeConflict": "Gộp {0} bị xung đột nên đã huỷ. Hãy gộp bằng terminal để sửa xung đột."
 }

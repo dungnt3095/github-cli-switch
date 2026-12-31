@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { Change, Commit, GhItem, GhJob, GhKind, Refs, WorkStatus } from './gitTypes';
 
-export type SyncAction = 'fetch' | 'pull' | 'push';
+export type SyncAction = 'fetch' | 'pull' | 'rebase' | 'push';
 export type StashAction = 'push' | 'pop' | 'apply' | 'drop';
 
 export const workApi = {
@@ -14,6 +14,7 @@ export const workApi = {
     invoke<void>('work_commit', { dir, subject, body, amend }),
   workSwitch: (dir: string, name: string, create: boolean) =>
     invoke<void>('work_switch', { dir, name, create }),
+  workMerge: (dir: string, name: string) => invoke<void>('work_merge', { dir, name }),
   workSync: (dir: string, action: SyncAction, login: string | null) =>
     invoke<void>('work_sync', { dir, action, login }),
   historyLog: (dir: string, revision: string) => invoke<Commit[]>('history_log', { dir, revision }),

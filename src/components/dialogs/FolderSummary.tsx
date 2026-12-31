@@ -39,9 +39,11 @@ export function FolderSummary({ result, accepted, profile, onAccept }: Props) {
       </Text>
       {!hasCommits && profile && <Text>{t('author', `${profile.name} <${profile.email}>`)}</Text>}
       {!hasCommits && !profile && <Text tone="danger">{t('errNoIdentity')}</Text>}
-      {hasCommits && files > 0 && <Text className="text-amber-800">{t('notPushed', files)}</Text>}
+      {hasCommits && files > 0 && (
+        <Text className="text-amber-800 dark:text-amber-300">{t('notPushed', files)}</Text>
+      )}
       {sensitive.length > 0 && (
-        <Box className="rounded-lg bg-amber-100 p-2 text-amber-900">
+        <Box className="rounded-lg bg-amber-100 p-2 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">
           <Text>{t('secretFiles')}</Text>
           <Box as="ul" className="selectable my-1 max-h-20 overflow-y-auto font-mono">
             {sensitive.map((file) => (

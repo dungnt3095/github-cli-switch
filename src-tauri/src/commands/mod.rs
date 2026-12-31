@@ -2,6 +2,7 @@ pub mod accounts;
 pub mod folders;
 pub mod history;
 pub mod login;
+pub mod notes;
 pub mod terminal;
 pub mod update;
 pub mod work;

@@ -19,7 +19,7 @@ export function CommandList({ repo, onRun }: { repo: string; onRun: (command: Co
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t('searchCommand')}
-          className="bg-white pl-8"
+          className="bg-popover pl-8"
         />
       </Box>
       <CommandGroupList groups={REPO_GROUPS} repo={repo} query={query} open onRun={onRun} />

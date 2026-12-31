@@ -23,6 +23,7 @@ pub fn sync(dir: &Path, action: &str, token: Option<&str>) -> Result<()> {
     let args: &[&str] = match action {
         "fetch" => &["fetch", "--prune"],
         "pull" => &["pull", "--ff-only"],
+        "rebase" => &["pull", "--rebase"],
         "push" if succeeds(dir, &["rev-parse", "--abbrev-ref", "@{upstream}"])? => &["push"],
         "push" => &["push", "-u", "origin", "HEAD"],
         _ => return Err("E:errBadAction".into()),
@@ -36,6 +37,28 @@ pub fn sync(dir: &Path, action: &str, token: Option<&str>) -> Result<()> {
         "-c",
         "credential.https://github.com.helper=!gh auth git-credential",
     ];
-    run("git", &[&helper[..], args].concat(), token)?;
+    let done = run("git", &[&helper[..], args].concat(), token);
+    // Rebase vướng xung đột thì huỷ, để thư mục trở về như trước khi bấm.
+    if done.is_err() && action == "rebase" && succeeds(dir, &["rev-parse", "-q", "--verify", "REBASE_HEAD"])?
+    {
+        git(dir, &["rebase", "--abort"])?;
+    }
+    done?;
+    Ok(())
+}
+
+/// Gộp `name` vào nhánh đang đứng. Xung đột thì huỷ và báo lỗi, không để dở dang.
+pub fn merge(dir: &Path, name: &str) -> Result<()> {
+    if name.starts_with('-')
+        || !succeeds(dir, &["rev-parse", "-q", "--verify", &format!("{name}^{{commit}}")])?
+    {
+        return Err(format!("E:errBadBranch|{name}"));
+    }
+    let done = git(dir, &["merge", "--no-edit", name]);
+    if done.is_err() && succeeds(dir, &["rev-parse", "-q", "--verify", "MERGE_HEAD"])? {
+        git(dir, &["merge", "--abort"])?;
+        return Err(format!("E:errMergeConflict|{name}"));
+    }
+    done?;
     Ok(())
 }

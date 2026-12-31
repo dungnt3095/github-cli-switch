@@ -20,7 +20,7 @@ export function ProfileField({ id, label, icon: Icon, value, onChange, onCopy }:
         <Icon className="size-4" />
         {label}
       </Label>
-      <Flex className="rounded-md border bg-white focus-within:border-ring">
+      <Flex className="rounded-md border bg-popover focus-within:border-ring">
         <Input
           id={id}
           value={value}

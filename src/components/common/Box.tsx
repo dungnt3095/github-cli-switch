@@ -11,5 +11,5 @@ export type BoxOwn = {
 /** Khối cơ bản. `as` đổi thẻ HTML, mặc định là div. */
 export function Box<T extends ElementType = 'div'>({ as, panel, className, ...props }: PolyProps<T, BoxOwn>) {
   const Tag: ElementType = as ?? 'div';
-  return <Tag className={cn(panel && 'rounded-lg border bg-white', className) || undefined} {...props} />;
+  return <Tag className={cn(panel && 'rounded-lg border bg-popover', className) || undefined} {...props} />;
 }

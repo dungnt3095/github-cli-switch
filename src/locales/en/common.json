@@ -15,5 +15,7 @@
   "copied": "Copied",
   "cancel": "Cancel",
   "choose": "Browse",
-  "chooseFolder": "Choose a folder"
+  "chooseFolder": "Choose a folder",
+  "resizePane": "Drag to resize (double-click to reset)",
+  "wrapLines": "Wrap lines"
 }

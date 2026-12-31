@@ -1,5 +1,6 @@
-import { Row, Text } from '@/components/common';
-import { FileCode } from 'lucide-react';
+import { useStored } from '@/hooks/useStored';
+import { Button, Row, Text } from '@/components/common';
+import { FileCode, WrapText } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
 import type { WorkTree } from '@/hooks/useWorkTree';
 import { useDiff } from '@/hooks/useDiff';
@@ -12,6 +13,7 @@ type Props = { work: WorkTree; selection: Selection | null; files: Change[] };
 export function DiffPanel({ work, selection, files }: Props) {
   const { t } = useI18n();
   const { path, diff } = useDiff(work, selection, files);
+  const [wrap, setWrap] = useStored('wrapDiff', true);
   if (!selection)
     return (
       <Text tone="muted" className="m-auto p-4 text-center">
@@ -39,22 +41,38 @@ export function DiffPanel({ work, selection, files }: Props) {
               as="span"
               size="xs"
               weight="bold"
-              className="rounded bg-emerald-100 px-1.5 text-emerald-700"
+              className="rounded bg-emerald-100 px-1.5 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
             >
               +{diff.added}
             </Text>
-            <Text as="span" size="xs" weight="bold" className="rounded bg-red-100 px-1.5 text-red-700">
+            <Text
+              as="span"
+              size="xs"
+              weight="bold"
+              className="rounded bg-red-100 px-1.5 text-red-700 dark:bg-red-500/20 dark:text-red-300"
+            >
               -{diff.removed}
             </Text>
           </>
         )}
+        <Button
+          id="wrap-diff"
+          variant={wrap ? 'default' : 'outline'}
+          size="icon-xs"
+          aria-pressed={wrap}
+          title={t('wrapLines')}
+          aria-label={t('wrapLines')}
+          onClick={() => setWrap(!wrap)}
+        >
+          <WrapText />
+        </Button>
       </Row>
       {!diff ? (
         <Text size="xs" className="p-3">
           {t('loading')}
         </Text>
       ) : (
-        <DiffLines lines={diff.lines} />
+        <DiffLines lines={diff.lines} wrap={wrap} />
       )}
     </>
   );
