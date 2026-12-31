@@ -10,5 +10,7 @@
   "loginWindow": "Đăng nhập GitHub (dán mã bằng Ctrl+V)",
   "newTerminal": "Terminal mới ở thư mục home",
   "closeTab": "Đóng tab",
-  "resizeTerminal": "Kéo để đổi độ cao, bấm đúp để phóng to"
+  "resizeTerminal": "Kéo để đổi độ cao, bấm đúp để phóng to",
+  "finished": "✓ Lệnh đã chạy xong.",
+  "finishedFailed": "✗ Lệnh dừng với mã lỗi {0}."
 }

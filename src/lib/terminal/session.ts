@@ -1,3 +1,4 @@
+import { translator } from '@/i18n/translate';
 import type { RunEvent, Size } from '@/lib/api';
 import { showTab, terminalStore } from './store';
 import { viewOf } from './views';
@@ -29,6 +30,10 @@ export async function session(id: string, title: string, start: Start, onData?: 
     throw error;
   }
   const code = await exit;
+  // Ghi một dòng ngay dưới đầu ra và ẩn con trỏ, để thấy rõ lệnh đã dừng.
+  const t = translator(document.documentElement.lang === 'en' ? 'en' : 'vi');
+  const line = code === 0 ? t('finished') : t('finishedFailed', code);
+  term.write(`\r\n\x1b[${code === 0 ? 32 : 31}m${line}\x1b[0m\r\n\x1b[?25l`);
   terminalStore.setTab(id, {
     busy: false,
     status: code === 0 ? ['done'] : ['failed', code],

@@ -10,5 +10,7 @@
   "loginWindow": "Sign in to GitHub (paste the code with Ctrl+V)",
   "newTerminal": "New terminal in the home folder",
   "closeTab": "Close tab",
-  "resizeTerminal": "Drag to resize, double-click to maximise"
+  "resizeTerminal": "Drag to resize, double-click to maximise",
+  "finished": "✓ Command finished.",
+  "finishedFailed": "✗ Command stopped with exit code {0}."
 }
