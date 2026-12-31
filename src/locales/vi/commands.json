@@ -1,0 +1,22 @@
+{
+  "actions": "Thao tác với repository",
+  "emptyTitle": "Chọn một repository để xem lệnh",
+  "emptyText": "Chọn một repo từ danh sách bên trái để xem các lệnh GitHub CLI và thao tác nhanh.",
+  "featureView": "Xem lệnh nhanh",
+  "featureRun": "Chạy lệnh ngay",
+  "featurePin": "Ghim repo hay dùng",
+  "searchCommand": "Tìm lệnh hoặc mô tả...",
+  "generalCommands": "Lệnh chung (không gắn riêng với repo)",
+  "run": "Chạy",
+  "runTitle": "Chạy lệnh",
+  "dangerTitle": "⚠ Lệnh xoá / khó hoàn tác",
+  "runIn": "Chạy trong thư mục",
+  "runAs": "Chạy bằng tài khoản {0}.",
+  "runAsActive": "Chạy bằng tài khoản gh đang dùng.",
+  "cloneTitle": "Clone {0}",
+  "cloneParent": "Lưu vào thư mục",
+  "cloneName": "Tên thư mục của repo",
+  "cloneNote": "Clone bằng tài khoản {0}; đặt user.name = {1}, user.email = {2} riêng cho repo này.",
+  "cloneNoteNoProfile": "Clone bằng tài khoản {0}. Acc này chưa lưu user.name/email nên repo sẽ dùng git config global.",
+  "clonedTo": "Đã clone về {0}"
+}

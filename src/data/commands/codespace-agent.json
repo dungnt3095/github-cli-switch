@@ -1,0 +1,33 @@
+{
+  "title": {
+    "vi": "Codespace & agent",
+    "en": "Codespace & agent"
+  },
+  "items": [
+    {
+      "cmd": "gh codespace create -R {repo}",
+      "vi": "Tạo codespace cho repo",
+      "en": "Create a codespace for the repo"
+    },
+    {
+      "cmd": "gh codespace list -R {repo}",
+      "vi": "Liệt kê codespace của repo",
+      "en": "List the repo's codespaces"
+    },
+    {
+      "cmd": "gh agent-task create \"<mô tả việc>\" -R {repo}",
+      "vi": "Giao việc cho Copilot coding agent",
+      "en": "Assign a task to the Copilot coding agent"
+    },
+    {
+      "cmd": "gh skill install {repo}",
+      "vi": "Cài agent skill từ repo này (nếu repo có skill)",
+      "en": "Install an agent skill from this repo (if it has one)"
+    },
+    {
+      "cmd": "gh skill preview {repo}",
+      "vi": "Xem trước skill trong repo",
+      "en": "Preview a skill in the repo"
+    }
+  ]
+}

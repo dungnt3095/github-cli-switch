@@ -1,0 +1,19 @@
+{
+  "subtitle": "Quản lý tài khoản, repository và thao tác GitHub CLI nhanh chóng",
+  "minimize": "Thu nhỏ",
+  "maximize": "Phóng to",
+  "close": "Đóng",
+  "hide": "Ẩn",
+  "language": "Ngôn ngữ",
+  "loading": "Đang tải...",
+  "reload": "Tải lại",
+  "terminal": "Terminal",
+  "notLoggedIn": "(chưa đăng nhập)",
+  "empty": "trống",
+  "mismatch": "⚠ git config đang lệch với acc gh",
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "cancel": "Huỷ",
+  "choose": "Chọn",
+  "chooseFolder": "Chọn thư mục"
+}

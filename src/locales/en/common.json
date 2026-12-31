@@ -1,0 +1,19 @@
+{
+  "subtitle": "Manage accounts and repositories, and run GitHub CLI commands quickly",
+  "minimize": "Minimise",
+  "maximize": "Maximise",
+  "close": "Close",
+  "hide": "Hide",
+  "language": "Language",
+  "loading": "Loading...",
+  "reload": "Reload",
+  "terminal": "Terminal",
+  "notLoggedIn": "(not signed in)",
+  "empty": "empty",
+  "mismatch": "⚠ git config does not match the gh account",
+  "copy": "Copy",
+  "copied": "Copied",
+  "cancel": "Cancel",
+  "choose": "Browse",
+  "chooseFolder": "Choose a folder"
+}

@@ -1,0 +1,43 @@
+{
+  "title": {
+    "vi": "Tìm kiếm, API & attestation",
+    "en": "Search, API & attestation"
+  },
+  "items": [
+    {
+      "cmd": "gh search code \"<từ khoá>\" --repo {repo}",
+      "vi": "Tìm trong code của repo",
+      "en": "Search the repo's code"
+    },
+    {
+      "cmd": "gh search commits \"<từ khoá>\" --repo {repo}",
+      "vi": "Tìm commit",
+      "en": "Search commits"
+    },
+    {
+      "cmd": "gh search issues \"<từ khoá>\" --repo {repo}",
+      "vi": "Tìm issue",
+      "en": "Search issues"
+    },
+    {
+      "cmd": "gh search prs \"<từ khoá>\" --repo {repo}",
+      "vi": "Tìm pull request",
+      "en": "Search pull requests"
+    },
+    {
+      "cmd": "gh api repos/{repo}",
+      "vi": "Gọi GitHub REST API cho repo này",
+      "en": "Call the GitHub REST API for this repo"
+    },
+    {
+      "cmd": "gh attestation verify <file> --repo {repo}",
+      "vi": "Xác minh nguồn gốc file build từ repo",
+      "en": "Verify where a built file came from"
+    },
+    {
+      "cmd": "gh attestation download <file> --repo {repo}",
+      "vi": "Tải attestation của file",
+      "en": "Download a file's attestation"
+    }
+  ]
+}

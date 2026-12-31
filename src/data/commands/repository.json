@@ -1,0 +1,101 @@
+{
+  "title": {
+    "vi": "Repository",
+    "en": "Repository"
+  },
+  "items": [
+    {
+      "cmd": "gh repo view {repo}",
+      "vi": "Xem mô tả và README của repo",
+      "en": "View the repo description and README"
+    },
+    {
+      "cmd": "gh repo view {repo} --web",
+      "vi": "Mở repo trên trình duyệt",
+      "en": "Open the repo in the browser"
+    },
+    {
+      "cmd": "gh repo clone {repo}",
+      "vi": "Clone repo về máy",
+      "en": "Clone the repo to this machine"
+    },
+    {
+      "cmd": "gh repo fork {repo} --clone",
+      "vi": "Fork repo về tài khoản của bạn rồi clone",
+      "en": "Fork the repo to your account and clone it"
+    },
+    {
+      "cmd": "gh repo sync",
+      "vi": "Đồng bộ repo local với bản trên GitHub (chạy trong thư mục repo)",
+      "en": "Sync the local repo with GitHub (run inside the repo folder)"
+    },
+    {
+      "cmd": "gh repo sync {repo}",
+      "vi": "Đồng bộ fork trên GitHub với repo gốc (khi {repo} là fork)",
+      "en": "Sync a fork on GitHub with its parent (when {repo} is a fork)"
+    },
+    {
+      "cmd": "gh repo set-default {repo}",
+      "vi": "Đặt repo mặc định cho thư mục đang đứng",
+      "en": "Set the default repo for the current folder"
+    },
+    {
+      "cmd": "gh repo edit {repo} --description \"<mô tả>\"",
+      "vi": "Sửa mô tả repo",
+      "en": "Edit the repo description"
+    },
+    {
+      "cmd": "gh repo edit {repo} --default-branch <nhánh>",
+      "vi": "Đổi nhánh mặc định",
+      "en": "Change the default branch"
+    },
+    {
+      "cmd": "gh repo rename <tên-mới> -R {repo}",
+      "vi": "Đổi tên repo",
+      "en": "Rename the repo",
+      "danger": true
+    },
+    {
+      "cmd": "gh repo archive {repo}",
+      "vi": "Lưu trữ repo (chuyển sang chỉ đọc)",
+      "en": "Archive the repo (make it read-only)",
+      "danger": true
+    },
+    {
+      "cmd": "gh repo unarchive {repo}",
+      "vi": "Bỏ lưu trữ repo",
+      "en": "Unarchive the repo"
+    },
+    {
+      "cmd": "gh repo delete {repo}",
+      "vi": "Xoá repo vĩnh viễn",
+      "en": "Delete the repo permanently",
+      "danger": true
+    },
+    {
+      "cmd": "gh repo create <tên-repo> --private --clone",
+      "vi": "Tạo repo mới (private) và clone về",
+      "en": "Create a new private repo and clone it"
+    },
+    {
+      "cmd": "gh repo list {owner}",
+      "vi": "Liệt kê repo của chủ sở hữu này",
+      "en": "List this owner's repos"
+    },
+    {
+      "cmd": "gh repo read-dir <đường-dẫn> -R {repo}",
+      "vi": "Liệt kê file trong một thư mục mà không cần clone",
+      "en": "List files in a directory without cloning"
+    },
+    {
+      "cmd": "gh repo read-file <đường-dẫn> -R {repo}",
+      "vi": "Đọc nội dung một file mà không cần clone",
+      "en": "Read a file without cloning"
+    },
+    {
+      "cmd": "gh browse -R {repo}",
+      "vi": "Mở repo, issue, file... trên trình duyệt",
+      "en": "Open the repo, issues or files in the browser"
+    }
+  ]
+}

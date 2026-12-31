@@ -1,0 +1,14 @@
+{
+  "tabGh": "gh command",
+  "stop": "Stop",
+  "externalBrowser": "Use external browser",
+  "running": "Running...",
+  "done": "✓ Done",
+  "failed": "✗ Failed (code {0})",
+  "startFailed": "Could not start",
+  "loginCode": "Code {0} (copied, paste it on the sign-in page)",
+  "loginWindow": "Sign in to GitHub (paste the code with Ctrl+V)",
+  "newTerminal": "New terminal in the home folder",
+  "closeTab": "Close tab",
+  "resizeTerminal": "Drag to resize, double-click to maximise"
+}

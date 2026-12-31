@@ -1,0 +1,14 @@
+{
+  "errBusy": "A command is already running. Stop it first.",
+  "errNotFound": "\"{0}\" was not found. Install it, then reopen the app.",
+  "errBadLogin": "Invalid account name",
+  "errNoName": "Enter user.name",
+  "errBadEmail": "Invalid user.email",
+  "errBadPath": "Invalid path",
+  "errNoDir": "Folder does not exist: {0}",
+  "errGhOnly": "Only gh commands can be run",
+  "errGithubOnly": "Only github.com links can be opened",
+  "errBadFolderName": "Invalid folder name",
+  "errUnsafeDelete": "Not deleted: {0} is not the root folder of a git repository",
+  "errWrongRepo": "Not deleted: this folder is not a clone of {0}"
+}

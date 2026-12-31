@@ -1,0 +1,90 @@
+{
+  "title": {
+    "vi": "Alias, extension & skill",
+    "en": "Aliases, extensions & skills"
+  },
+  "items": [
+    {
+      "cmd": "gh alias list",
+      "vi": "Liệt kê alias",
+      "en": "List aliases"
+    },
+    {
+      "cmd": "gh alias set <tên> \"<lệnh>\"",
+      "vi": "Tạo lệnh tắt",
+      "en": "Create a shortcut command"
+    },
+    {
+      "cmd": "gh alias import <file>",
+      "vi": "Nhập alias từ file YAML",
+      "en": "Import aliases from a YAML file"
+    },
+    {
+      "cmd": "gh alias delete <tên>",
+      "vi": "Xoá alias",
+      "en": "Delete an alias",
+      "danger": true
+    },
+    {
+      "cmd": "gh extension list",
+      "vi": "Liệt kê extension đã cài",
+      "en": "List installed extensions"
+    },
+    {
+      "cmd": "gh extension search <từ-khoá>",
+      "vi": "Tìm extension",
+      "en": "Search extensions"
+    },
+    {
+      "cmd": "gh extension browse",
+      "vi": "Duyệt extension trong giao diện terminal",
+      "en": "Browse extensions in the terminal"
+    },
+    {
+      "cmd": "gh extension install <owner/repo>",
+      "vi": "Cài extension",
+      "en": "Install an extension"
+    },
+    {
+      "cmd": "gh extension upgrade --all",
+      "vi": "Cập nhật extension",
+      "en": "Upgrade all extensions"
+    },
+    {
+      "cmd": "gh extension exec <tên>",
+      "vi": "Chạy extension trùng tên với lệnh có sẵn",
+      "en": "Run an extension that shares a built-in command name"
+    },
+    {
+      "cmd": "gh extension create <tên>",
+      "vi": "Tạo extension mới",
+      "en": "Create a new extension"
+    },
+    {
+      "cmd": "gh extension remove <tên>",
+      "vi": "Gỡ extension",
+      "en": "Remove an extension",
+      "danger": true
+    },
+    {
+      "cmd": "gh skill search <từ-khoá>",
+      "vi": "Tìm agent skill",
+      "en": "Search agent skills"
+    },
+    {
+      "cmd": "gh skill list",
+      "vi": "Liệt kê skill đã cài",
+      "en": "List installed skills"
+    },
+    {
+      "cmd": "gh skill update",
+      "vi": "Cập nhật skill",
+      "en": "Update skills"
+    },
+    {
+      "cmd": "gh skill publish",
+      "vi": "Phát hành skill",
+      "en": "Publish a skill"
+    }
+  ]
+}

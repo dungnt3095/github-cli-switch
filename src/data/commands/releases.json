@@ -1,0 +1,60 @@
+{
+  "title": {
+    "vi": "Release",
+    "en": "Release"
+  },
+  "items": [
+    {
+      "cmd": "gh release list -R {repo}",
+      "vi": "Liệt kê release",
+      "en": "List releases"
+    },
+    {
+      "cmd": "gh release view <tag> -R {repo}",
+      "vi": "Xem một release",
+      "en": "View a release"
+    },
+    {
+      "cmd": "gh release create <tag> -R {repo} --generate-notes",
+      "vi": "Tạo release, tự sinh ghi chú",
+      "en": "Create a release with generated notes"
+    },
+    {
+      "cmd": "gh release edit <tag> -R {repo}",
+      "vi": "Sửa release",
+      "en": "Edit a release"
+    },
+    {
+      "cmd": "gh release upload <tag> <file> -R {repo}",
+      "vi": "Đính kèm file vào release",
+      "en": "Attach a file to a release"
+    },
+    {
+      "cmd": "gh release download <tag> -R {repo}",
+      "vi": "Tải file của release",
+      "en": "Download release files"
+    },
+    {
+      "cmd": "gh release verify <tag> -R {repo}",
+      "vi": "Kiểm tra attestation của release",
+      "en": "Verify a release attestation"
+    },
+    {
+      "cmd": "gh release verify-asset <tag> <file> -R {repo}",
+      "vi": "Kiểm tra file tải về đúng là của release",
+      "en": "Verify a downloaded file belongs to a release"
+    },
+    {
+      "cmd": "gh release delete-asset <tag> <tên-file> -R {repo}",
+      "vi": "Xoá file đính kèm",
+      "en": "Delete an attached file",
+      "danger": true
+    },
+    {
+      "cmd": "gh release delete <tag> -R {repo}",
+      "vi": "Xoá release",
+      "en": "Delete a release",
+      "danger": true
+    }
+  ]
+}

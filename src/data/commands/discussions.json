@@ -1,0 +1,33 @@
+{
+  "title": {
+    "vi": "Discussion",
+    "en": "Discussion"
+  },
+  "items": [
+    {
+      "cmd": "gh discussion list -R {repo}",
+      "vi": "Liệt kê discussion",
+      "en": "List discussions"
+    },
+    {
+      "cmd": "gh discussion view <số> -R {repo}",
+      "vi": "Xem một discussion",
+      "en": "View a discussion"
+    },
+    {
+      "cmd": "gh discussion create -R {repo}",
+      "vi": "Tạo discussion mới",
+      "en": "Create a discussion"
+    },
+    {
+      "cmd": "gh discussion comment <số> -R {repo}",
+      "vi": "Bình luận vào discussion",
+      "en": "Comment on a discussion"
+    },
+    {
+      "cmd": "gh discussion edit <số> -R {repo}",
+      "vi": "Sửa discussion",
+      "en": "Edit a discussion"
+    }
+  ]
+}

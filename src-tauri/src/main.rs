@@ -1,0 +1,65 @@
+// Không mở cửa sổ console trên Windows ở bản release.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod commands;
+
+use commands::{accounts, folders, login, terminal};
+use tauri::Manager;
+
+fn main() {
+    // gh gọi lại chính app làm "trình duyệt" khi trang đăng nhập đã mở trong app.
+    if std::env::args().any(|a| a == login::NOOP_BROWSER) {
+        return;
+    }
+    // App mở từ Finder chỉ có PATH tối thiểu, thiếu gh của Homebrew và lệnh `code`.
+    #[cfg(target_os = "macos")]
+    std::env::set_var(
+        "PATH",
+        format!(
+            "/opt/homebrew/bin:/usr/local/bin:{}:/Applications/Visual Studio Code.app/Contents/Resources/app/bin",
+            std::env::var("PATH").unwrap_or_default()
+        ),
+    );
+    tauri::Builder::default()
+        // Phải đăng ký đầu tiên: mở lần hai thì chỉ đưa cửa sổ cũ lên.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.set_focus();
+            }
+        }))
+        .plugin(tauri_plugin_clipboard_manager::init())
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
+        .manage(terminal::Running::default())
+        .invoke_handler(tauri::generate_handler![
+            accounts::state,
+            accounts::suggest,
+            accounts::save,
+            accounts::switch,
+            accounts::remove_account,
+            accounts::repos,
+            terminal::run_start,
+            terminal::shell_start,
+            terminal::run_input,
+            terminal::run_resize,
+            terminal::run_stop,
+            folders::pick_folder,
+            folders::home_dir,
+            folders::join_path,
+            folders::dir_exists,
+            folders::open_folder,
+            folders::open_vscode,
+            folders::set_identity,
+            folders::inspect_repo,
+            folders::trash_repo,
+            folders::inspect_folder,
+            folders::prepare_folder,
+            login::open_login,
+            login::close_login,
+            login::copy,
+            login::open,
+        ])
+        .run(tauri::generate_context!())
+        .expect("failed to start the app");
+}

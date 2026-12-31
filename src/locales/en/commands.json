@@ -1,0 +1,22 @@
+{
+  "actions": "Repository actions",
+  "emptyTitle": "Select a repository to see commands",
+  "emptyText": "Pick a repo from the list to see GitHub CLI commands and quick actions.",
+  "featureView": "Browse commands",
+  "featureRun": "Run them here",
+  "featurePin": "Pin favourite repos",
+  "searchCommand": "Search commands or descriptions...",
+  "generalCommands": "General commands (not tied to this repo)",
+  "run": "Run",
+  "runTitle": "Run command",
+  "dangerTitle": "⚠ Destructive / hard to undo",
+  "runIn": "Run in folder",
+  "runAs": "Runs as {0}.",
+  "runAsActive": "Runs as the active gh account.",
+  "cloneTitle": "Clone {0}",
+  "cloneParent": "Save into folder",
+  "cloneName": "Folder name for the repo",
+  "cloneNote": "Clones as {0} and sets user.name = {1}, user.email = {2} for this repo only.",
+  "cloneNoteNoProfile": "Clones as {0}. This account has no saved user.name/email, so the repo uses the global git config.",
+  "clonedTo": "Cloned into {0}"
+}

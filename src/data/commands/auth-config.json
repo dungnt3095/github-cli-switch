@@ -1,0 +1,106 @@
+{
+  "title": {
+    "vi": "Tài khoản & cấu hình gh",
+    "en": "Accounts & gh configuration"
+  },
+  "items": [
+    {
+      "cmd": "gh auth login --web",
+      "vi": "Đăng nhập thêm tài khoản",
+      "en": "Sign in to another account"
+    },
+    {
+      "cmd": "gh auth status",
+      "vi": "Xem các tài khoản đã đăng nhập",
+      "en": "Show signed-in accounts"
+    },
+    {
+      "cmd": "gh auth switch",
+      "vi": "Đổi tài khoản đang dùng",
+      "en": "Switch the active account"
+    },
+    {
+      "cmd": "gh auth refresh -s <scope>",
+      "vi": "Cấp thêm quyền cho token",
+      "en": "Grant the token more scopes"
+    },
+    {
+      "cmd": "gh auth setup-git",
+      "vi": "Cho git dùng gh để xác thực HTTPS",
+      "en": "Let git authenticate HTTPS through gh"
+    },
+    {
+      "cmd": "gh auth token",
+      "vi": "In token hiện tại (cẩn thận, là bí mật)",
+      "en": "Print the current token (keep it secret)"
+    },
+    {
+      "cmd": "gh auth logout",
+      "vi": "Đăng xuất tài khoản",
+      "en": "Sign out of an account",
+      "danger": true
+    },
+    {
+      "cmd": "gh config list",
+      "vi": "Xem cấu hình gh",
+      "en": "Show gh configuration"
+    },
+    {
+      "cmd": "gh config get <khoá>",
+      "vi": "Đọc một cấu hình",
+      "en": "Read a setting"
+    },
+    {
+      "cmd": "gh config set <khoá> <giá-trị>",
+      "vi": "Đặt cấu hình (editor, git_protocol...)",
+      "en": "Change a setting (editor, git_protocol...)"
+    },
+    {
+      "cmd": "gh config clear-cache",
+      "vi": "Xoá cache của gh",
+      "en": "Clear the gh cache"
+    },
+    {
+      "cmd": "gh ssh-key list",
+      "vi": "Liệt kê SSH key của tài khoản",
+      "en": "List the account's SSH keys"
+    },
+    {
+      "cmd": "gh ssh-key add <file.pub>",
+      "vi": "Thêm SSH key",
+      "en": "Add an SSH key"
+    },
+    {
+      "cmd": "gh ssh-key delete <id>",
+      "vi": "Xoá SSH key",
+      "en": "Delete an SSH key",
+      "danger": true
+    },
+    {
+      "cmd": "gh gpg-key list",
+      "vi": "Liệt kê GPG key",
+      "en": "List GPG keys"
+    },
+    {
+      "cmd": "gh gpg-key add <file>",
+      "vi": "Thêm GPG key",
+      "en": "Add a GPG key"
+    },
+    {
+      "cmd": "gh gpg-key delete <key-id>",
+      "vi": "Xoá GPG key",
+      "en": "Delete a GPG key",
+      "danger": true
+    },
+    {
+      "cmd": "gh status",
+      "vi": "Tổng hợp việc liên quan đến bạn trên GitHub",
+      "en": "Summary of work relevant to you on GitHub"
+    },
+    {
+      "cmd": "gh org list",
+      "vi": "Liệt kê tổ chức bạn tham gia",
+      "en": "List your organizations"
+    }
+  ]
+}

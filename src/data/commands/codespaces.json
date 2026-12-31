@@ -1,0 +1,74 @@
+{
+  "title": {
+    "vi": "Codespace (thao tác chung)",
+    "en": "Codespace (general)"
+  },
+  "items": [
+    {
+      "cmd": "gh codespace ssh",
+      "vi": "SSH vào codespace",
+      "en": "SSH into a codespace"
+    },
+    {
+      "cmd": "gh codespace code",
+      "vi": "Mở codespace bằng VS Code",
+      "en": "Open a codespace in VS Code"
+    },
+    {
+      "cmd": "gh codespace jupyter",
+      "vi": "Mở codespace bằng JupyterLab",
+      "en": "Open a codespace in JupyterLab"
+    },
+    {
+      "cmd": "gh codespace cp <nguồn> <đích>",
+      "vi": "Chép file với codespace (remote: đặt trước đường dẫn)",
+      "en": "Copy files to or from a codespace (prefix remote paths with remote:)"
+    },
+    {
+      "cmd": "gh codespace view",
+      "vi": "Xem thông tin codespace",
+      "en": "View codespace details"
+    },
+    {
+      "cmd": "gh codespace logs",
+      "vi": "Xem log codespace",
+      "en": "View codespace logs"
+    },
+    {
+      "cmd": "gh codespace ports",
+      "vi": "Liệt kê port",
+      "en": "List ports"
+    },
+    {
+      "cmd": "gh codespace ports forward <remote>:<local>",
+      "vi": "Chuyển tiếp port về máy",
+      "en": "Forward a port to this machine"
+    },
+    {
+      "cmd": "gh codespace ports visibility <port>:private",
+      "vi": "Đổi quyền truy cập port",
+      "en": "Change port visibility"
+    },
+    {
+      "cmd": "gh codespace edit",
+      "vi": "Sửa codespace",
+      "en": "Edit a codespace"
+    },
+    {
+      "cmd": "gh codespace rebuild",
+      "vi": "Build lại codespace",
+      "en": "Rebuild a codespace"
+    },
+    {
+      "cmd": "gh codespace stop",
+      "vi": "Dừng codespace",
+      "en": "Stop a codespace"
+    },
+    {
+      "cmd": "gh codespace delete",
+      "vi": "Xoá codespace",
+      "en": "Delete a codespace",
+      "danger": true
+    }
+  ]
+}

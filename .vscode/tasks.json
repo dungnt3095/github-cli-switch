@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "dev", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "check", "type": "npm", "script": "check", "group": { "kind": "test", "isDefault": true } },
+    {
+      "label": "build deb",
+      "type": "shell",
+      "command": "npm run build -- -b deb",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

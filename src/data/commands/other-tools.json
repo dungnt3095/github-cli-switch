@@ -1,0 +1,63 @@
+{
+  "title": {
+    "vi": "Công cụ khác",
+    "en": "Other tools"
+  },
+  "items": [
+    {
+      "cmd": "gh search repos \"<từ khoá>\"",
+      "vi": "Tìm repo trên GitHub",
+      "en": "Search repositories on GitHub"
+    },
+    {
+      "cmd": "gh agent-task list",
+      "vi": "Liệt kê việc đã giao cho agent",
+      "en": "List agent tasks"
+    },
+    {
+      "cmd": "gh agent-task view <session-id>",
+      "vi": "Xem tiến độ một việc của agent",
+      "en": "View a task's progress"
+    },
+    {
+      "cmd": "gh attestation trusted-root",
+      "vi": "Xuất trusted root để xác minh offline",
+      "en": "Export the trusted root for offline verification"
+    },
+    {
+      "cmd": "gh completion -s bash",
+      "vi": "Sinh script gợi ý lệnh cho shell",
+      "en": "Generate a shell completion script"
+    },
+    {
+      "cmd": "gh copilot",
+      "vi": "Chạy GitHub Copilot CLI",
+      "en": "Run GitHub Copilot CLI"
+    },
+    {
+      "cmd": "gh licenses",
+      "vi": "Xem giấy phép của các thư viện trong gh",
+      "en": "View licences of libraries used by gh"
+    },
+    {
+      "cmd": "gh repo gitignore list",
+      "vi": "Liệt kê mẫu .gitignore",
+      "en": "List .gitignore templates"
+    },
+    {
+      "cmd": "gh repo gitignore view <mẫu>",
+      "vi": "Xem một mẫu .gitignore",
+      "en": "View a .gitignore template"
+    },
+    {
+      "cmd": "gh repo license list",
+      "vi": "Liệt kê loại license",
+      "en": "List licence types"
+    },
+    {
+      "cmd": "gh repo license view <mã>",
+      "vi": "Xem nội dung license",
+      "en": "View a licence"
+    }
+  ]
+}

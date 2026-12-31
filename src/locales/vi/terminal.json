@@ -1,0 +1,14 @@
+{
+  "tabGh": "Lệnh gh",
+  "stop": "Dừng",
+  "externalBrowser": "Mở trình duyệt ngoài",
+  "running": "Đang chạy...",
+  "done": "✓ Xong",
+  "failed": "✗ Lỗi (mã {0})",
+  "startFailed": "Không chạy được",
+  "loginCode": "Mã {0} (đã copy, dán vào trang đăng nhập)",
+  "loginWindow": "Đăng nhập GitHub (dán mã bằng Ctrl+V)",
+  "newTerminal": "Terminal mới ở thư mục home",
+  "closeTab": "Đóng tab",
+  "resizeTerminal": "Kéo để đổi độ cao, bấm đúp để phóng to"
+}

@@ -1,0 +1,21 @@
+//! Phần gọi gh/git, không phụ thuộc giao diện nên test được mà không cần WebKitGTK.
+//! Lỗi của app có dạng "E:khoá|chi tiết" để giao diện dịch ra ngôn ngữ đang chọn.
+pub mod accounts;
+pub mod git;
+pub mod local;
+pub mod process;
+pub mod profiles;
+pub mod pty;
+pub mod publish;
+pub mod repos;
+pub mod types;
+
+pub use types::{Account, Profile, Profiles, Repo, Result, State};
+
+pub fn state(profiles_path: &std::path::Path) -> Result<State> {
+    Ok(State {
+        accounts: accounts::list()?,
+        git: git::global_identity()?,
+        profiles: profiles::read(profiles_path)?,
+    })
+}

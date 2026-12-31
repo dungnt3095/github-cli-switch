@@ -1,0 +1,86 @@
+{
+  "title": {
+    "vi": "Label, ruleset & cấu hình repo",
+    "en": "Labels, rulesets & repo settings"
+  },
+  "items": [
+    {
+      "cmd": "gh label list -R {repo}",
+      "vi": "Liệt kê label",
+      "en": "List labels"
+    },
+    {
+      "cmd": "gh label create <tên> -R {repo} --color <mã-hex>",
+      "vi": "Tạo label",
+      "en": "Create a label"
+    },
+    {
+      "cmd": "gh label edit <tên> -R {repo}",
+      "vi": "Sửa label",
+      "en": "Edit a label"
+    },
+    {
+      "cmd": "gh label clone <repo-nguồn> -R {repo}",
+      "vi": "Chép label từ repo khác sang repo này",
+      "en": "Copy labels from another repo into this one"
+    },
+    {
+      "cmd": "gh label delete <tên> -R {repo}",
+      "vi": "Xoá label",
+      "en": "Delete a label",
+      "danger": true
+    },
+    {
+      "cmd": "gh ruleset list -R {repo}",
+      "vi": "Liệt kê ruleset bảo vệ nhánh",
+      "en": "List branch rulesets"
+    },
+    {
+      "cmd": "gh ruleset view <id> -R {repo}",
+      "vi": "Xem một ruleset",
+      "en": "View a ruleset"
+    },
+    {
+      "cmd": "gh ruleset check <nhánh> -R {repo}",
+      "vi": "Xem quy tắc nào áp dụng cho nhánh",
+      "en": "See which rules apply to a branch"
+    },
+    {
+      "cmd": "gh repo deploy-key list -R {repo}",
+      "vi": "Liệt kê deploy key",
+      "en": "List deploy keys"
+    },
+    {
+      "cmd": "gh repo deploy-key add <file.pub> -R {repo}",
+      "vi": "Thêm deploy key",
+      "en": "Add a deploy key"
+    },
+    {
+      "cmd": "gh repo deploy-key delete <id> -R {repo}",
+      "vi": "Xoá deploy key",
+      "en": "Delete a deploy key",
+      "danger": true
+    },
+    {
+      "cmd": "gh repo autolink list -R {repo}",
+      "vi": "Liệt kê autolink",
+      "en": "List autolinks"
+    },
+    {
+      "cmd": "gh repo autolink view <id> -R {repo}",
+      "vi": "Xem một autolink",
+      "en": "View an autolink"
+    },
+    {
+      "cmd": "gh repo autolink create <tiền-tố> <url-mẫu> -R {repo}",
+      "vi": "Tạo autolink (vd liên kết mã ticket)",
+      "en": "Create an autolink (e.g. ticket references)"
+    },
+    {
+      "cmd": "gh repo autolink delete <id> -R {repo}",
+      "vi": "Xoá autolink",
+      "en": "Delete an autolink",
+      "danger": true
+    }
+  ]
+}

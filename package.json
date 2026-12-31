@@ -1,0 +1,59 @@
+{
+  "name": "github-cli-switch",
+  "version": "0.7.0",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "ui:dev": "vite",
+    "ui:build": "tsc && vite build",
+    "format": "prettier --write . && cargo fmt --manifest-path src-tauri/Cargo.toml --all",
+    "format:check": "prettier --check . && cargo fmt --manifest-path src-tauri/Cargo.toml --all --check",
+    "lint": "eslint . --max-warnings 0 && cargo clippy --manifest-path src-tauri/Cargo.toml --workspace --all-targets -- -D warnings",
+    "typecheck": "tsc",
+    "test": "node --test && cargo test --manifest-path src-tauri/Cargo.toml -p switch-core",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "audit": "npm audit && cargo audit --file src-tauri/Cargo.lock",
+    "outdated": "npm outdated; cargo update --manifest-path src-tauri/Cargo.toml --dry-run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.97.0",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8"
+  },
+  "type": "module",
+  "license": "MIT",
+  "description": "Desktop app to switch GitHub CLI accounts and manage repositories",
+  "engines": {
+    "node": ">=22.18"
+  }
+}

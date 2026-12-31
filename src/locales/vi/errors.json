@@ -1,0 +1,14 @@
+{
+  "errBusy": "Đang có một lệnh chạy. Dừng nó trước đã.",
+  "errNotFound": "Không tìm thấy \"{0}\". Hãy cài đặt rồi mở lại app.",
+  "errBadLogin": "Tên tài khoản không hợp lệ",
+  "errNoName": "Chưa nhập user.name",
+  "errBadEmail": "user.email không hợp lệ",
+  "errBadPath": "Đường dẫn không hợp lệ",
+  "errNoDir": "Thư mục không tồn tại: {0}",
+  "errGhOnly": "Chỉ chạy được lệnh gh",
+  "errGithubOnly": "Chỉ mở link github.com",
+  "errBadFolderName": "Tên thư mục không hợp lệ",
+  "errUnsafeDelete": "Không xoá: {0} không phải thư mục gốc của một repo git",
+  "errWrongRepo": "Không xoá: thư mục này không phải bản clone của {0}"
+}

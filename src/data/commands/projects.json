@@ -1,0 +1,106 @@
+{
+  "title": {
+    "vi": "Project (bảng công việc)",
+    "en": "Projects"
+  },
+  "items": [
+    {
+      "cmd": "gh project list --owner {owner}",
+      "vi": "Liệt kê project",
+      "en": "List projects"
+    },
+    {
+      "cmd": "gh project view <số> --owner {owner}",
+      "vi": "Xem project",
+      "en": "View a project"
+    },
+    {
+      "cmd": "gh project create --owner {owner} --title \"<tên>\"",
+      "vi": "Tạo project",
+      "en": "Create a project"
+    },
+    {
+      "cmd": "gh project edit <số> --owner {owner}",
+      "vi": "Sửa project",
+      "en": "Edit a project"
+    },
+    {
+      "cmd": "gh project copy <số> --source-owner {owner} --target-owner <đích> --title \"<tên>\"",
+      "vi": "Sao chép project",
+      "en": "Copy a project"
+    },
+    {
+      "cmd": "gh project close <số> --owner {owner}",
+      "vi": "Đóng project",
+      "en": "Close a project"
+    },
+    {
+      "cmd": "gh project delete <số> --owner {owner}",
+      "vi": "Xoá project",
+      "en": "Delete a project",
+      "danger": true
+    },
+    {
+      "cmd": "gh project link <số> --owner {owner} --repo <tên-repo>",
+      "vi": "Liên kết project với repo",
+      "en": "Link a project to the repo"
+    },
+    {
+      "cmd": "gh project unlink <số> --owner {owner} --repo <tên-repo>",
+      "vi": "Bỏ liên kết project với repo",
+      "en": "Unlink a project from the repo"
+    },
+    {
+      "cmd": "gh project mark-template <số> --owner {owner}",
+      "vi": "Đánh dấu project làm mẫu",
+      "en": "Mark a project as a template"
+    },
+    {
+      "cmd": "gh project field-list <số> --owner {owner}",
+      "vi": "Liệt kê trường",
+      "en": "List fields"
+    },
+    {
+      "cmd": "gh project field-create <số> --owner {owner} --name \"<tên>\" --data-type TEXT",
+      "vi": "Tạo trường",
+      "en": "Create a field"
+    },
+    {
+      "cmd": "gh project field-delete --id <field-id>",
+      "vi": "Xoá trường",
+      "en": "Delete a field",
+      "danger": true
+    },
+    {
+      "cmd": "gh project item-list <số> --owner {owner}",
+      "vi": "Liệt kê thẻ",
+      "en": "List items"
+    },
+    {
+      "cmd": "gh project item-add <số> --owner {owner} --url <url-issue-pr>",
+      "vi": "Thêm issue/PR vào project",
+      "en": "Add an issue or pull request to a project"
+    },
+    {
+      "cmd": "gh project item-create <số> --owner {owner} --title \"<tên>\"",
+      "vi": "Tạo thẻ nháp",
+      "en": "Create a draft item"
+    },
+    {
+      "cmd": "gh project item-edit --id <item-id>",
+      "vi": "Sửa thẻ",
+      "en": "Edit an item"
+    },
+    {
+      "cmd": "gh project item-archive <số> --owner {owner} --id <item-id>",
+      "vi": "Lưu trữ thẻ",
+      "en": "Archive an item"
+    },
+    {
+      "cmd": "gh project item-delete <số> --owner {owner} --id <item-id>",
+      "vi": "Xoá thẻ",
+      "en": "Delete an item",
+      "danger": true
+    }
+  ]
+}

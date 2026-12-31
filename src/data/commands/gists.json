@@ -1,0 +1,44 @@
+{
+  "title": {
+    "vi": "Gist",
+    "en": "Gist"
+  },
+  "items": [
+    {
+      "cmd": "gh gist list",
+      "vi": "Liệt kê gist",
+      "en": "List gists"
+    },
+    {
+      "cmd": "gh gist view <id>",
+      "vi": "Xem gist",
+      "en": "View a gist"
+    },
+    {
+      "cmd": "gh gist create <file>",
+      "vi": "Tạo gist từ file",
+      "en": "Create a gist from a file"
+    },
+    {
+      "cmd": "gh gist edit <id>",
+      "vi": "Sửa gist",
+      "en": "Edit a gist"
+    },
+    {
+      "cmd": "gh gist rename <id> <tên-cũ> <tên-mới>",
+      "vi": "Đổi tên file trong gist",
+      "en": "Rename a file in a gist"
+    },
+    {
+      "cmd": "gh gist clone <id>",
+      "vi": "Clone gist",
+      "en": "Clone a gist"
+    },
+    {
+      "cmd": "gh gist delete <id>",
+      "vi": "Xoá gist",
+      "en": "Delete a gist",
+      "danger": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+pub mod accounts;
+pub mod folders;
+pub mod login;
+pub mod terminal;
+
+use switch_core::Result;
+
+/// gh/git chạy chặn luồng, nên đẩy sang luồng phụ để giao diện không bị đơ.
+pub async fn blocking<T: Send + 'static>(f: impl FnOnce() -> Result<T> + Send + 'static) -> Result<T> {
+    tauri::async_runtime::spawn_blocking(f).await.map_err(|e| e.to_string())?
+}

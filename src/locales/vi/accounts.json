@@ -1,0 +1,23 @@
+{
+  "accounts": "Tài khoản GitHub",
+  "addAccount": "Thêm tài khoản",
+  "active": "Đang dùng",
+  "tokenError": "Lỗi token",
+  "githubAccount": "Tài khoản GitHub",
+  "userName": "Tên người dùng (user.name)",
+  "email": "Email (user.email)",
+  "noteFromGit": "Gợi ý từ git config hiện tại, chưa lưu.",
+  "noteFetching": "Đang lấy gợi ý từ GitHub...",
+  "noteFromGithub": "Gợi ý từ hồ sơ GitHub, chưa lưu. Sửa lại nếu cần.",
+  "saveAndSwitch": "Lưu & chuyển sang acc này",
+  "saveOnly": "Chỉ lưu",
+  "saved": "Đã lưu",
+  "switched": "Đã chuyển sang {0}",
+  "quickTitle": "Lệnh nhanh",
+  "quickText": "Đăng nhập thêm tài khoản GitHub, làm ngay trong app.",
+  "removeAccount": "Xoá tài khoản khỏi máy",
+  "removeAccountTitle": "Xoá tài khoản {0}?",
+  "removeAccountText": "gh trên máy này sẽ đăng xuất {0} (terminal cũng vậy) và app xoá user.name/email đã lưu. Tài khoản trên GitHub và các repo đã clone không bị đụng tới. Muốn dùng lại phải đăng nhập lại.",
+  "removeAccountConfirm": "Xoá tài khoản",
+  "accountRemoved": "Đã xoá tài khoản {0}"
+}

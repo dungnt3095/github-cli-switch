@@ -1,0 +1,84 @@
+{
+  "title": {
+    "vi": "Issue",
+    "en": "Issue"
+  },
+  "items": [
+    {
+      "cmd": "gh issue create -R {repo}",
+      "vi": "Tạo issue mới",
+      "en": "Create an issue"
+    },
+    {
+      "cmd": "gh issue list -R {repo}",
+      "vi": "Liệt kê issue đang mở",
+      "en": "List open issues"
+    },
+    {
+      "cmd": "gh issue status -R {repo}",
+      "vi": "Issue liên quan đến bạn",
+      "en": "Issues relevant to you"
+    },
+    {
+      "cmd": "gh issue view <số> -R {repo}",
+      "vi": "Xem chi tiết issue",
+      "en": "View an issue"
+    },
+    {
+      "cmd": "gh issue comment <số> -R {repo} --body \"<nội dung>\"",
+      "vi": "Bình luận vào issue",
+      "en": "Comment on an issue"
+    },
+    {
+      "cmd": "gh issue edit <số> -R {repo}",
+      "vi": "Sửa tiêu đề, nội dung, label, người phụ trách",
+      "en": "Edit title, body, labels or assignees"
+    },
+    {
+      "cmd": "gh issue develop <số> -R {repo} --checkout",
+      "vi": "Tạo nhánh gắn với issue và checkout",
+      "en": "Create a branch linked to the issue and check it out"
+    },
+    {
+      "cmd": "gh issue close <số> -R {repo}",
+      "vi": "Đóng issue",
+      "en": "Close an issue"
+    },
+    {
+      "cmd": "gh issue reopen <số> -R {repo}",
+      "vi": "Mở lại issue",
+      "en": "Reopen an issue"
+    },
+    {
+      "cmd": "gh issue pin <số> -R {repo}",
+      "vi": "Ghim issue",
+      "en": "Pin an issue"
+    },
+    {
+      "cmd": "gh issue unpin <số> -R {repo}",
+      "vi": "Bỏ ghim issue",
+      "en": "Unpin an issue"
+    },
+    {
+      "cmd": "gh issue lock <số> -R {repo}",
+      "vi": "Khoá bình luận của issue",
+      "en": "Lock the conversation"
+    },
+    {
+      "cmd": "gh issue unlock <số> -R {repo}",
+      "vi": "Mở khoá bình luận của issue",
+      "en": "Unlock the conversation"
+    },
+    {
+      "cmd": "gh issue transfer <số> <repo-đích> -R {repo}",
+      "vi": "Chuyển issue sang repo khác",
+      "en": "Move an issue to another repo"
+    },
+    {
+      "cmd": "gh issue delete <số> -R {repo}",
+      "vi": "Xoá issue vĩnh viễn",
+      "en": "Delete an issue permanently",
+      "danger": true
+    }
+  ]
+}

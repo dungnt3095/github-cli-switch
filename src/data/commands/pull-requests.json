@@ -1,0 +1,98 @@
+{
+  "title": {
+    "vi": "Pull request",
+    "en": "Pull request"
+  },
+  "items": [
+    {
+      "cmd": "gh pr create -R {repo}",
+      "vi": "Tạo pull request mới",
+      "en": "Create a pull request"
+    },
+    {
+      "cmd": "gh pr list -R {repo}",
+      "vi": "Liệt kê pull request đang mở",
+      "en": "List open pull requests"
+    },
+    {
+      "cmd": "gh pr status -R {repo}",
+      "vi": "PR liên quan đến bạn",
+      "en": "Pull requests relevant to you"
+    },
+    {
+      "cmd": "gh pr view <số> -R {repo}",
+      "vi": "Xem chi tiết một PR",
+      "en": "View a pull request"
+    },
+    {
+      "cmd": "gh pr checkout <số> -R {repo}",
+      "vi": "Checkout nhánh của PR về máy",
+      "en": "Check out a pull request branch"
+    },
+    {
+      "cmd": "gh pr diff <số> -R {repo}",
+      "vi": "Xem thay đổi của PR",
+      "en": "View a pull request's changes"
+    },
+    {
+      "cmd": "gh pr checks <số> -R {repo}",
+      "vi": "Xem kết quả CI của PR",
+      "en": "View a pull request's CI results"
+    },
+    {
+      "cmd": "gh pr comment <số> -R {repo} --body \"<nội dung>\"",
+      "vi": "Bình luận vào PR",
+      "en": "Comment on a pull request"
+    },
+    {
+      "cmd": "gh pr review <số> -R {repo} --approve",
+      "vi": "Duyệt PR",
+      "en": "Approve a pull request"
+    },
+    {
+      "cmd": "gh pr edit <số> -R {repo}",
+      "vi": "Sửa tiêu đề, mô tả, reviewer, label của PR",
+      "en": "Edit title, description, reviewers or labels"
+    },
+    {
+      "cmd": "gh pr ready <số> -R {repo}",
+      "vi": "Chuyển PR nháp sang sẵn sàng review",
+      "en": "Mark a draft as ready for review"
+    },
+    {
+      "cmd": "gh pr update-branch <số> -R {repo}",
+      "vi": "Cập nhật nhánh PR theo nhánh đích",
+      "en": "Update the branch with its base branch"
+    },
+    {
+      "cmd": "gh pr merge <số> -R {repo} --squash",
+      "vi": "Merge PR (gộp thành một commit)",
+      "en": "Squash and merge a pull request"
+    },
+    {
+      "cmd": "gh pr close <số> -R {repo}",
+      "vi": "Đóng PR không merge",
+      "en": "Close without merging"
+    },
+    {
+      "cmd": "gh pr reopen <số> -R {repo}",
+      "vi": "Mở lại PR đã đóng",
+      "en": "Reopen a closed pull request"
+    },
+    {
+      "cmd": "gh pr revert <số> -R {repo}",
+      "vi": "Tạo PR hoàn tác một PR đã merge",
+      "en": "Open a pull request that reverts a merged one"
+    },
+    {
+      "cmd": "gh pr lock <số> -R {repo}",
+      "vi": "Khoá bình luận của PR",
+      "en": "Lock the conversation"
+    },
+    {
+      "cmd": "gh pr unlock <số> -R {repo}",
+      "vi": "Mở khoá bình luận của PR",
+      "en": "Unlock the conversation"
+    }
+  ]
+}

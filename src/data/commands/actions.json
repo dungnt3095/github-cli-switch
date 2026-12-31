@@ -1,0 +1,80 @@
+{
+  "title": {
+    "vi": "GitHub Actions",
+    "en": "GitHub Actions"
+  },
+  "items": [
+    {
+      "cmd": "gh workflow list -R {repo}",
+      "vi": "Liệt kê workflow",
+      "en": "List workflows"
+    },
+    {
+      "cmd": "gh workflow view <workflow> -R {repo}",
+      "vi": "Xem thông tin một workflow",
+      "en": "View a workflow"
+    },
+    {
+      "cmd": "gh workflow run <workflow> -R {repo}",
+      "vi": "Chạy workflow thủ công (cần workflow_dispatch)",
+      "en": "Run a workflow manually (needs workflow_dispatch)"
+    },
+    {
+      "cmd": "gh workflow enable <workflow> -R {repo}",
+      "vi": "Bật workflow",
+      "en": "Enable a workflow"
+    },
+    {
+      "cmd": "gh workflow disable <workflow> -R {repo}",
+      "vi": "Tắt workflow",
+      "en": "Disable a workflow"
+    },
+    {
+      "cmd": "gh run list -R {repo}",
+      "vi": "Liệt kê các lần chạy gần đây",
+      "en": "List recent runs"
+    },
+    {
+      "cmd": "gh run view <run-id> -R {repo} --log-failed",
+      "vi": "Xem log các bước bị lỗi",
+      "en": "View logs of failed steps"
+    },
+    {
+      "cmd": "gh run watch <run-id> -R {repo}",
+      "vi": "Theo dõi một lần chạy đến khi xong",
+      "en": "Watch a run until it finishes"
+    },
+    {
+      "cmd": "gh run rerun <run-id> -R {repo} --failed",
+      "vi": "Chạy lại các job bị lỗi",
+      "en": "Rerun failed jobs"
+    },
+    {
+      "cmd": "gh run cancel <run-id> -R {repo}",
+      "vi": "Huỷ lần chạy đang diễn ra",
+      "en": "Cancel a run in progress"
+    },
+    {
+      "cmd": "gh run download <run-id> -R {repo}",
+      "vi": "Tải artifact của lần chạy",
+      "en": "Download a run's artifacts"
+    },
+    {
+      "cmd": "gh run delete <run-id> -R {repo}",
+      "vi": "Xoá một lần chạy",
+      "en": "Delete a run",
+      "danger": true
+    },
+    {
+      "cmd": "gh cache list -R {repo}",
+      "vi": "Liệt kê cache của Actions",
+      "en": "List Actions caches"
+    },
+    {
+      "cmd": "gh cache delete <cache-id> -R {repo}",
+      "vi": "Xoá cache",
+      "en": "Delete a cache",
+      "danger": true
+    }
+  ]
+}

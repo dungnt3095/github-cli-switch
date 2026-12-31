@@ -1,0 +1,23 @@
+{
+  "accounts": "GitHub accounts",
+  "addAccount": "Add account",
+  "active": "Active",
+  "tokenError": "Token error",
+  "githubAccount": "GitHub account",
+  "userName": "User name (user.name)",
+  "email": "Email (user.email)",
+  "noteFromGit": "Suggested from the current git config, not saved yet.",
+  "noteFetching": "Fetching a suggestion from GitHub...",
+  "noteFromGithub": "Suggested from the GitHub profile, not saved yet. Edit if needed.",
+  "saveAndSwitch": "Save & switch to this account",
+  "saveOnly": "Save only",
+  "saved": "Saved",
+  "switched": "Switched to {0}",
+  "quickTitle": "Quick command",
+  "quickText": "Sign in to another GitHub account right here in the app.",
+  "removeAccount": "Remove account from this machine",
+  "removeAccountTitle": "Remove account {0}?",
+  "removeAccountText": "gh on this machine will sign out {0} (your terminal too) and the app forgets its saved user.name/email. The GitHub account and cloned repos are not touched. You will need to sign in again to use it.",
+  "removeAccountConfirm": "Remove account",
+  "accountRemoved": "Removed account {0}"
+}
