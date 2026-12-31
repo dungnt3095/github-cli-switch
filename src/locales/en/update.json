@@ -1,0 +1,11 @@
+{
+  "updateTitle": "Version {0} is available",
+  "updateText": "Update to keep using the app. It downloads the new version, asks for your password if needed, then reopens.",
+  "updateManualText": "Update to keep using the app. This kind of install cannot update itself: get the new version from the releases page, or run the install command again.",
+  "updateNow": "Update now",
+  "updating": "Downloading and installing...",
+  "updatePage": "Open the download page",
+  "errBadDownload": "The download does not match the file on GitHub, so it was not installed.",
+  "errNoInstaller": "This release has no installer for your computer.",
+  "errUpdateCancelled": "The password prompt was cancelled, nothing was installed."
+}

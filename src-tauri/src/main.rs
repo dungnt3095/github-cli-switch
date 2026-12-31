@@ -3,7 +3,7 @@
 
 mod commands;
 
-use commands::{accounts, folders, login, terminal};
+use commands::{accounts, folders, login, terminal, update, work};
 use tauri::Manager;
 
 fn main() {
@@ -55,6 +55,13 @@ fn main() {
             folders::trash_repo,
             folders::inspect_folder,
             folders::prepare_folder,
+            work::work_status,
+            work::work_diff,
+            work::work_commit,
+            work::work_switch,
+            work::work_sync,
+            update::update_check,
+            update::update_install,
             login::open_login,
             login::close_login,
             login::copy,

@@ -1,0 +1,11 @@
+{
+  "updateTitle": "Đã có phiên bản {0}",
+  "updateText": "Bạn cần cập nhật để tiếp tục dùng. App sẽ tải bản mới, hỏi mật khẩu nếu cần rồi mở lại.",
+  "updateManualText": "Bạn cần cập nhật để tiếp tục dùng. Kiểu cài này không tự cập nhật được: tải bản mới ở trang phát hành, hoặc chạy lại lệnh cài.",
+  "updateNow": "Cập nhật ngay",
+  "updating": "Đang tải và cài...",
+  "updatePage": "Mở trang tải",
+  "errBadDownload": "File tải về không khớp với bản trên GitHub nên không được cài.",
+  "errNoInstaller": "Bản phát hành này không có bộ cài cho máy của bạn.",
+  "errUpdateCancelled": "Đã huỷ nhập mật khẩu nên chưa cài."
+}

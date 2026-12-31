@@ -2,6 +2,8 @@ pub mod accounts;
 pub mod folders;
 pub mod login;
 pub mod terminal;
+pub mod update;
+pub mod work;
 
 use switch_core::Result;
 

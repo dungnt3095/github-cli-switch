@@ -58,6 +58,9 @@ export function App() {
         />
         <CommandsPane
           key={repo?.fullName}
+          login={selected}
+          profile={selected ? state?.profiles[selected] : undefined}
+          fail={fail}
           repo={repo}
           folder={folder}
           actions={actions}

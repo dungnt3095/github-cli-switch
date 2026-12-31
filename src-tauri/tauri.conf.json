@@ -40,10 +40,10 @@
     ],
     "linux": {
       "deb": {
-        "depends": ["git", "gh"]
+        "depends": ["git", "gh", "curl"]
       },
       "rpm": {
-        "depends": ["git", "gh"]
+        "depends": ["git", "gh", "curl"]
       }
     },
     "windows": {

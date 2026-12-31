@@ -8,9 +8,11 @@
 
 - **Nhiều tài khoản:** đăng nhập ngay trong app, chuyển tài khoản bằng một nút, lưu `user.name` / `user.email` riêng cho từng tài khoản, xoá tài khoản khỏi máy.
 - **Repository:** tìm, lọc, ghim; clone về thư mục tự chọn; mở thư mục, mở bằng VS Code; xoá bản clone (chuyển vào Thùng rác, có cảnh báo nếu còn thay đổi chưa push).
+- **Làm việc với code:** xem file thay đổi và diff, chọn file để commit, đổi hoặc tạo nhánh, fetch, pull, push.
 - **Tạo repo mới:** tạo repo trống, hoặc đưa một thư mục có sẵn trên máy lên GitHub. App báo trước số file sẽ đẩy và cảnh báo file trông như chứa bí mật (`.env`, khoá riêng...).
 - **Lệnh gh:** danh sách lệnh kèm mô tả, điền sẵn repo đang chọn, chạy ngay trong app.
 - **Terminal tích hợp:** Git Bash / shell ngay trong thư mục của repo, kéo chỉnh được chiều cao.
+- **Tự cập nhật:** khi mở app, nếu có bản mới thì phải cập nhật rồi mới dùng tiếp. Bản `.deb` và Windows cài ngay trong app; bản khác mở trang tải.
 - **Hai ngôn ngữ:** Tiếng Việt và English.
 
 ## Cài đặt
@@ -73,7 +75,7 @@ Bộ cài của hệ nào phải build trên hệ đó, nên việc đóng gói 
 | `.github/workflows/ci.yml`           | Kiểm tra trên Linux, Windows, macOS mỗi lần push vào `main` và mỗi pull request       |
 | `.github/workflows/dependencies.yml` | Hằng tuần: quét lỗ hổng npm và Rust, liệt kê bản mới, đối chiếu danh sách lệnh với gh |
 | `.github/dependabot.yml`             | Tự mở pull request nâng cấp thư viện                                                  |
-| `.github/workflows/release.yml`      | Đẩy tag `v*` để build bộ cài vào bản nháp Release                                     |
+| `.github/workflows/release.yml`      | Đẩy tag `v*` để build bộ cài vào bản nháp Release (script phát hành sẽ publish)       |
 
 Phát hành một phiên bản: commit xong code, rồi chạy:
 
@@ -81,7 +83,7 @@ Phát hành một phiên bản: commit xong code, rồi chạy:
 npm run release -- 0.8.0
 ```
 
-Script đổi số phiên bản, chạy `npm run check`, commit, push, đợi CI xanh rồi đẩy tag `v0.8.0`. Khi workflow **Release** xong, vào **Releases** kiểm tra bản nháp và bấm **Publish**. Người dùng cập nhật bằng cách chạy lại lệnh cài.
+Script đổi số phiên bản, chạy `npm run check`, commit, push, đợi CI xanh, đẩy tag `v0.8.0`, đợi build xong rồi **publish Release công khai**. Người dùng cập nhật bằng cách chạy lại lệnh cài.
 
 ## Cấu trúc
 

@@ -8,9 +8,11 @@ A desktop app for switching between GitHub accounts and managing repositories wi
 
 - **Multiple accounts:** sign in inside the app, switch with one click, keep a separate `user.name` / `user.email` per account, remove an account from the machine.
 - **Repositories:** search, filter, pin; clone into a folder you choose; open the folder or open it in VS Code; delete a clone (moved to the trash, with a warning about unpushed work).
+- **Work on code:** see changed files and diffs, pick files to commit, switch or create branches, fetch, pull, push.
 - **Create repositories:** create an empty one, or publish a folder from your machine. The app shows how many files will be pushed and warns about files that look like secrets (`.env`, private keys...).
 - **gh commands:** a described command list, pre-filled with the selected repository, run inside the app.
 - **Built-in terminal:** Git Bash / shell in the repository folder, with adjustable height.
+- **Updates:** on start, a newer release must be installed before the app can be used. The `.deb` and Windows builds update from inside the app; others open the download page.
 - **Two languages:** Vietnamese and English.
 
 ## Install
@@ -68,12 +70,12 @@ Each system's installer must be built on that system, so GitHub Actions builds a
 
 ## CI/CD
 
-| File                                 | Purpose                                                                        |
-| ------------------------------------ | ------------------------------------------------------------------------------ |
-| `.github/workflows/ci.yml`           | Checks on Linux, Windows and macOS for pushes to `main` and pull requests      |
-| `.github/workflows/dependencies.yml` | Weekly: npm and Rust vulnerability scan, available updates, command list vs gh |
-| `.github/dependabot.yml`             | Opens pull requests for library upgrades                                       |
-| `.github/workflows/release.yml`      | Pushing a `v*` tag builds the installers into a draft Release                  |
+| File                                 | Purpose                                                                                         |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `.github/workflows/ci.yml`           | Checks on Linux, Windows and macOS for pushes to `main` and pull requests                       |
+| `.github/workflows/dependencies.yml` | Weekly: npm and Rust vulnerability scan, available updates, command list vs gh                  |
+| `.github/dependabot.yml`             | Opens pull requests for library upgrades                                                        |
+| `.github/workflows/release.yml`      | Pushing a `v*` tag builds the installers into a draft Release (the release script publishes it) |
 
 To release: commit your code, then run:
 
@@ -81,7 +83,7 @@ To release: commit your code, then run:
 npm run release -- 0.8.0
 ```
 
-The script bumps the version, runs `npm run check`, commits, pushes, waits for CI to pass and pushes the `v0.8.0` tag. When the **Release** workflow finishes, review the draft under **Releases** and press **Publish**. Users update by running the install command again.
+The script bumps the version, runs `npm run check`, commits, pushes, waits for CI to pass, pushes the `v0.8.0` tag, waits for the build and **publishes the Release**. Users update by running the install command again.
 
 ## Layout
 

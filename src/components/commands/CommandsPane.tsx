@@ -1,15 +1,13 @@
-import { Search, SquareTerminal } from 'lucide-react';
-import { useState } from 'react';
+import { SquareTerminal } from 'lucide-react';
 import { Card, CardTitle } from '@/components/common';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { GENERAL_GROUPS, REPO_GROUPS } from '@/data/catalog';
 import type { Command } from '@/hooks/useRunner';
 import { useI18n } from '@/i18n/useI18n';
-import type { Repo } from '@/lib/api';
-import { CommandGroupList } from './CommandGroupList';
+import type { Fail } from '@/hooks/useNotify';
+import type { Profile, Repo } from '@/lib/api';
 import { EmptyState } from './EmptyState';
 import { FolderBar, type FolderActions } from './FolderBar';
+import { RepoTabs } from './RepoTabs';
 
 type Props = {
   repo: Repo | null;
@@ -18,13 +16,23 @@ type Props = {
   actions: FolderActions;
   onRun: (command: Command) => void;
   onOpenWeb: (url: string) => void;
+  login: string | null;
+  profile?: Profile;
+  fail: Fail;
 };
 
-export function CommandsPane({ repo, folder, otherAccount, actions, onRun, onOpenWeb }: Props) {
+export function CommandsPane({
+  repo,
+  folder,
+  otherAccount,
+  actions,
+  onRun,
+  onOpenWeb,
+  login,
+  profile,
+  fail,
+}: Props) {
   const { t } = useI18n();
-  const [search, setSearch] = useState('');
-  const query = search.trim().toLowerCase();
-
   return (
     <Card>
       <CardTitle icon={SquareTerminal}>{t('actions')}</CardTitle>
@@ -46,24 +54,13 @@ export function CommandsPane({ repo, folder, otherAccount, actions, onRun, onOpe
                 {t('otherAccount', ...otherAccount)}
               </p>
             )}
-            <div className="relative my-2.5">
-              <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
-              <Input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={t('searchCommand')}
-                className="bg-white pl-8"
-              />
-            </div>
-            <CommandGroupList groups={REPO_GROUPS} repo={repo.fullName} query={query} open onRun={onRun} />
-            <h4 className="mt-4 mb-1.5 font-bold">{t('generalCommands')}</h4>
-            <CommandGroupList
-              groups={GENERAL_GROUPS}
+            <RepoTabs
               repo={repo.fullName}
-              query={query}
-              open={false}
+              folder={folder}
+              login={login}
+              profile={profile}
               onRun={onRun}
+              fail={fail}
             />
           </>
         )}

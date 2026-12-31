@@ -9,6 +9,8 @@ pub mod pty;
 pub mod publish;
 pub mod repos;
 pub mod types;
+pub mod update;
+pub mod work;
 
 pub use types::{Account, Profile, Profiles, Repo, Result, State};
 

@@ -41,6 +41,8 @@ fn command(program: &str, args: &[&str], token: Option<&str>) -> Command {
     cmd.args(args);
     // GH_TOKEN/GITHUB_TOKEN trong môi trường sẽ đè lên tài khoản đã chọn, nên bỏ đi.
     cmd.env_remove("GH_TOKEN").env_remove("GITHUB_TOKEN");
+    // Không có terminal để hỏi mật khẩu, nên git phải báo lỗi thay vì treo.
+    cmd.env("GIT_TERMINAL_PROMPT", "0");
     if let Some(token) = token {
         cmd.env("GH_TOKEN", token);
     }
