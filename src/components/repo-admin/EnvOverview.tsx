@@ -3,7 +3,7 @@ import { Text } from '@/components/common';
 import { SettingsCard, SettingsRow } from '@/components/settings/SettingsCard';
 import { useI18n } from '@/i18n/useI18n';
 import type { Environment } from '@/lib/api';
-import { branchChoices, rulesOf } from './envRules';
+import { branchChoices, rulesOf } from './envRuleValues';
 
 export function EnvOverview({ env }: { env: Environment }) {
   const { t } = useI18n();

@@ -20,6 +20,15 @@ test('mọi file không quá 150 dòng', () => {
   assert.deepStrictEqual(long, []);
 });
 
+test('đường dẫn import không đuôi là duy nhất khi bỏ qua chữ hoa, chữ thường', () => {
+  const modules = new Map();
+  for (const file of walk('src').filter((path) => /\.[jt]sx?$/.test(path))) {
+    const key = file.replace(/\.[jt]sx?$/, '').toLowerCase();
+    assert.ok(!modules.has(key), `${file} trùng đường dẫn import với ${modules.get(key)}`);
+    modules.set(key, file);
+  }
+});
+
 test('tiếng Anh và tiếng Việt cùng bộ khoá, không khoá nào trùng giữa các file', () => {
   const keys = (lang) =>
     walk(`src/locales/${lang}`)

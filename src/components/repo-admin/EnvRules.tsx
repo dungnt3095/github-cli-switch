@@ -8,7 +8,7 @@ import type { Fail } from '@/hooks/useNotify';
 import { useI18n } from '@/i18n/useI18n';
 import type { Environment } from '@/lib/api';
 import { BranchPolicies } from './BranchPolicies';
-import { branchChoices, rulesOf } from './envRules';
+import { branchChoices, rulesOf } from './envRuleValues';
 
 type Props = { to: Target; env: Environment; envs: ReturnType<typeof useEnvironments>; fail: Fail };
 
