@@ -1,5 +1,5 @@
-import { ArrowDownUp, BookMarked, Filter, Plus, Search } from 'lucide-react';
-import { Card, CardTitle } from '@/components/common';
+import { ArrowDownUp, Filter, Plus, Search } from 'lucide-react';
+import { BookMarked } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useI18n } from '@/i18n/useI18n';
@@ -32,17 +32,18 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
   ];
 
   return (
-    <Card>
+    <section className="flex min-h-0 flex-1 flex-col border-t pt-1.5">
       <div className="flex items-center justify-between gap-2">
-        <CardTitle icon={BookMarked}>
-          {t('reposTitle')}{' '}
+        <h2 className="flex min-w-0 items-center gap-1.5 font-bold">
+          <BookMarked className="size-4 shrink-0" />
+          <span className="truncate">{t('reposTitle')}</span>
           {list.length > 0 && (
             <span className="font-normal text-muted-foreground">
-              ({f.shown.length}/{list.length})
+              ({f.shown.length === list.length ? list.length : `${f.shown.length}/${list.length}`})
             </span>
           )}
-        </CardTitle>
-        <div className="flex gap-1.5">
+        </h2>
+        <div className="flex shrink-0 gap-1.5">
           <Button
             id="create-repo"
             size="icon-sm"
@@ -69,14 +70,14 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
           />
         </div>
       </div>
-      <div className="relative my-2">
+      <div className="relative my-1.5">
         <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
         <Input
           type="search"
           value={f.query}
           onChange={(e) => f.setQuery(e.target.value)}
           placeholder={t('searchRepo')}
-          className="bg-white pl-8"
+          className="h-8 bg-white pl-8"
         />
       </div>
       <ul className="min-h-0 flex-1 overflow-y-auto">
@@ -93,6 +94,6 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
           />
         ))}
       </ul>
-    </Card>
+    </section>
   );
 }

@@ -27,7 +27,7 @@
   "localClean": "Nothing exists only on this machine.",
   "removeLocalConfirm": "Move to Trash",
   "localRemoved": "Moved to Trash",
-  "reposTitle": "Repositories",
+  "reposTitle": "Repos",
   "visPrivate": "Private",
   "visPublic": "Public",
   "tagFork": "Fork",

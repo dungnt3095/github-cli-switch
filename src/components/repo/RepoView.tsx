@@ -1,0 +1,81 @@
+import { CommandList } from '@/components/commands/CommandList';
+import { EmptyState } from '@/components/commands/EmptyState';
+import { GhList } from '@/components/gh/GhList';
+import { GitView } from '@/components/git/GitView';
+import type { Ask } from '@/components/git/types';
+import type { Command } from '@/hooks/useRunner';
+import type { View } from '@/hooks/useView';
+import type { WorkTree } from '@/hooks/useWorkTree';
+import { useI18n } from '@/i18n/useI18n';
+import { api, type Profile, type Repo } from '@/lib/api';
+import type { FolderActions } from './actions';
+import { NotCloned } from './NotCloned';
+import { RepoHeader } from './RepoHeader';
+
+type Props = {
+  repo: Repo | null;
+  folder: string | null;
+  work: WorkTree;
+  view: View;
+  onView: (patch: Partial<View>) => void;
+  login: string | null;
+  profile?: Profile;
+  otherAccount: [string, string] | null;
+  actions: FolderActions;
+  onRun: (command: Command) => void;
+  onCopy: (text: string) => void;
+  ask: Ask;
+  fail: (error: unknown) => void;
+};
+
+export function RepoView({ repo, folder, work, view, onView, login, ...props }: Props) {
+  const { t } = useI18n();
+  const { section } = view;
+  if (!repo) return <EmptyState />;
+
+  const content = () => {
+    if (section === 'commands') {
+      return (
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          {props.otherAccount && (
+            <p className="mb-2 rounded-lg bg-amber-100 p-2 text-xs text-amber-900">
+              {t('otherAccount', ...props.otherAccount)}
+            </p>
+          )}
+          <CommandList repo={repo.fullName} onRun={props.onRun} />
+        </div>
+      );
+    }
+    if (section !== 'git')
+      return login && <GhList key={section} kind={section} repo={repo.fullName} login={login} />;
+    if (!folder) return <NotCloned actions={props.actions} />;
+    return (
+      <GitView
+        key={folder}
+        work={work}
+        tab={view.tab}
+        onTab={(tab) => onView({ tab })}
+        login={login}
+        profile={props.profile}
+        revision={view.revision}
+        onRevision={(revision) => onView({ revision })}
+        selection={view.selection}
+        onSelect={(selection) => onView({ selection })}
+        onCopy={props.onCopy}
+        ask={props.ask}
+      />
+    );
+  };
+
+  return (
+    <>
+      <RepoHeader
+        repo={repo}
+        folder={folder}
+        actions={props.actions}
+        onWeb={() => api.open(repo.url).catch(props.fail)}
+      />
+      {content()}
+    </>
+  );
+}

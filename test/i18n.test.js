@@ -6,7 +6,16 @@ import { test } from 'node:test';
 import ts from 'typescript';
 
 // Tên riêng và lệnh, giống nhau ở mọi ngôn ngữ.
-const allowed = new Set(['GitHub CLI Switch', 'gh:', 'git:', 'gh auth login --web', 'Tiếng Việt', 'English']);
+const allowed = new Set([
+  'GitHub CLI Switch',
+  'gh:',
+  'git:',
+  'gh auth login --web',
+  'GitHub CLI',
+  'Ctrl K',
+  'Tiếng Việt',
+  'English',
+]);
 const attributes = new Set(['title', 'aria-label', 'placeholder', 'alt', 'label']);
 const words = /\p{L}{2,}/u;
 const vietnamese = /[À-ỹ]/;

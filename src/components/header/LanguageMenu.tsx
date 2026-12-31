@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import type { Lang } from '@/i18n/dictionaries';
 import { useI18n } from '@/i18n/useI18n';
-import { chipButton } from './chip';
+const chipButton = 'flex items-center gap-1 rounded-lg p-1.5 hover:bg-white/15 [&>svg]:size-4';
 
 const languages: [Lang, string][] = [
   ['vi', 'Tiếng Việt'],

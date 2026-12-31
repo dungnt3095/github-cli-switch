@@ -1,4 +1,5 @@
 import enAccounts from '@/locales/en/accounts.json';
+import enApp from '@/locales/en/app.json';
 import enCommands from '@/locales/en/commands.json';
 import enCommon from '@/locales/en/common.json';
 import enCreate from '@/locales/en/create.json';
@@ -8,6 +9,7 @@ import enTerminal from '@/locales/en/terminal.json';
 import enUpdate from '@/locales/en/update.json';
 import enWork from '@/locales/en/work.json';
 import viAccounts from '@/locales/vi/accounts.json';
+import viApp from '@/locales/vi/app.json';
 import viCommands from '@/locales/vi/commands.json';
 import viCommon from '@/locales/vi/common.json';
 import viCreate from '@/locales/vi/create.json';
@@ -20,6 +22,7 @@ import viWork from '@/locales/vi/work.json';
 // Bản tiếng Việt là chuẩn: TypeScript bắt bản tiếng Anh phải có đủ mọi khoá.
 const vi = {
   ...viCommon,
+  ...viApp,
   ...viAccounts,
   ...viRepos,
   ...viCommands,
@@ -31,6 +34,7 @@ const vi = {
 };
 const en: typeof vi = {
   ...enCommon,
+  ...enApp,
   ...enAccounts,
   ...enRepos,
   ...enCommands,

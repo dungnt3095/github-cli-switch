@@ -12,13 +12,16 @@ pub struct Change {
     pub path: String,
     /// Tên cũ, khi file được đổi tên.
     pub from: Option<String>,
-    /// M sửa, A thêm, D xoá, R đổi tên, U xung đột, ? chưa theo dõi.
-    pub kind: char,
+    /// Trạng thái phần staged và phần chưa staged: M, A, D, R, U, ? hoặc `.` (không đổi).
+    pub index: char,
+    pub work: char,
 }
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorkStatus {
+    /// Hash của commit đang đứng.
+    pub head: String,
     pub branch: String,
     pub upstream: bool,
     pub ahead: u32,
@@ -31,15 +34,18 @@ pub struct WorkStatus {
 }
 
 fn change(path: &str, from: Option<&str>, xy: &str) -> Change {
-    let kind = xy.chars().find(|c| *c != '.').unwrap_or('M');
-    Change { path: path.into(), from: from.map(String::from), kind }
+    let mut codes = xy.chars();
+    let (index, work) = (codes.next().unwrap_or('.'), codes.next().unwrap_or('.'));
+    Change { path: path.into(), from: from.map(String::from), index, work }
 }
 
 pub(super) fn parse(out: &str, status: &mut WorkStatus) {
     let mut entries = out.split('\0');
     while let Some(entry) = entries.next() {
         let field = |count: usize| entry.splitn(count, ' ').collect::<Vec<_>>();
-        if let Some(head) = entry.strip_prefix("# branch.head ") {
+        if let Some(oid) = entry.strip_prefix("# branch.oid ") {
+            status.head = oid.into();
+        } else if let Some(head) = entry.strip_prefix("# branch.head ") {
             status.branch = head.into();
         } else if entry.starts_with("# branch.upstream ") {
             status.upstream = true;
@@ -48,7 +54,7 @@ pub(super) fn parse(out: &str, status: &mut WorkStatus) {
             status.ahead = numbers.next().unwrap_or(0);
             status.behind = numbers.next().unwrap_or(0);
         } else if let Some(path) = entry.strip_prefix("? ") {
-            status.files.push(change(path, None, "?"));
+            status.files.push(change(path, None, ".?"));
         } else if entry.starts_with("1 ") {
             if let [_, xy, .., path] = field(9)[..] {
                 status.files.push(change(path, None, xy));
@@ -60,7 +66,7 @@ pub(super) fn parse(out: &str, status: &mut WorkStatus) {
             }
         } else if entry.starts_with("u ") {
             if let Some(path) = field(11).last() {
-                status.files.push(change(path, None, "U"));
+                status.files.push(change(path, None, ".U"));
             }
         }
     }
@@ -75,6 +81,7 @@ pub fn status(dir: &Path) -> Result<WorkStatus> {
     let out = git(dir, &["--no-optional-locks", "status", "--porcelain=v2", "--branch", "-z", "-uall"])?;
     let author = Profile { name: config(path, "user.name")?, email: config(path, "user.email")? };
     let mut status = WorkStatus {
+        head: String::new(),
         branch: String::new(),
         upstream: false,
         ahead: 0,

@@ -15,9 +15,9 @@ export function EmptyState() {
       <EmptyArt />
       <h3 className="text-[17px] font-bold">{t('emptyTitle')}</h3>
       <p className="max-w-80 text-muted-foreground">{t('emptyText')}</p>
-      <ul className="mt-5 flex gap-8 text-xs text-muted-foreground">
+      <ul className="mt-5 flex w-full justify-center gap-4 text-xs text-muted-foreground">
         {features.map(([Icon, key]) => (
-          <li key={key} className="flex w-28 flex-col items-center gap-2">
+          <li key={key} className="flex max-w-28 min-w-0 flex-1 flex-col items-center gap-2">
             <span className="grid h-9 w-10 place-items-center rounded-xl bg-secondary text-primary">
               <Icon className="size-4" />
             </span>

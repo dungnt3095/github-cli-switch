@@ -60,11 +60,21 @@ export function useRemove(fail: Fail) {
     }
   };
 
+  /** Xác nhận cho các thao tác xoá khác (stash, tag). */
+  const ask = (next: Omit<Confirm, 'warnings' | 'action'> & { action: () => Promise<unknown> }) =>
+    setRequest({
+      ...next,
+      warnings: [],
+      action: async () => {
+        await next.action();
+      },
+    });
+
   const confirm = async () => {
     const action = request?.action;
     setRequest(null);
     await action?.().catch(fail);
   };
 
-  return { request, account, local, confirm, cancel: () => setRequest(null) };
+  return { request, account, local, ask, confirm, cancel: () => setRequest(null) };
 }

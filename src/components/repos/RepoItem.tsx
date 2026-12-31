@@ -10,7 +10,9 @@ export function RepoItem({ repo, selected, pinned, onSelect, onPin }: Props) {
   const { t } = useI18n();
   const Icon = repo.private ? Lock : Globe;
   const pinLabel = t(pinned ? 'unpin' : 'pin');
+  const [owner, name] = repo.fullName.split('/');
   const tags = [
+    owner,
     t(repo.private ? 'visPrivate' : 'visPublic'),
     repo.fork && t('tagFork'),
     repo.archived && t('tagArchived'),
@@ -19,11 +21,13 @@ export function RepoItem({ repo, selected, pinned, onSelect, onPin }: Props) {
     <li
       className={cn('flex items-center rounded-lg border-b hover:bg-secondary', selected && 'bg-secondary')}
     >
-      <button className="repo flex min-w-0 flex-1 items-center gap-2.5 p-2 text-left" onClick={onSelect}>
+      <button className="repo flex min-w-0 flex-1 items-center gap-2 p-1.5 text-left" onClick={onSelect}>
         <Icon className="size-4 shrink-0 text-muted-foreground" />
         <span className="min-w-0">
-          <span className="block font-medium wrap-anywhere">{repo.fullName}</span>
-          <span className="block text-[11.5px] text-muted-foreground">
+          <span className="block truncate font-medium" title={repo.fullName}>
+            {name}
+          </span>
+          <span className="block truncate text-[11px] text-muted-foreground">
             {tags.filter(Boolean).join(' · ')}
           </span>
         </span>

@@ -1,17 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { api, type WorkStatus } from '@/lib/api';
+import { api, type Refs, type WorkStatus } from '@/lib/api';
 import type { Fail } from './useNotify';
+
+type Found = { dir: string; status?: WorkStatus; refs?: Refs; error?: unknown };
 
 /** Trạng thái git của thư mục, tự làm mới để thấy file vừa sửa. */
 export function useWorkTree(dir: string | null, fail: Fail) {
-  const [found, setFound] = useState<{ dir: string; status?: WorkStatus; error?: unknown } | null>(null);
+  const [found, setFound] = useState<Found | null>(null);
   const [busy, setBusy] = useState(false);
+  /** Tăng sau mỗi lần làm mới bằng tay, để diff và lịch sử đọc lại. */
+  const [version, setVersion] = useState(0);
 
   const refresh = useCallback(async () => {
     if (!dir) return;
     try {
-      setFound({ dir, status: await api.workStatus(dir) });
+      const [status, refs] = await Promise.all([api.workStatus(dir), api.repoRefs(dir)]);
+      setFound({ dir, status, refs });
     } catch (error) {
       setFound({ dir, error });
     }
@@ -29,23 +34,34 @@ export function useWorkTree(dir: string | null, fail: Fail) {
   }, [refresh]);
 
   /** Chạy một thao tác git, báo kết quả rồi đọc lại trạng thái. */
-  const act = async (action: () => Promise<void>, done: string) => {
+  const act = async (action: () => Promise<void>, done?: string) => {
     setBusy(true);
     try {
       await action();
-      toast.success(done);
+      if (done) toast.success(done);
       return true;
     } catch (error) {
       fail(error);
       return false;
     } finally {
       await refresh();
+      setVersion((v) => v + 1);
       setBusy(false);
     }
   };
 
   const current = found?.dir === dir ? found : null;
-  return { status: current?.status, error: current?.error, busy, act, refresh };
+  const reload = () => refresh().then(() => setVersion((v) => v + 1));
+  return {
+    dir,
+    status: current?.status,
+    refs: current?.refs,
+    error: current?.error,
+    busy,
+    version,
+    act,
+    reload,
+  };
 }
 
 export type WorkTree = ReturnType<typeof useWorkTree>;

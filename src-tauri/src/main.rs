@@ -3,7 +3,7 @@
 
 mod commands;
 
-use commands::{accounts, folders, login, terminal, update, work};
+use commands::{accounts, folders, history, login, terminal, update, work};
 use tauri::Manager;
 
 fn main() {
@@ -57,6 +57,14 @@ fn main() {
             folders::prepare_folder,
             work::work_status,
             work::work_diff,
+            work::work_stage,
+            history::history_log,
+            history::commit_files,
+            history::commit_diff,
+            history::repo_refs,
+            history::repo_stash,
+            history::repo_tag,
+            history::gh_items,
             work::work_commit,
             work::work_switch,
             work::work_sync,

@@ -1,16 +1,28 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { WorkStatus } from './types';
+import type { Change, Commit, GhItem, GhKind, Refs, WorkStatus } from './gitTypes';
 
 export type SyncAction = 'fetch' | 'pull' | 'push';
+export type StashAction = 'push' | 'pop' | 'apply' | 'drop';
 
 export const workApi = {
   workStatus: (dir: string) => invoke<WorkStatus>('work_status', { dir }),
-  workDiff: (dir: string, path: string, untracked: boolean) =>
-    invoke<string>('work_diff', { dir, path, untracked }),
-  workCommit: (dir: string, paths: string[], all: boolean, message: string) =>
-    invoke<void>('work_commit', { dir, paths, all, message }),
+  workDiff: (dir: string, path: string, staged: boolean, untracked: boolean) =>
+    invoke<string>('work_diff', { dir, path, staged, untracked }),
+  workStage: (dir: string, paths: string[], staged: boolean) =>
+    invoke<void>('work_stage', { dir, paths, staged }),
+  workCommit: (dir: string, subject: string, body: string, amend: boolean) =>
+    invoke<void>('work_commit', { dir, subject, body, amend }),
   workSwitch: (dir: string, name: string, create: boolean) =>
     invoke<void>('work_switch', { dir, name, create }),
   workSync: (dir: string, action: SyncAction, login: string | null) =>
     invoke<void>('work_sync', { dir, action, login }),
+  historyLog: (dir: string, revision: string) => invoke<Commit[]>('history_log', { dir, revision }),
+  commitFiles: (dir: string, hash: string) => invoke<Change[]>('commit_files', { dir, hash }),
+  commitDiff: (dir: string, hash: string, path: string) => invoke<string>('commit_diff', { dir, hash, path }),
+  repoRefs: (dir: string) => invoke<Refs>('repo_refs', { dir }),
+  repoStash: (dir: string, action: StashAction, index: number, message: string) =>
+    invoke<void>('repo_stash', { dir, action, index, message }),
+  repoTag: (dir: string, name: string, remove: boolean) =>
+    invoke<void>('repo_tag', { dir, name, delete: remove }),
+  ghItems: (kind: GhKind, repo: string, login: string) => invoke<GhItem[]>('gh_items', { kind, repo, login }),
 };

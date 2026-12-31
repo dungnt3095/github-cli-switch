@@ -12,14 +12,14 @@ pub use sync::{switch_branch, sync};
 use crate::process::{exec, run};
 use crate::Result;
 
-const MAX_DIFF: usize = 200_000;
+pub(crate) const MAX_DIFF: usize = 200_000;
 
 fn text(dir: &Path) -> Result<&str> {
     dir.to_str().ok_or_else(|| "E:errBadPath".into())
 }
 
 /// Chạy git trong `dir`, tên file được hiểu đúng nghĩa đen (không phải mẫu glob).
-fn git(dir: &Path, args: &[&str]) -> Result<String> {
+pub(crate) fn git(dir: &Path, args: &[&str]) -> Result<String> {
     run("git", &[&["-C", text(dir)?, "--literal-pathspecs"], args].concat(), None)
 }
 
@@ -27,38 +27,43 @@ fn succeeds(dir: &Path, args: &[&str]) -> Result<bool> {
     Ok(exec("git", &[&["-C", text(dir)?], args].concat(), None)?.code == Some(0))
 }
 
-pub fn diff(dir: &Path, path: &str, untracked: bool) -> Result<String> {
+pub fn diff(dir: &Path, path: &str, staged: bool, untracked: bool) -> Result<String> {
     let out = if untracked {
         // --no-index trả mã 1 khi có khác biệt, nên không dùng `run`.
         let args = ["-C", text(dir)?, "diff", "--no-index", "--", "/dev/null", path];
         exec("git", &args, None)?.stdout
-    } else if succeeds(dir, &["rev-parse", "-q", "--verify", "HEAD"])? {
-        git(dir, &["diff", "HEAD", "--", path])?
+    } else if staged {
+        git(dir, &["diff", "--cached", "-M", "--", path])?
     } else {
-        git(dir, &["diff", "--cached", "--", path])?
+        git(dir, &["diff", "--", path])?
     };
     Ok(out.chars().take(MAX_DIFF).collect())
 }
 
-/// Commit đúng những file đã chọn. `all` nghĩa là người dùng chọn hết.
-pub fn commit(dir: &Path, paths: &[String], all: bool, message: &str) -> Result<()> {
-    let message = message.trim();
-    if message.is_empty() || paths.is_empty() {
-        return Err("E:errNothingToCommit".into());
-    }
-    let selected: Vec<&str> = paths.iter().map(String::as_str).collect();
-    // Đang merge thì git không cho commit một phần.
-    if all || succeeds(dir, &["rev-parse", "-q", "--verify", "MERGE_HEAD"])? {
-        git(dir, &["add", "-A"])?;
-        git(dir, &["commit", "-q", "-m", message])?;
+/// Đưa file vào hoặc bỏ khỏi phần staged.
+pub fn stage(dir: &Path, paths: &[String], staged: bool) -> Result<()> {
+    let paths: Vec<&str> = paths.iter().map(String::as_str).collect();
+    if paths.is_empty() {
         return Ok(());
     }
-    // File đã xoá thì không `add` được; `commit -- <file>` tự ghi nhận việc xoá.
-    let present: Vec<&str> =
-        selected.iter().copied().filter(|p| dir.join(p).symlink_metadata().is_ok()).collect();
-    if !present.is_empty() {
-        git(dir, &[&["add", "-A", "--"], &present[..]].concat())?;
+    let command: &[&str] = if staged { &["add", "-A", "--"] } else { &["reset", "-q", "--"] };
+    git(dir, &[command, &paths[..]].concat())?;
+    Ok(())
+}
+
+/// Commit phần đang staged. `amend` sửa commit cuối.
+pub fn commit(dir: &Path, subject: &str, body: &str, amend: bool) -> Result<()> {
+    let (subject, body) = (subject.trim(), body.trim());
+    if subject.is_empty() {
+        return Err("E:errNothingToCommit".into());
     }
-    git(dir, &[&["commit", "-q", "-m", message, "--"], &selected[..]].concat())?;
+    let mut args = vec!["commit", "-q", "-m", subject];
+    if !body.is_empty() {
+        args.extend(["-m", body]);
+    }
+    if amend {
+        args.push("--amend");
+    }
+    git(dir, &args)?;
     Ok(())
 }

@@ -17,17 +17,6 @@ export type FolderPreview = {
   files: number;
   sensitive: string[];
 };
-export type Change = { path: string; from: string | null; kind: string };
-export type WorkStatus = {
-  branch: string;
-  upstream: boolean;
-  ahead: number;
-  behind: number;
-  files: Change[];
-  branches: string[];
-  remoteBranches: string[];
-  author: Profile;
-};
 export type Update = { version: string; url: string; canInstall: boolean };
 export type Size = { cols: number; rows: number };
 export type RunOptions = Size & {
