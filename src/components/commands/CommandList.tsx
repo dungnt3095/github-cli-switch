@@ -1,6 +1,6 @@
+import { useCommandSearch } from '@/hooks/useCommandSearch';
+import { Box, Heading, Input } from '@/components/common';
 import { Search } from 'lucide-react';
-import { useState } from 'react';
-import { Input } from '@/components/ui/input';
 import { GENERAL_GROUPS, REPO_GROUPS } from '@/data/catalog';
 import type { Command } from '@/hooks/useRunner';
 import { useI18n } from '@/i18n/useI18n';
@@ -8,12 +8,11 @@ import { CommandGroupList } from './CommandGroupList';
 
 export function CommandList({ repo, onRun }: { repo: string; onRun: (command: Command) => void }) {
   const { t } = useI18n();
-  const [search, setSearch] = useState('');
-  const query = search.trim().toLowerCase();
+  const { search, setSearch, query } = useCommandSearch();
 
   return (
     <>
-      <div className="relative mb-2.5">
+      <Box className="relative mb-2.5">
         <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
         <Input
           type="search"
@@ -22,9 +21,11 @@ export function CommandList({ repo, onRun }: { repo: string; onRun: (command: Co
           placeholder={t('searchCommand')}
           className="bg-white pl-8"
         />
-      </div>
+      </Box>
       <CommandGroupList groups={REPO_GROUPS} repo={repo} query={query} open onRun={onRun} />
-      <h4 className="mt-4 mb-1.5 font-bold">{t('generalCommands')}</h4>
+      <Heading as="h4" className="mt-4 mb-1.5">
+        {t('generalCommands')}
+      </Heading>
       <CommandGroupList groups={GENERAL_GROUPS} repo={repo} query={query} open={false} onRun={onRun} />
     </>
   );

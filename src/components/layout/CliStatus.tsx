@@ -1,3 +1,4 @@
+import { Box, Row, Text } from '@/components/common';
 import { cn } from 'cn';
 import { useI18n } from '@/i18n/useI18n';
 import type { State } from '@/lib/api';
@@ -9,16 +10,18 @@ export function CliStatus({ state }: { state: State | null }) {
   const profile = active ? state?.profiles[active] : undefined;
   const mismatch = profile && (profile.name !== state?.git.name || profile.email !== state?.git.email);
   return (
-    <div
-      className="shrink-0 rounded-lg bg-secondary px-2 py-1.5 text-xs"
+    <Box
       title={state ? `git: ${state.git.name} <${state.git.email}>` : undefined}
+      className="shrink-0 rounded-lg bg-secondary px-2 py-1.5 text-xs"
     >
-      <p className="flex items-center gap-1.5">
-        <b>GitHub CLI</b>
-        <span className={cn('size-2 rounded-full', active ? 'bg-emerald-500' : 'bg-gray-400')} />
-        <span className="truncate">{t(state ? (active ? 'connected' : 'notLoggedIn') : 'loading')}</span>
-      </p>
-      {mismatch && <p className="text-amber-700">{t('mismatch')}</p>}
-    </div>
+      <Row as="p" gap={1.5}>
+        <Text as="b">GitHub CLI</Text>
+        <Text as="span" className={cn('size-2 rounded-full', active ? 'bg-emerald-500' : 'bg-gray-400')} />
+        <Text as="span" truncate>
+          {t(state ? (active ? 'connected' : 'notLoggedIn') : 'loading')}
+        </Text>
+      </Row>
+      {mismatch && <Text tone="warning">{t('mismatch')}</Text>}
+    </Box>
   );
 }

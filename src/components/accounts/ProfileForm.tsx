@@ -1,7 +1,7 @@
+import { Box, Button, Flex, Heading, Row, Text } from '@/components/common';
 import { ArrowLeftRight, Info, Mail, Save, Trash2, User } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { Avatar } from '@/components/Avatar';
-import { Button } from '@/components/ui/button';
 import type { Fail } from '@/hooks/useNotify';
 import { useProfileForm } from '@/hooks/useProfileForm';
 import { useI18n } from '@/i18n/useI18n';
@@ -26,14 +26,16 @@ export function ProfileForm({ login, state, onChanged, onCopy, onRemove, fail }:
   };
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl border p-2.5">
-      <div className="flex items-center gap-2.5">
+    <Box as="form" onSubmit={onSubmit} className="rounded-xl border p-2.5">
+      <Row gap={2.5}>
         <Avatar login={login} className="size-9 text-base" />
-        <div className="min-w-0">
-          <h3 className="font-bold wrap-anywhere">{login}</h3>
-          <p className="text-[11.5px] text-muted-foreground">{t('githubAccount')}</p>
-        </div>
-      </div>
+        <Box className="min-w-0">
+          <Heading className="wrap-anywhere">{login}</Heading>
+          <Text tone="muted" className="text-[11.5px]">
+            {t('githubAccount')}
+          </Text>
+        </Box>
+      </Row>
       <ProfileField
         id="name"
         label={t('userName')}
@@ -51,10 +53,10 @@ export function ProfileForm({ login, state, onChanged, onCopy, onRemove, fail }:
         onCopy={onCopy}
       />
       {note && (
-        <p className="mt-2 flex gap-2 rounded-lg bg-secondary p-2 text-xs text-secondary-foreground">
+        <Flex as="p" gap={2} className="mt-2 rounded-lg bg-secondary p-2 text-xs text-secondary-foreground">
           <Info className="size-4 shrink-0" />
           {t(note)}
-        </p>
+        </Flex>
       )}
       <Button type="submit" className="mt-2 w-full">
         <ArrowLeftRight />
@@ -74,6 +76,6 @@ export function ProfileForm({ login, state, onChanged, onCopy, onRemove, fail }:
         <Trash2 />
         {t('removeAccount')}
       </Button>
-    </form>
+    </Box>
   );
 }

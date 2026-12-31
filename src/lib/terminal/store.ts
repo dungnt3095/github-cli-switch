@@ -9,7 +9,14 @@ export type Tab = {
   status: [Key, ...(string | number)[]] | null;
   tone: '' | 'ok' | 'bad';
 };
-export type TerminalState = { open: boolean; current: string; tabs: Tab[]; login: boolean };
+export type TerminalState = {
+  open: boolean;
+  /** Đang mở nhưng thu lại thành một thanh ở đáy. */
+  collapsed: boolean;
+  current: string;
+  tabs: Tab[];
+  login: boolean;
+};
 
 export const newTab = (id: string, kind: Tab['kind'], title = ''): Tab => ({
   id,
@@ -20,7 +27,13 @@ export const newTab = (id: string, kind: Tab['kind'], title = ''): Tab => ({
   tone: '',
 });
 
-let state: TerminalState = { open: false, current: 'gh', tabs: [newTab('gh', 'gh')], login: false };
+let state: TerminalState = {
+  open: false,
+  collapsed: false,
+  current: 'gh',
+  tabs: [newTab('gh', 'gh')],
+  login: false,
+};
 const listeners = new Set<() => void>();
 
 export const terminalStore = {
@@ -40,7 +53,8 @@ export const terminalStore = {
     terminalStore.set({ tabs: state.tabs.map((tab) => (tab.id === id ? { ...tab, ...patch } : tab)) }),
 };
 
-export const showTab = (id: string) => terminalStore.set({ open: true, current: id });
+export const showTab = (id: string) => terminalStore.set({ open: true, collapsed: false, current: id });
+export const toggleCollapsed = () => terminalStore.set({ collapsed: !state.collapsed });
 export const hidePanel = () => terminalStore.set({ open: false });
 
 let report: (error: unknown) => void = console.error;

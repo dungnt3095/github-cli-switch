@@ -1,26 +1,27 @@
+import { useBranchActions } from '@/hooks/useBranchActions';
+import { Button, Text } from '@/components/common';
 import { GitBranch } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { WorkTree } from '@/hooks/useWorkTree';
 import { useI18n } from '@/i18n/useI18n';
-import { api } from '@/lib/api';
 import { NameForm } from './NameForm';
 import { RowList } from './RowList';
 
 export function BranchesView({ work }: { work: WorkTree }) {
   const { t } = useI18n();
   const { status, dir, busy } = work;
+  const { change } = useBranchActions(work);
   if (!status || !dir) return null;
-  const open = (name: string, create: boolean) =>
-    work.act(() => api.workSwitch(dir, name, create), t('switchedBranch', name));
   const row = (name: string, note: string) => ({
     id: `${note}:${name}`,
     title: name,
     note,
     actions:
       name === status.branch ? (
-        <span className="text-xs font-bold text-primary">{t('current')}</span>
+        <Text as="span" size="xs" tone="primary" weight="bold">
+          {t('current')}
+        </Text>
       ) : (
-        <Button variant="outline" size="xs" disabled={busy} onClick={() => open(name, false)}>
+        <Button variant="outline" size="xs" disabled={busy} onClick={() => change(name)}>
           {t('switchTo')}
         </Button>
       ),
@@ -30,7 +31,7 @@ export function BranchesView({ work }: { work: WorkTree }) {
       <NameForm
         placeholder={t('branchName')}
         label={t('createBranch')}
-        onSubmit={(name) => open(name, true)}
+        onSubmit={(name) => change(name, true)}
       />
       <RowList
         icon={GitBranch}

@@ -1,3 +1,4 @@
+import { Grid, PlainButton } from '@/components/common';
 import { cn } from 'cn';
 import { CircleDot, GitBranch, GitPullRequest, Play, SquareTerminal, Tag } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
@@ -16,9 +17,9 @@ const items = [
 export function NavList({ section, onSection }: { section: Section; onSection: (s: Section) => void }) {
   const { t } = useI18n();
   return (
-    <nav className="grid shrink-0 grid-cols-1 gap-0.5 border-t pt-1.5">
+    <Grid as="nav" cols={1} gap={0.5} className="shrink-0 border-t pt-1.5">
       {items.map(([id, Icon, label]) => (
-        <button
+        <PlainButton
           key={id}
           id={`nav-${id}`}
           aria-current={section === id ? 'page' : undefined}
@@ -30,8 +31,8 @@ export function NavList({ section, onSection }: { section: Section; onSection: (
         >
           <Icon className="size-4" />
           {t(label)}
-        </button>
+        </PlainButton>
       ))}
-    </nav>
+    </Grid>
   );
 }

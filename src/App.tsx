@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useAppController } from '@/hooks/useAppController';
+import { Col, Grid } from '@/components/common';
 import { Dialogs } from '@/components/dialogs/Dialogs';
 import { AccountActions } from '@/components/layout/AccountActions';
 import { AccountSwitcher } from '@/components/layout/AccountSwitcher';
@@ -7,58 +8,30 @@ import { NavList } from '@/components/layout/NavList';
 import { SearchPalette } from '@/components/layout/SearchPalette';
 import { SettingsDialog } from '@/components/layout/SettingsDialog';
 import { TitleBar } from '@/components/layout/TitleBar';
-import type { FolderActions } from '@/components/repo/actions';
 import { RepoView } from '@/components/repo/RepoView';
 import { ReposPane } from '@/components/repos/ReposPane';
 import { TerminalPanel } from '@/components/terminal/TerminalPanel';
 import { Toaster } from '@/components/ui/sonner';
-import { useAccounts } from '@/hooks/useAccounts';
-import { useClone } from '@/hooks/useClone';
-import { useCreateRepo } from '@/hooks/useCreateRepo';
-import { useFolder } from '@/hooks/useFolder';
-import { useNotify } from '@/hooks/useNotify';
-import { useRemove } from '@/hooks/useRemove';
-import { useRunner } from '@/hooks/useRunner';
-import { useShortcut } from '@/hooks/useShortcut';
-import { useView } from '@/hooks/useView';
-import { useWorkTree } from '@/hooks/useWorkTree';
-import { api } from '@/lib/api';
-import { openShell } from '@/lib/terminal/shell';
 
 export function App() {
-  const { fail, copy } = useNotify();
-  const accounts = useAccounts(fail);
-  const { state, selected, active, repo } = accounts;
-  const { folder, choose, refresh } = useFolder(repo?.fullName ?? null, fail);
-  const work = useWorkTree(folder, fail);
-  const { view, change } = useView(repo?.fullName ?? null);
-  const runner = useRunner({ fail, reload: accounts.reload, load: accounts.load });
-  const clone = useClone(fail, refresh);
-  const remove = useRemove(fail);
-  const create = useCreateRepo(fail, accounts.reload);
-  const [dialog, setDialog] = useState<'search' | 'settings' | null>(null);
-  useShortcut('k', () => setDialog('search'));
-  const profile = selected ? state?.profiles[selected] : undefined;
-
-  const actions: FolderActions = {
-    onOpen: (dir) => api.openFolder(dir).catch(fail),
-    onVscode: (dir) => api.openVscode(dir).catch(fail),
-    onShell: openShell,
-    onRemove: (dir) => repo && remove.local(repo.fullName, dir, refresh),
-    onClone: () => repo && selected && clone.prepare(repo.fullName, selected, profile),
-    onChoose: choose,
-  };
+  const app = useAppController();
+  const { accounts, state, selected, repo, folder, work, view, change, profile, fail, copy } = app;
+  const { actions, clone, create, dialog, remove, runner, setDialog } = app;
 
   return (
-    <div className="flex h-full flex-col">
+    <Col className="h-full">
       <TitleBar
         onSearch={() => setDialog('search')}
         onSettings={() => setDialog('settings')}
         onReload={() => accounts.reload().then(work.reload)}
         fail={fail}
       />
-      <main className="grid min-h-0 flex-1 grid-cols-[232px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-2 p-2">
-        <aside className="flex min-h-0 flex-col gap-2 rounded-2xl bg-card p-2 shadow-sm">
+      <Grid
+        as="main"
+        gap={2}
+        className="min-h-0 flex-1 grid-cols-[232px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] p-2"
+      >
+        <Col as="aside" gap={2} className="min-h-0 rounded-2xl bg-card p-2 shadow-sm">
           <AccountSwitcher
             accounts={state?.accounts ?? []}
             selected={selected}
@@ -85,8 +58,8 @@ export function App() {
           />
           <NavList section={view.section} onSection={(section) => change({ section })} />
           <CliStatus state={state} />
-        </aside>
-        <section className="flex min-h-0 min-w-0 flex-col gap-2 rounded-2xl bg-card p-3 shadow-sm">
+        </Col>
+        <Col as="section" gap={2} className="min-h-0 min-w-0 rounded-2xl bg-card p-3 shadow-sm">
           <RepoView
             key={repo?.fullName}
             repo={repo}
@@ -96,15 +69,15 @@ export function App() {
             onView={change}
             login={selected}
             profile={profile}
-            otherAccount={selected && active && selected !== active ? [selected, active] : null}
+            otherAccount={app.otherAccount}
             actions={actions}
             onRun={(command) => runner.prepare(command, selected, folder)}
             onCopy={copy}
             ask={remove.ask}
             fail={fail}
           />
-        </section>
-      </main>
+        </Col>
+      </Grid>
       {dialog === 'search' && (
         <SearchPalette
           repos={accounts.repos.list}
@@ -128,6 +101,6 @@ export function App() {
       <Dialogs runner={runner} clone={clone} remove={remove} create={create} fail={fail} />
       <TerminalPanel fail={fail} />
       <Toaster position="bottom-right" />
-    </div>
+    </Col>
   );
 }

@@ -1,3 +1,4 @@
+import { Flex, PlainButton, Text } from '@/components/common';
 import { cn } from 'cn';
 import { Archive, Cloud, GitBranch, History, Tag } from 'lucide-react';
 import type { WorkTree } from '@/hooks/useWorkTree';
@@ -40,9 +41,9 @@ export function GitView({ tab, onTab, ask, ...props }: Props) {
   const { work, onCopy } = props;
   return (
     <>
-      <div role="tablist" className="flex shrink-0 gap-1 overflow-x-auto border-b pb-1.5">
+      <Flex gap={1} role="tablist" className="shrink-0 overflow-x-auto border-b pb-1.5">
         {tabs.map(([id, Icon, label]) => (
-          <button
+          <PlainButton
             key={id}
             id={`tab-${id}`}
             role="tab"
@@ -55,11 +56,13 @@ export function GitView({ tab, onTab, ask, ...props }: Props) {
           >
             <Icon className="size-4" />
             {t(label)}
-          </button>
+          </PlainButton>
         ))}
-      </div>
+      </Flex>
       {work.error ? (
-        <p className="selectable text-destructive">{errorText(t, work.error)}</p>
+        <Text tone="danger" className="selectable">
+          {errorText(t, work.error)}
+        </Text>
       ) : tab === 'history' ? (
         <HistoryView {...props} onStashTab={() => onTab('stash')} />
       ) : tab === 'branches' ? (

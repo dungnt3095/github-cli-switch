@@ -1,3 +1,4 @@
+import { Box, Checkbox, Grid, Row, Text } from '@/components/common';
 import { errorText } from '@/i18n/translate';
 import { useI18n } from '@/i18n/useI18n';
 import type { useFolderPreview } from '@/hooks/useFolderPreview';
@@ -12,30 +13,49 @@ type Props = {
 
 export function FolderSummary({ result, accepted, profile, onAccept }: Props) {
   const { t } = useI18n();
-  if (!result) return <p className="text-xs text-muted-foreground">{t('checkingFolder')}</p>;
-  if (!result.preview) return <p className="text-xs text-destructive">{errorText(t, result.error)}</p>;
+  if (!result)
+    return (
+      <Text size="xs" tone="muted">
+        {t('checkingFolder')}
+      </Text>
+    );
+  if (!result.preview)
+    return (
+      <Text size="xs" tone="danger">
+        {errorText(t, result.error)}
+      </Text>
+    );
   const { hasRemote, hasCommits, files, sensitive } = result.preview;
-  if (hasRemote) return <p className="text-xs text-destructive">{t('errHasRemote')}</p>;
+  if (hasRemote)
+    return (
+      <Text size="xs" tone="danger">
+        {t('errHasRemote')}
+      </Text>
+    );
   return (
-    <div className="grid gap-2 text-xs">
-      <p className="rounded-lg bg-secondary p-2">{hasCommits ? t('willPush') : t('willCommit', files)}</p>
-      {!hasCommits && profile && <p>{t('author', `${profile.name} <${profile.email}>`)}</p>}
-      {!hasCommits && !profile && <p className="text-destructive">{t('errNoIdentity')}</p>}
-      {hasCommits && files > 0 && <p className="text-amber-800">{t('notPushed', files)}</p>}
+    <Grid gap={2} className="text-xs">
+      <Text className="rounded-lg bg-secondary p-2">
+        {hasCommits ? t('willPush') : t('willCommit', files)}
+      </Text>
+      {!hasCommits && profile && <Text>{t('author', `${profile.name} <${profile.email}>`)}</Text>}
+      {!hasCommits && !profile && <Text tone="danger">{t('errNoIdentity')}</Text>}
+      {hasCommits && files > 0 && <Text className="text-amber-800">{t('notPushed', files)}</Text>}
       {sensitive.length > 0 && (
-        <div className="rounded-lg bg-amber-100 p-2 text-amber-900">
-          <p>{t('secretFiles')}</p>
-          <ul className="selectable my-1 max-h-20 overflow-y-auto font-mono">
+        <Box className="rounded-lg bg-amber-100 p-2 text-amber-900">
+          <Text>{t('secretFiles')}</Text>
+          <Box as="ul" className="selectable my-1 max-h-20 overflow-y-auto font-mono">
             {sensitive.map((file) => (
-              <li key={file}>{file}</li>
+              <Box as="li" key={file}>
+                {file}
+              </Box>
             ))}
-          </ul>
-          <label className="flex items-center gap-2 font-semibold">
-            <input type="checkbox" checked={accepted} onChange={(e) => onAccept(e.target.checked)} />
+          </Box>
+          <Row as="label" gap={2} className="font-semibold">
+            <Checkbox checked={accepted} onChange={(e) => onAccept(e.target.checked)} />
             {t('secretConfirm')}
-          </label>
-        </div>
+          </Row>
+        </Box>
       )}
-    </div>
+    </Grid>
   );
 }

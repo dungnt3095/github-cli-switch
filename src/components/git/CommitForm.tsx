@@ -1,55 +1,36 @@
+import { useCommitForm } from '@/hooks/useCommitForm';
+import { Button, Checkbox, Col, Heading, Input, PlainButton, Row, Text, TextArea } from '@/components/common';
 import { Check } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
 import { Avatar } from '@/components/Avatar';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import type { WorkTree } from '@/hooks/useWorkTree';
 import { useI18n } from '@/i18n/useI18n';
-import { api, type Commit, type Profile, type WorkStatus } from '@/lib/api';
+import type { Commit, Profile, WorkStatus } from '@/lib/api';
 
 type Props = { work: WorkTree; status: WorkStatus; login: string | null; profile?: Profile; last?: Commit };
 
 export function CommitForm({ work, status, login, profile, last }: Props) {
   const { t } = useI18n();
-  const [subject, setSubject] = useState('');
-  const [body, setBody] = useState('');
-  const [amend, setAmend] = useState(false);
-  const staged = status.files.filter((f) => f.index !== '.').length;
-  const { author } = status;
-  const differs = profile && (profile.name !== author.name || profile.email !== author.email);
-
-  const toggleAmend = (on: boolean) => {
-    setAmend(on);
-    // Sửa commit cuối thì điền sẵn nội dung cũ.
-    setSubject(on && last ? last.subject : '');
-    setBody(on && last ? last.body : '');
-  };
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (await work.act(() => api.workCommit(work.dir!, subject, body, amend), t('committed')))
-      toggleAmend(false);
-  };
+  const form = useCommitForm({ work, status, profile, last });
+  const { subject, body, amend, staged, author, differs } = form;
 
   return (
-    <form
-      onSubmit={submit}
-      className="flex min-h-0 flex-col gap-1.5 overflow-y-auto rounded-lg border bg-white p-2"
-    >
-      <div className="flex items-center justify-between">
-        <h3 className="font-bold">{t('commitInfo')}</h3>
-        <label className="flex items-center gap-1.5 text-xs">
-          <input
+    <Col as="form" gap={1.5} panel onSubmit={form.submit} className="min-h-0 overflow-y-auto p-2">
+      <Row justify="between">
+        <Heading>{t('commitInfo')}</Heading>
+        <Row as="label" gap={1.5} className="text-xs">
+          <Checkbox
             id="amend"
-            type="checkbox"
             checked={amend}
             disabled={!last}
-            onChange={(e) => toggleAmend(e.target.checked)}
+            onChange={(e) => form.toggleAmend(e.target.checked)}
           />
           {t('amend')}
-        </label>
-      </div>
+        </Row>
+      </Row>
       {amend && status.upstream && status.ahead === 0 && (
-        <p className="text-xs text-amber-700">{t('amendPushed')}</p>
+        <Text size="xs" tone="warning">
+          {t('amendPushed')}
+        </Text>
       )}
       <Input
         id="commit-message"
@@ -58,41 +39,35 @@ export function CommitForm({ work, status, login, profile, last }: Props) {
         placeholder={t('commitMessage')}
         className="h-8 shrink-0"
         value={subject}
-        onChange={(e) => setSubject(e.target.value)}
+        onChange={(e) => form.setSubject(e.target.value)}
       />
-      <textarea
+      <TextArea
         className="min-h-12 flex-1 resize-none rounded-md border p-2 select-text"
         placeholder={t('commitBody')}
         aria-label={t('commitBody')}
         value={body}
-        onChange={(e) => setBody(e.target.value)}
+        onChange={(e) => form.setBody(e.target.value)}
       />
-      <div className="flex items-center gap-2">
+      <Row gap={2}>
         {login && <Avatar login={login} className="size-6 text-[10px]" />}
-        <p className="min-w-0 flex-1 text-xs">
-          <span className="block truncate" title={`${author.name} <${author.email}>`}>
+        <Text size="xs" className="min-w-0 flex-1">
+          <Text as="span" truncate title={`${author.name} <${author.email}>`} className="block">
             {author.name ? `${author.name} <${author.email}>` : t('noAuthor')}
-          </span>
-          {differs && (
-            <button
-              type="button"
+          </Text>
+          {differs && profile && (
+            <PlainButton
               className="block max-w-full truncate font-semibold text-primary underline"
-              onClick={() => work.act(() => api.setIdentity(work.dir!, profile), t('saved'))}
+              onClick={form.applyProfile}
             >
               {t('useProfile', `${profile.name} <${profile.email}>`)}
-            </button>
+            </PlainButton>
           )}
-        </p>
-        <Button
-          id="commit"
-          type="submit"
-          size="sm"
-          disabled={work.busy || !subject.trim() || (!amend && staged === 0)}
-        >
+        </Text>
+        <Button id="commit" type="submit" size="sm" disabled={form.disabled}>
           <Check />
           {t('commitButton', staged)}
         </Button>
-      </div>
-    </form>
+      </Row>
+    </Col>
   );
 }

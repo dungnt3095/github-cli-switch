@@ -12,5 +12,7 @@
   "closeTab": "Đóng tab",
   "resizeTerminal": "Kéo để đổi độ cao, bấm đúp để phóng to",
   "finished": "✓ Lệnh đã chạy xong.",
-  "finishedFailed": "✗ Lệnh dừng với mã lỗi {0}."
+  "finishedFailed": "✗ Lệnh dừng với mã lỗi {0}.",
+  "collapseTerminal": "Thu gọn terminal",
+  "expandTerminal": "Mở rộng terminal"
 }

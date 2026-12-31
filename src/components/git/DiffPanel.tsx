@@ -1,3 +1,4 @@
+import { Row, Select, Text } from '@/components/common';
 import { FileCode } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
 import type { WorkTree } from '@/hooks/useWorkTree';
@@ -8,39 +9,54 @@ import type { Selection } from './types';
 export function DiffPanel({ work, selection }: { work: WorkTree; selection: Selection | null }) {
   const { t } = useI18n();
   const { files, path, setPath, diff } = useDiff(work, selection);
-  if (!selection) return <p className="m-auto p-4 text-center text-muted-foreground">{t('pickDiff')}</p>;
+  if (!selection)
+    return (
+      <Text tone="muted" className="m-auto p-4 text-center">
+        {t('pickDiff')}
+      </Text>
+    );
 
   return (
     <>
-      <div className="flex shrink-0 items-center gap-2 border-b px-2 py-1.5">
+      <Row gap={2} className="shrink-0 border-b px-2 py-1.5">
         <FileCode className="size-4 shrink-0 text-primary" />
         {selection.type === 'commit' ? (
-          <select
+          <Select
             id="commit-file"
             aria-label={t('changedFiles')}
             className="min-w-0 flex-1 rounded-md border bg-white px-1 py-0.5 text-xs"
             value={path}
+            options={files.map((f) => [f.path, `${f.index} · ${f.path}`])}
             onChange={(e) => setPath(e.target.value)}
-          >
-            {files.map((f) => (
-              <option key={f.path} value={f.path}>
-                {f.index} · {f.path}
-              </option>
-            ))}
-          </select>
+          />
         ) : (
-          <span className="selectable min-w-0 flex-1 truncate text-xs font-semibold">{path}</span>
+          <Text as="span" truncate size="xs" weight="semibold" className="selectable min-w-0 flex-1">
+            {path}
+          </Text>
         )}
         {diff && (
           <>
-            <span className="rounded bg-emerald-100 px-1.5 text-xs font-bold text-emerald-700">
+            <Text
+              as="span"
+              size="xs"
+              weight="bold"
+              className="rounded bg-emerald-100 px-1.5 text-emerald-700"
+            >
               +{diff.added}
-            </span>
-            <span className="rounded bg-red-100 px-1.5 text-xs font-bold text-red-700">-{diff.removed}</span>
+            </Text>
+            <Text as="span" size="xs" weight="bold" className="rounded bg-red-100 px-1.5 text-red-700">
+              -{diff.removed}
+            </Text>
           </>
         )}
-      </div>
-      {!diff ? <p className="p-3 text-xs">{t('loading')}</p> : <DiffLines lines={diff.lines} />}
+      </Row>
+      {!diff ? (
+        <Text size="xs" className="p-3">
+          {t('loading')}
+        </Text>
+      ) : (
+        <DiffLines lines={diff.lines} />
+      )}
     </>
   );
 }

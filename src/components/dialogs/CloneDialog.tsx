@@ -1,7 +1,7 @@
+import { useCloneForm } from '@/hooks/useCloneForm';
+import { Button, Grid, Input, Label } from '@/components/common';
 import { Download } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
 import { FolderInput } from '@/components/FolderInput';
-import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -10,8 +10,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import type { CloneRequest } from '@/hooks/useClone';
 import type { Fail } from '@/hooks/useNotify';
 import { useI18n } from '@/i18n/useI18n';
@@ -25,13 +23,8 @@ type Props = {
 
 export function CloneDialog({ request, onClose, onClone, fail }: Props) {
   const { t } = useI18n();
-  const [parent, setParent] = useState(request.parent);
-  const [name, setName] = useState(request.repo.split('/')[1]);
+  const { parent, setParent, name, setName, submit } = useCloneForm(request, onClone);
   const { login, profile } = request;
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    onClone(parent, name);
-  };
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -42,7 +35,7 @@ export function CloneDialog({ request, onClose, onClone, fail }: Props) {
             {profile ? t('cloneNote', login, profile.name, profile.email) : t('cloneNoteNoProfile', login)}
           </DialogDescription>
         </DialogHeader>
-        <form id="clone-form" onSubmit={submit} className="grid min-w-0 gap-2.5">
+        <Grid as="form" gap={2.5} id="clone-form" onSubmit={submit} className="min-w-0">
           <Label htmlFor="clone-parent">{t('cloneParent')}</Label>
           <FolderInput id="clone-parent" value={parent} onChange={setParent} fail={fail} required />
           <Label htmlFor="clone-name">{t('cloneName')}</Label>
@@ -62,7 +55,7 @@ export function CloneDialog({ request, onClose, onClone, fail }: Props) {
               {t('clone')}
             </Button>
           </DialogFooter>
-        </form>
+        </Grid>
       </DialogContent>
     </Dialog>
   );

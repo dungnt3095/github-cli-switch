@@ -1,15 +1,15 @@
+import { Button, Flex, Grid, Text } from '@/components/common';
 import { Download, Folder } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/useI18n';
 import type { FolderActions } from './actions';
 
 export function NotCloned({ actions }: { actions: FolderActions }) {
   const { t } = useI18n();
   return (
-    <div className="m-auto grid justify-items-center gap-3 text-center">
+    <Grid gap={3} className="m-auto justify-items-center text-center">
       <Download className="size-10 text-primary" />
-      <p>{t('notCloned')}</p>
-      <div className="flex flex-wrap justify-center gap-2">
+      <Text>{t('notCloned')}</Text>
+      <Flex wrap justify="center" gap={2}>
         <Button id="clone" onClick={actions.onClone}>
           <Download />
           {t('clone')}
@@ -18,7 +18,7 @@ export function NotCloned({ actions }: { actions: FolderActions }) {
           <Folder />
           {t('chooseExisting')}
         </Button>
-      </div>
-    </div>
+      </Flex>
+    </Grid>
   );
 }

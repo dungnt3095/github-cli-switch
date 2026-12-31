@@ -1,3 +1,4 @@
+import { Col } from '@/components/common';
 import { Archive, Check, CloudDownload, FileDiff, GitBranch, Tag } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
 import type { Refs, WorkStatus } from '@/lib/api';
@@ -27,7 +28,7 @@ export function RefTree({ status, refs, revision, onRevision, onSwitch, onStash 
     />
   );
   return (
-    <div className="flex min-h-0 flex-col gap-2 overflow-y-auto pr-1 text-xs max-[1150px]:hidden">
+    <Col gap={2} className="min-h-0 overflow-y-auto pr-1 text-xs max-[1150px]:hidden">
       <TreeSection title={t('workspace')}>
         <TreeRow icon={FileDiff} label={t('tabChanges')} suffix={status.files.length || null} />
         <TreeRow
@@ -59,6 +60,6 @@ export function RefTree({ status, refs, revision, onRevision, onSwitch, onStash 
           <TreeRow key={r.name} icon={CloudDownload} label={r.name} title={r.url} />
         ))}
       </TreeSection>
-    </div>
+    </Col>
   );
 }

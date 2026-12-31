@@ -1,6 +1,8 @@
+import { useStaging } from '@/hooks/useStaging';
+import { Box, Heading, Text } from '@/components/common';
 import { useI18n } from '@/i18n/useI18n';
 import type { WorkTree } from '@/hooks/useWorkTree';
-import { api, type Change, type WorkStatus } from '@/lib/api';
+import type { Change, WorkStatus } from '@/lib/api';
 import { ChangeGroup } from './ChangeGroup';
 import type { Selection } from './types';
 
@@ -13,17 +15,7 @@ type Props = {
 
 export function ChangesPanel({ work, status, selection, onSelect }: Props) {
   const { t } = useI18n();
-  const staged = status.files.filter((f) => f.index !== '.');
-  const unstaged = status.files.filter((f) => f.work !== '.');
-  // Đổi tên thì bỏ staged phải kèm cả tên cũ.
-  const stage = (files: Change[], value: boolean) =>
-    work.act(() =>
-      api.workStage(
-        work.dir!,
-        files.flatMap((f) => (f.from && !value ? [f.path, f.from] : [f.path])),
-        value,
-      ),
-    );
+  const { staged, unstaged, stage } = useStaging(work, status);
   const group = (isStaged: boolean, files: Change[]) => (
     <ChangeGroup
       title={t(isStaged ? 'stagedFiles' : 'unstagedFiles', files.length)}
@@ -36,13 +28,17 @@ export function ChangesPanel({ work, status, selection, onSelect }: Props) {
     />
   );
   return (
-    <div className="min-h-0 overflow-y-auto rounded-lg border bg-white p-2">
-      <h3 className="font-bold">
+    <Box panel className="min-h-0 overflow-y-auto p-2">
+      <Heading>
         {t('tabChanges')} ({status.files.length})
-      </h3>
-      {status.files.length === 0 && <p className="py-2 text-muted-foreground">{t('noChanges')}</p>}
+      </Heading>
+      {status.files.length === 0 && (
+        <Text tone="muted" className="py-2">
+          {t('noChanges')}
+        </Text>
+      )}
       {staged.length > 0 && group(true, staged)}
       {unstaged.length > 0 && group(false, unstaged)}
-    </div>
+    </Box>
   );
 }

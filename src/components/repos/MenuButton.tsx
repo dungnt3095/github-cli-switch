@@ -1,5 +1,5 @@
+import { Button } from '@/components/common';
 import { Check, type LucideIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,

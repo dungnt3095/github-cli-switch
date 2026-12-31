@@ -1,6 +1,6 @@
+import { Box, Button, PlainButton, Row, Text } from '@/components/common';
 import { ChevronDown, ChevronRight, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/useI18n';
 import { api, type GhItem, type GhKind } from '@/lib/api';
 import { ago } from '@/lib/time';
@@ -17,26 +17,28 @@ export function GhRow({ kind, item, repo, login }: Props) {
   const state = stateKeys[item.state];
 
   return (
-    <li className="border-b py-2">
-      <div className="flex items-center gap-2">
-        <button
+    <Box as="li" className="border-b py-2">
+      <Row gap={2}>
+        <PlainButton
           className="run flex min-w-0 flex-1 items-center gap-2 text-left disabled:cursor-default"
           disabled={!expandable}
           aria-expanded={expandable ? open : undefined}
           onClick={() => setOpen(!open)}
         >
           {expandable && <Chevron className="size-4 shrink-0" />}
-          <span className="min-w-0 flex-1">
-            <span className="block truncate font-medium">{item.title}</span>
-            <span className="block truncate text-xs text-muted-foreground">
+          <Text as="span" className="min-w-0 flex-1">
+            <Text as="span" truncate weight="medium" className="block">
+              {item.title}
+            </Text>
+            <Text as="span" truncate size="xs" tone="muted" className="block">
               {item.meta} {item.date && `· ${ago(Date.parse(item.date) / 1000, lang)}`}
-            </span>
-          </span>
-        </button>
+            </Text>
+          </Text>
+        </PlainButton>
         {item.state && (
-          <span className={`rounded bg-secondary px-1.5 text-xs ${tone(item.state)}`}>
+          <Text as="span" className={`rounded bg-secondary px-1.5 text-xs ${tone(item.state)}`}>
             {state ? t(state) : item.state}
-          </span>
+          </Text>
         )}
         <Button
           variant="outline"
@@ -47,7 +49,7 @@ export function GhRow({ kind, item, repo, login }: Props) {
         >
           <ExternalLink />
         </Button>
-      </div>
+      </Row>
       {open && (
         <RunJobs
           repo={repo}
@@ -57,6 +59,6 @@ export function GhRow({ kind, item, repo, login }: Props) {
           failed={item.state === 'failure'}
         />
       )}
-    </li>
+    </Box>
   );
 }

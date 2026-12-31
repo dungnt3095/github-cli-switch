@@ -1,3 +1,4 @@
+import { Text } from '@/components/common';
 import { ProfileForm } from '@/components/accounts/ProfileForm';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { Fail } from '@/hooks/useNotify';
@@ -35,7 +36,7 @@ export function SettingsDialog({ login, state, onClose, onRemove, ...form }: Pro
             {...form}
           />
         ) : (
-          <p className="text-muted-foreground">{t('notLoggedIn')}</p>
+          <Text tone="muted">{t('notLoggedIn')}</Text>
         )}
       </DialogContent>
     </Dialog>

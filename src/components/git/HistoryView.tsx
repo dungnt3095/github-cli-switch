@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { useHistory } from '@/hooks/useHistory';
+import { Col, Grid, Text } from '@/components/common';
+import { useHistoryView } from '@/hooks/useHistoryView';
 import type { WorkTree } from '@/hooks/useWorkTree';
 import { useI18n } from '@/i18n/useI18n';
-import { api, type Profile } from '@/lib/api';
+import type { Profile } from '@/lib/api';
 import { ChangesPanel } from './ChangesPanel';
 import { CommitForm } from './CommitForm';
 import { CommitList } from './CommitList';
@@ -35,27 +35,20 @@ export function HistoryView({
   onCopy,
 }: Props) {
   const { t } = useI18n();
-  const [query, setQuery] = useState('');
-  const [graph, setGraph] = useState(true);
-  const commits = useHistory(work, revision);
+  const { query, setQuery, graph, toggleGraph, commits, last, switchBranch } = useHistoryView(work, revision);
   const { status, refs } = work;
-  if (!status || !refs) return <p className="text-muted-foreground">{t('loading')}</p>;
-  // Đổi nội dung commit cuối chỉ đúng khi đang xem đúng commit HEAD.
-  const last = commits.find((c) => c.hash === status.head);
-
+  if (!status || !refs) return <Text tone="muted">{t('loading')}</Text>;
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[170px_minmax(0,1fr)] gap-2 max-[1150px]:grid-cols-1">
+    <Grid gap={2} className="min-h-0 flex-1 grid-cols-[170px_minmax(0,1fr)] max-[1150px]:grid-cols-1">
       <RefTree
         status={status}
         refs={refs}
         revision={revision}
         onRevision={onRevision}
-        onSwitch={(branch) =>
-          work.act(() => api.workSwitch(work.dir!, branch, false), t('switchedBranch', branch))
-        }
+        onSwitch={switchBranch}
         onStash={onStashTab}
       />
-      <div className="flex min-h-0 min-w-0 flex-col gap-2">
+      <Col gap={2} className="min-h-0 min-w-0">
         <HistoryBar
           work={work}
           status={status}
@@ -63,10 +56,10 @@ export function HistoryView({
           query={query}
           onQuery={setQuery}
           graph={graph}
-          onGraph={() => setGraph(!graph)}
+          onGraph={toggleGraph}
         />
-        <div className="grid min-h-0 flex-[3] grid-cols-2 gap-2">
-          <div className="flex min-h-0 flex-col rounded-lg border bg-white">
+        <Grid cols={2} gap={2} className="min-h-0 flex-[3]">
+          <Col panel className="min-h-0">
             <CommitList
               commits={commits}
               query={query}
@@ -75,16 +68,16 @@ export function HistoryView({
               onSelect={(hash) => onSelect({ type: 'commit', hash })}
               onCopy={onCopy}
             />
-          </div>
-          <div className="flex min-h-0 min-w-0 flex-col rounded-lg border bg-white">
+          </Col>
+          <Col panel className="min-h-0 min-w-0">
             <DiffPanel work={work} selection={selection} />
-          </div>
-        </div>
-        <div className="grid min-h-0 flex-[2] grid-cols-2 gap-2">
+          </Col>
+        </Grid>
+        <Grid cols={2} gap={2} className="min-h-0 flex-[2]">
           <ChangesPanel work={work} status={status} selection={selection} onSelect={onSelect} />
           <CommitForm work={work} status={status} login={login} profile={profile} last={last} />
-        </div>
-      </div>
-    </div>
+        </Grid>
+      </Col>
+    </Grid>
   );
 }

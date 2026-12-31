@@ -1,7 +1,5 @@
+import { Box, Button, Flex, Input, Label } from '@/components/common';
 import { Copy, type LucideIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { useI18n } from '@/i18n/useI18n';
 
 type Props = {
@@ -17,12 +15,12 @@ export function ProfileField({ id, label, icon: Icon, value, onChange, onCopy }:
   const { t } = useI18n();
   const copyLabel = `${t('copy')} ${label}`;
   return (
-    <div className="mt-2">
+    <Box className="mt-2">
       <Label htmlFor={id} className="mb-1 text-xs text-muted-foreground">
         <Icon className="size-4" />
         {label}
       </Label>
-      <div className="flex rounded-md border bg-white focus-within:border-ring">
+      <Flex className="rounded-md border bg-white focus-within:border-ring">
         <Input
           id={id}
           value={value}
@@ -40,7 +38,7 @@ export function ProfileField({ id, label, icon: Icon, value, onChange, onCopy }:
         >
           <Copy />
         </Button>
-      </div>
-    </div>
+      </Flex>
+    </Box>
   );
 }

@@ -1,5 +1,5 @@
+import { Button } from '@/components/common';
 import { Cloud } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { WorkTree } from '@/hooks/useWorkTree';
 import { useI18n } from '@/i18n/useI18n';
 import { RowList } from './RowList';

@@ -1,10 +1,10 @@
+import { useCommandRows } from '@/hooks/useCommandRows';
+import { Box, Button, Details, Row, Text } from '@/components/common';
 import { cn } from 'cn';
 import { ChevronRight, Play } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { CommandGroup } from '@/data/catalog';
 import type { Command } from '@/hooks/useRunner';
 import { useI18n } from '@/i18n/useI18n';
-import { fill } from '@/lib/template.js';
 
 type Props = {
   groups: CommandGroup[];
@@ -15,31 +15,34 @@ type Props = {
 };
 
 export function CommandGroupList({ groups, repo, query, open, onRun }: Props) {
-  const { t, lang } = useI18n();
-  return groups.map((group) => {
-    const rows = group.items
-      .map((c) => ({ cmd: fill(c.cmd, repo, lang), desc: fill(c[lang], repo), danger: Boolean(c.danger) }))
-      .filter((c) => `${group.title[lang]} ${c.cmd} ${c.desc}`.toLowerCase().includes(query));
-    if (!rows.length) return null;
+  const { t } = useI18n();
+  const found = useCommandRows(groups, repo, query);
+  return found.map(({ key, title, rows }) => {
     return (
       // Đổi từ khoá thì mở hết nhóm có kết quả.
-      <details key={`${group.title.en}-${Boolean(query)}`} open={open || Boolean(query)} className="group">
-        <summary className="flex cursor-pointer list-none items-center gap-1 py-1.5 font-semibold">
-          <ChevronRight className="size-4 group-open:rotate-90" />
-          {group.title[lang]} ({rows.length})
-        </summary>
+      <Details
+        key={`${key}-${Boolean(query)}`}
+        open={open || Boolean(query)}
+        className="group"
+        summaryClassName="flex cursor-pointer list-none items-center gap-1 py-1.5 font-semibold"
+        summary={
+          <>
+            <ChevronRight className="size-4 group-open:rotate-90" />
+            {title} ({rows.length})
+          </>
+        }
+      >
         {rows.map((c) => (
-          <div
-            key={c.cmd}
-            className="mb-1.5 flex items-center justify-between gap-3 rounded-lg border bg-white px-3 py-2"
-          >
-            <div className="min-w-0">
-              <code className="text-[12.5px] wrap-anywhere">{c.cmd}</code>
-              <p className={cn('mt-0.5 text-[12.5px] text-muted-foreground', c.danger && 'text-destructive')}>
+          <Row justify="between" gap={3} panel key={c.cmd} className="mb-1.5 px-3 py-2">
+            <Box className="min-w-0">
+              <Text as="code" className="text-[12.5px] wrap-anywhere">
+                {c.cmd}
+              </Text>
+              <Text tone="muted" className={cn('mt-0.5 text-[12.5px]', c.danger && 'text-destructive')}>
                 {c.danger && '⚠ '}
                 {c.desc}
-              </p>
-            </div>
+              </Text>
+            </Box>
             <Button
               variant="outline"
               size="sm"
@@ -50,9 +53,9 @@ export function CommandGroupList({ groups, repo, query, open, onRun }: Props) {
               <Play />
               {t('run')}
             </Button>
-          </div>
+          </Row>
         ))}
-      </details>
+      </Details>
     );
   });
 }

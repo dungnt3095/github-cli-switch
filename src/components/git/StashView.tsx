@@ -1,8 +1,8 @@
+import { useStashActions } from '@/hooks/useStashActions';
+import { Button } from '@/components/common';
 import { Archive } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { WorkTree } from '@/hooks/useWorkTree';
 import { useI18n } from '@/i18n/useI18n';
-import { api, type StashAction } from '@/lib/api';
 import { NameForm } from './NameForm';
 import { RowList } from './RowList';
 import type { Ask } from './types';
@@ -10,11 +10,8 @@ import type { Ask } from './types';
 export function StashView({ work, ask }: { work: WorkTree; ask: Ask }) {
   const { t } = useI18n();
   const { refs, dir, busy } = work;
+  const { run, drop } = useStashActions(work, ask);
   if (!refs || !dir) return null;
-  const run = (action: StashAction, index: number, message = '') =>
-    work.act(() => api.repoStash(dir, action, index, message), t('stashDone'));
-  const drop = (index: number, message: string) =>
-    ask({ title: t('dropStashTitle'), text: message, confirm: t('drop'), action: () => run('drop', index) });
   return (
     <>
       <NameForm

@@ -1,7 +1,6 @@
+import { Box, Button, Col, Flex, Input, Row, Text } from '@/components/common';
 import { ArrowDownUp, Filter, Plus, Search } from 'lucide-react';
 import { BookMarked } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { useI18n } from '@/i18n/useI18n';
 import type { Repo } from '@/lib/api';
 import { MenuButton } from './MenuButton';
@@ -32,18 +31,20 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
   ];
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col border-t pt-1.5">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="flex min-w-0 items-center gap-1.5 font-bold">
+    <Col as="section" className="min-h-0 flex-1 border-t pt-1.5">
+      <Row justify="between" gap={2}>
+        <Row as="h2" gap={1.5} className="min-w-0 font-bold">
           <BookMarked className="size-4 shrink-0" />
-          <span className="truncate">{t('reposTitle')}</span>
+          <Text as="span" truncate>
+            {t('reposTitle')}
+          </Text>
           {list.length > 0 && (
-            <span className="font-normal text-muted-foreground">
+            <Text as="span" tone="muted" className="font-normal">
               ({f.shown.length === list.length ? list.length : `${f.shown.length}/${list.length}`})
-            </span>
+            </Text>
           )}
-        </h2>
-        <div className="flex shrink-0 gap-1.5">
+        </Row>
+        <Flex gap={1.5} className="shrink-0">
           <Button
             id="create-repo"
             size="icon-sm"
@@ -68,9 +69,9 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
             value={f.sort}
             onChange={f.setSort}
           />
-        </div>
-      </div>
-      <div className="relative my-1.5">
+        </Flex>
+      </Row>
+      <Box className="relative my-1.5">
         <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
         <Input
           type="search"
@@ -79,10 +80,18 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
           placeholder={t('searchRepo')}
           className="h-8 bg-white pl-8"
         />
-      </div>
-      <ul className="min-h-0 flex-1 overflow-y-auto">
-        {loading && <li className="p-2 text-muted-foreground">{t('loadingRepos')}</li>}
-        {error && <li className="selectable p-2 text-destructive">{error}</li>}
+      </Box>
+      <Box as="ul" className="min-h-0 flex-1 overflow-y-auto">
+        {loading && (
+          <Box as="li" className="p-2 text-muted-foreground">
+            {t('loadingRepos')}
+          </Box>
+        )}
+        {error && (
+          <Box as="li" className="selectable p-2 text-destructive">
+            {error}
+          </Box>
+        )}
         {f.shown.map((r) => (
           <RepoItem
             key={r.fullName}
@@ -93,7 +102,7 @@ export function ReposPane({ repos: { list, loading, error }, selected, onSelect,
             onPin={() => f.toggleFavorite(r.fullName)}
           />
         ))}
-      </ul>
-    </section>
+      </Box>
+    </Col>
   );
 }

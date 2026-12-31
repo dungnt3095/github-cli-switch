@@ -1,3 +1,4 @@
+import { Box, Button, Row, Text } from '@/components/common';
 import {
   BookMarked,
   Code,
@@ -9,7 +10,6 @@ import {
   SquareTerminal,
 } from 'lucide-react';
 import type { FolderActions } from '@/components/repo/actions';
-import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,22 +26,22 @@ export function RepoHeader({ repo, folder, actions, onWeb }: Props) {
   const [owner, name] = repo.fullName.split('/');
   const Visibility = repo.private ? Lock : Globe;
   return (
-    <div className="flex shrink-0 flex-wrap items-center gap-2">
+    <Row wrap gap={2} className="shrink-0">
       <BookMarked className="size-6 text-primary" />
-      <div className="min-w-0 flex-1 basis-64">
-        <h2 className="selectable flex items-center gap-2 text-base">
-          <span className="truncate">
-            {owner} / <b>{name}</b>
-          </span>
-          <span className="flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 text-[11px] text-primary">
+      <Box className="min-w-0 flex-1 basis-64">
+        <Row as="h2" gap={2} className="selectable text-base">
+          <Text as="span" truncate>
+            {owner} / <Text as="b">{name}</Text>
+          </Text>
+          <Row as="span" gap={1} className="rounded-md bg-secondary px-1.5 py-0.5 text-[11px] text-primary">
             <Visibility className="size-3" />
             {t(repo.private ? 'visPrivate' : 'visPublic')}
-          </span>
-        </h2>
-        <p className="selectable truncate text-xs text-muted-foreground" title={folder ?? undefined}>
+          </Row>
+        </Row>
+        <Text truncate size="xs" tone="muted" title={folder ?? undefined} className="selectable">
           {folder ?? (repo.description || t('noDescription'))}
-        </p>
-      </div>
+        </Text>
+      </Box>
       {folder && (
         <>
           <Button id="vscode" variant="outline" size="sm" onClick={() => actions.onVscode(folder)}>
@@ -82,6 +82,6 @@ export function RepoHeader({ repo, folder, actions, onWeb }: Props) {
           )}
         </DropdownMenuContent>
       </DropdownMenu>
-    </div>
+    </Row>
   );
 }

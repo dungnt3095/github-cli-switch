@@ -1,5 +1,5 @@
+import { Box, Button } from '@/components/common';
 import { Trash2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -23,11 +23,13 @@ export function ConfirmDialog({ request, onClose, onConfirm }: Props) {
           <DialogDescription className="selectable wrap-anywhere">{request.text}</DialogDescription>
         </DialogHeader>
         {request.warnings.length > 0 && (
-          <ul className="rounded-lg bg-amber-100 p-2 text-xs text-amber-900">
+          <Box as="ul" className="rounded-lg bg-amber-100 p-2 text-xs text-amber-900">
             {request.warnings.map((warning) => (
-              <li key={warning}>{warning}</li>
+              <Box as="li" key={warning}>
+                {warning}
+              </Box>
             ))}
-          </ul>
+          </Box>
         )}
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>

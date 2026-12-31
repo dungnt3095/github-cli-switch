@@ -1,6 +1,6 @@
+import { Button, PlainButton, Row, Text } from '@/components/common';
 import { cn } from 'cn';
 import { Globe, Lock, Star } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/useI18n';
 import type { Repo } from '@/lib/api';
 
@@ -18,20 +18,18 @@ export function RepoItem({ repo, selected, pinned, onSelect, onPin }: Props) {
     repo.archived && t('tagArchived'),
   ];
   return (
-    <li
-      className={cn('flex items-center rounded-lg border-b hover:bg-secondary', selected && 'bg-secondary')}
-    >
-      <button className="repo flex min-w-0 flex-1 items-center gap-2 p-1.5 text-left" onClick={onSelect}>
+    <Row as="li" className={cn('rounded-lg border-b hover:bg-secondary', selected && 'bg-secondary')}>
+      <PlainButton className="repo flex min-w-0 flex-1 items-center gap-2 p-1.5 text-left" onClick={onSelect}>
         <Icon className="size-4 shrink-0 text-muted-foreground" />
-        <span className="min-w-0">
-          <span className="block truncate font-medium" title={repo.fullName}>
+        <Text as="span" className="min-w-0">
+          <Text as="span" truncate weight="medium" title={repo.fullName} className="block">
             {name}
-          </span>
-          <span className="block truncate text-[11px] text-muted-foreground">
+          </Text>
+          <Text as="span" truncate size="small" tone="muted" className="block">
             {tags.filter(Boolean).join(' · ')}
-          </span>
-        </span>
-      </button>
+          </Text>
+        </Text>
+      </PlainButton>
       <Button
         variant="ghost"
         size="icon-sm"
@@ -42,6 +40,6 @@ export function RepoItem({ repo, selected, pinned, onSelect, onPin }: Props) {
       >
         <Star className={pinned ? 'fill-amber-400 text-amber-500' : 'text-muted-foreground'} />
       </Button>
-    </li>
+    </Row>
   );
 }

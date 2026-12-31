@@ -12,5 +12,7 @@
   "closeTab": "Close tab",
   "resizeTerminal": "Drag to resize, double-click to maximise",
   "finished": "✓ Command finished.",
-  "finishedFailed": "✗ Command stopped with exit code {0}."
+  "finishedFailed": "✗ Command stopped with exit code {0}.",
+  "collapseTerminal": "Minimize terminal",
+  "expandTerminal": "Expand terminal"
 }

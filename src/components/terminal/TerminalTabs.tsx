@@ -1,3 +1,4 @@
+import { PlainButton, Row } from '@/components/common';
 import { cn } from 'cn';
 import { Plus, X } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
@@ -9,16 +10,17 @@ const folderName = (dir: string) => dir.split(/[\\/]/).filter(Boolean).pop() ?? 
 export function TerminalTabs({ tabs, current }: { tabs: Tab[]; current: string }) {
   const { t } = useI18n();
   return (
-    <div role="tablist" className="flex min-w-0 items-center gap-1 overflow-x-auto">
+    <Row gap={1} role="tablist" className="min-w-0 overflow-x-auto">
       {tabs.map((tab) => (
-        <span
+        <Row
+          as="span"
           key={tab.id}
           className={cn(
-            'flex shrink-0 items-center rounded-md',
+            'shrink-0 rounded-md',
             tab.id === current ? 'bg-white text-[#2e2566]' : 'bg-white/10',
           )}
         >
-          <button
+          <PlainButton
             role="tab"
             aria-selected={tab.id === current}
             title={tab.title || undefined}
@@ -26,27 +28,27 @@ export function TerminalTabs({ tabs, current }: { tabs: Tab[]; current: string }
             onClick={() => showTab(tab.id)}
           >
             {tab.kind === 'gh' ? t('tabGh') : folderName(tab.title)}
-          </button>
+          </PlainButton>
           {tab.kind === 'shell' && (
-            <button
+            <PlainButton
               className="pr-1.5"
               title={t('closeTab')}
               aria-label={`${t('closeTab')}: ${tab.title}`}
               onClick={() => closeShell(tab.id)}
             >
               <X className="size-3.5" />
-            </button>
+            </PlainButton>
           )}
-        </span>
+        </Row>
       ))}
-      <button
+      <PlainButton
         className="rounded-md p-1 hover:bg-white/15"
         title={t('newTerminal')}
         aria-label={t('newTerminal')}
         onClick={() => openShell(null)}
       >
         <Plus className="size-4" />
-      </button>
-    </div>
+      </PlainButton>
+    </Row>
   );
 }

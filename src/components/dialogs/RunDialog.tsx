@@ -1,7 +1,7 @@
+import { useRunForm } from '@/hooks/useRunForm';
+import { Button, Grid, Input, Label, Text } from '@/components/common';
 import { Play } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
 import { FolderInput } from '@/components/FolderInput';
-import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -10,12 +10,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import type { Fail } from '@/hooks/useNotify';
 import type { RunRequest } from '@/hooks/useRunner';
 import { useI18n } from '@/i18n/useI18n';
-import { placeholders, toArgv } from '@/lib/template.js';
 
 type Props = {
   request: RunRequest;
@@ -26,13 +23,7 @@ type Props = {
 
 export function RunDialog({ request, onClose, onRun, fail }: Props) {
   const { t } = useI18n();
-  const [values, setValues] = useState<Record<string, string>>({});
-  const [cwd, setCwd] = useState(request.cwd);
-  const argv = toArgv(request.cmd, Object.fromEntries(Object.entries(values).filter(([, v]) => v)));
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    onRun(argv, cwd);
-  };
+  const { fields, values, setValue, cwd, setCwd, argv, submit } = useRunForm(request, onRun);
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -43,27 +34,27 @@ export function RunDialog({ request, onClose, onRun, fail }: Props) {
           </DialogTitle>
           <DialogDescription>{request.desc}</DialogDescription>
         </DialogHeader>
-        <form id="run-form" onSubmit={submit} className="grid min-w-0 gap-2.5">
-          {placeholders(request.cmd).map((p, i) => (
-            <div key={p} className="grid gap-1">
+        <Grid as="form" gap={2.5} id="run-form" onSubmit={submit} className="min-w-0">
+          {fields.map((p, i) => (
+            <Grid gap={1} key={p}>
               <Label htmlFor={`arg-${i}`}>{p.slice(1, -1)}</Label>
               <Input
                 id={`arg-${i}`}
                 required
                 autoComplete="off"
                 value={values[p] ?? ''}
-                onChange={(e) => setValues({ ...values, [p]: e.target.value })}
+                onChange={(e) => setValue(p, e.target.value)}
               />
-            </div>
+            </Grid>
           ))}
           <Label htmlFor="run-cwd">{t('runIn')}</Label>
           <FolderInput id="run-cwd" value={cwd} onChange={setCwd} fail={fail} />
-          <p className="rounded-lg bg-secondary p-2 text-xs">
+          <Text size="xs" className="rounded-lg bg-secondary p-2">
             {request.login ? t('runAs', request.login) : t('runAsActive')}
-          </p>
-          <code className="rounded-lg bg-[#16122f] px-3 py-2 wrap-anywhere text-[#e9e6ff]">
+          </Text>
+          <Text as="code" className="rounded-lg bg-[#16122f] px-3 py-2 wrap-anywhere text-[#e9e6ff]">
             {argv.join(' ')}
-          </code>
+          </Text>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>
               {t('cancel')}
@@ -73,7 +64,7 @@ export function RunDialog({ request, onClose, onRun, fail }: Props) {
               {t('run')}
             </Button>
           </DialogFooter>
-        </form>
+        </Grid>
       </DialogContent>
     </Dialog>
   );

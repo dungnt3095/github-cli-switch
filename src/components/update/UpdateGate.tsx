@@ -1,7 +1,7 @@
+import { Button, Col, Flex, Grid, Heading, Text } from '@/components/common';
 import { Download, ExternalLink, Loader2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { WindowButtons } from '@/components/header/WindowButtons';
-import { Button } from '@/components/ui/button';
 import { useUpdate } from '@/hooks/useUpdate';
 import { errorText } from '@/i18n/translate';
 import { useI18n } from '@/i18n/useI18n';
@@ -13,14 +13,16 @@ export function UpdateGate({ children }: { children: ReactNode }) {
   if (!update) return children;
 
   return (
-    <div className="flex h-full flex-col bg-linear-to-br from-[#1d1843] via-[#2e2566] to-[#4a389c] text-white">
-      <div className="flex justify-end p-3" data-tauri-drag-region>
+    <Col className="h-full bg-linear-to-br from-[#1d1843] via-[#2e2566] to-[#4a389c] text-white">
+      <Flex justify="end" data-tauri-drag-region className="p-3">
         <WindowButtons fail={fail} />
-      </div>
-      <main className="m-auto grid max-w-md justify-items-center gap-3 px-6 pb-16 text-center">
+      </Flex>
+      <Grid as="main" gap={3} className="m-auto max-w-md justify-items-center px-6 pb-16 text-center">
         <Download className="size-12" />
-        <h1 className="text-xl font-bold">{t('updateTitle', update.version)}</h1>
-        <p className="opacity-80">{t(update.canInstall ? 'updateText' : 'updateManualText')}</p>
+        <Heading as="h1" className="text-xl">
+          {t('updateTitle', update.version)}
+        </Heading>
+        <Text className="opacity-80">{t(update.canInstall ? 'updateText' : 'updateManualText')}</Text>
         {update.canInstall && (
           <Button id="update" size="lg" disabled={busy} onClick={install}>
             {busy ? <Loader2 className="animate-spin" /> : <Download />}
@@ -33,8 +35,12 @@ export function UpdateGate({ children }: { children: ReactNode }) {
             {t('updatePage')}
           </Button>
         )}
-        {error !== null && <p className="selectable text-sm text-amber-200">{errorText(t, error)}</p>}
-      </main>
-    </div>
+        {error !== null && (
+          <Text size="sm" className="selectable text-amber-200">
+            {errorText(t, error)}
+          </Text>
+        )}
+      </Grid>
+    </Col>
   );
 }

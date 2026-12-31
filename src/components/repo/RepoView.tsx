@@ -1,3 +1,4 @@
+import { Box, Text } from '@/components/common';
 import { CommandList } from '@/components/commands/CommandList';
 import { EmptyState } from '@/components/commands/EmptyState';
 import { GhList } from '@/components/gh/GhList';
@@ -36,14 +37,14 @@ export function RepoView({ repo, folder, work, view, onView, login, ...props }: 
   const content = () => {
     if (section === 'commands') {
       return (
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <Box className="min-h-0 flex-1 overflow-y-auto">
           {props.otherAccount && (
-            <p className="mb-2 rounded-lg bg-amber-100 p-2 text-xs text-amber-900">
+            <Text size="xs" className="mb-2 rounded-lg bg-amber-100 p-2 text-amber-900">
               {t('otherAccount', ...props.otherAccount)}
-            </p>
+            </Text>
           )}
           <CommandList repo={repo.fullName} onRun={props.onRun} />
-        </div>
+        </Box>
       );
     }
     if (section !== 'git')
