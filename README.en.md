@@ -9,7 +9,7 @@ A desktop app for switching between GitHub accounts and managing repositories wi
 - **Multiple accounts:** sign in inside the app, switch with one click, keep a separate `user.name` / `user.email` per account, remove an account from the machine.
 - **Repositories:** search, filter, pin; clone into a folder you choose; open the folder or open it in VS Code; delete a clone (moved to the trash, with a warning about unpushed work).
 - **Work on code:** commit history with a branch graph, line-numbered diffs, stage/commit/amend, branches, stashes, tags, remotes, fetch/pull/push.
-- **GitHub:** browse the repository's pull requests, issues, Actions runs and releases.
+- **GitHub:** browse pull requests, issues and releases; follow each step of an Actions run and read its failed log.
 - **Quick search:** Ctrl+K finds repositories, branches and commits.
 - **Create repositories:** create an empty one, or publish a folder from your machine. The app shows how many files will be pushed and warns about files that look like secrets (`.env`, private keys...).
 - **gh commands:** a described command list, pre-filled with the selected repository, run inside the app.

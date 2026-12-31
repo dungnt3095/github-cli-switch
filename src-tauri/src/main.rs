@@ -65,6 +65,7 @@ fn main() {
             history::repo_stash,
             history::repo_tag,
             history::gh_items,
+            history::gh_jobs,
             work::work_commit,
             work::work_switch,
             work::work_sync,

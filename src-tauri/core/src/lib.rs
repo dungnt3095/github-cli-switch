@@ -2,6 +2,7 @@
 //! Lỗi của app có dạng "E:khoá|chi tiết" để giao diện dịch ra ngôn ngữ đang chọn.
 pub mod accounts;
 pub mod gh_list;
+pub mod gh_run;
 pub mod git;
 pub mod history;
 pub mod local;

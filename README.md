@@ -9,7 +9,7 @@
 - **Nhiều tài khoản:** đăng nhập ngay trong app, chuyển tài khoản bằng một nút, lưu `user.name` / `user.email` riêng cho từng tài khoản, xoá tài khoản khỏi máy.
 - **Repository:** tìm, lọc, ghim; clone về thư mục tự chọn; mở thư mục, mở bằng VS Code; xoá bản clone (chuyển vào Thùng rác, có cảnh báo nếu còn thay đổi chưa push).
 - **Làm việc với code:** lịch sử commit kèm đồ thị nhánh, diff có số dòng, stage/commit/amend, nhánh, stash, tag, remote, fetch/pull/push.
-- **GitHub:** xem Pull Request, Issue, Actions và Release của repo.
+- **GitHub:** xem Pull Request, Issue, Release; theo dõi từng bước của một lượt chạy Actions và xem log lỗi.
 - **Tìm nhanh:** Ctrl+K để tìm repo, nhánh, commit.
 - **Tạo repo mới:** tạo repo trống, hoặc đưa một thư mục có sẵn trên máy lên GitHub. App báo trước số file sẽ đẩy và cảnh báo file trông như chứa bí mật (`.env`, khoá riêng...).
 - **Lệnh gh:** danh sách lệnh kèm mô tả, điền sẵn repo đang chọn, chạy ngay trong app.

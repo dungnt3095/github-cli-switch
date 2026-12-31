@@ -28,4 +28,6 @@ export type Refs = {
   remotes: { name: string; url: string }[];
 };
 export type GhKind = 'pulls' | 'issues' | 'actions' | 'releases';
-export type GhItem = { title: string; meta: string; state: string; date: string; url: string };
+export type GhStep = { name: string; status: string; conclusion: string };
+export type GhJob = GhStep & { steps: GhStep[] };
+export type GhItem = { id: number; title: string; meta: string; state: string; date: string; url: string };

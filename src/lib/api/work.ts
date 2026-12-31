@@ -1,5 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { Change, Commit, GhItem, GhKind, Refs, WorkStatus } from './gitTypes';
+import type { Change, Commit, GhItem, GhJob, GhKind, Refs, WorkStatus } from './gitTypes';
 
 export type SyncAction = 'fetch' | 'pull' | 'push';
 export type StashAction = 'push' | 'pop' | 'apply' | 'drop';
@@ -25,4 +25,5 @@ export const workApi = {
   repoTag: (dir: string, name: string, remove: boolean) =>
     invoke<void>('repo_tag', { dir, name, delete: remove }),
   ghItems: (kind: GhKind, repo: string, login: string) => invoke<GhItem[]>('gh_items', { kind, repo, login }),
+  ghJobs: (repo: string, id: number, login: string) => invoke<GhJob[]>('gh_jobs', { repo, id, login }),
 };

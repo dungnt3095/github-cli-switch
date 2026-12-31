@@ -52,5 +52,16 @@
   "commitBody": "Mô tả chi tiết (tuỳ chọn)...",
   "commitButton": "Commit ({0})",
   "switchAccount": "Chuyển sang",
-  "editProfile": "Sửa tên, email"
+  "editProfile": "Sửa tên, email",
+  "failedLog": "Xem log lỗi",
+  "stateSuccess": "Thành công",
+  "stateFailure": "Lỗi",
+  "stateCancelled": "Đã huỷ",
+  "stateSkipped": "Bỏ qua",
+  "stateRunning": "Đang chạy",
+  "stateQueued": "Đang chờ",
+  "stateOpen": "Đang mở",
+  "stateClosed": "Đã đóng",
+  "stateMerged": "Đã merge",
+  "stateDraft": "Nháp"
 }

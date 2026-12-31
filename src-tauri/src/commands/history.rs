@@ -1,6 +1,7 @@
 use std::path::PathBuf;
 
 use switch_core::gh_list::{self, Item};
+use switch_core::gh_run::{self, Job};
 use switch_core::history::{self, Commit, Refs};
 use switch_core::work::Change;
 use switch_core::Result;
@@ -40,4 +41,9 @@ pub async fn repo_tag(dir: PathBuf, name: String, delete: bool) -> Result<()> {
 #[tauri::command]
 pub async fn gh_items(kind: String, repo: String, login: String) -> Result<Vec<Item>> {
     blocking(move || gh_list::list(&kind, &repo, &login)).await
+}
+
+#[tauri::command]
+pub async fn gh_jobs(repo: String, id: u64, login: String) -> Result<Vec<Job>> {
+    blocking(move || gh_run::jobs(&repo, id, &login)).await
 }

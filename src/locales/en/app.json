@@ -52,5 +52,16 @@
   "commitBody": "Details (optional)...",
   "commitButton": "Commit ({0})",
   "switchAccount": "Switch",
-  "editProfile": "Edit name, email"
+  "editProfile": "Edit name, email",
+  "failedLog": "View failed log",
+  "stateSuccess": "Success",
+  "stateFailure": "Failed",
+  "stateCancelled": "Cancelled",
+  "stateSkipped": "Skipped",
+  "stateRunning": "Running",
+  "stateQueued": "Queued",
+  "stateOpen": "Open",
+  "stateClosed": "Closed",
+  "stateMerged": "Merged",
+  "stateDraft": "Draft"
 }

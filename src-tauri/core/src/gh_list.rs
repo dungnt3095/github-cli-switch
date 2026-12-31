@@ -7,6 +7,8 @@ use crate::{accounts, Result};
 
 #[derive(Debug, Serialize)]
 pub struct Item {
+    /// Mã lượt chạy, chỉ có với Actions.
+    pub id: u64,
     pub title: String,
     pub meta: String,
     pub state: String,
@@ -23,6 +25,7 @@ fn item(kind: &str, repo: &str, v: &Value) -> Item {
     let author = v["author"]["login"].as_str().unwrap_or_default();
     match kind {
         "actions" => Item {
+            id: v["databaseId"].as_u64().unwrap_or(0),
             title: text(v, "displayTitle"),
             meta: text(v, "workflowName"),
             state: Some(text(v, "conclusion")).filter(|c| !c.is_empty()).unwrap_or_else(|| text(v, "status")),
@@ -30,6 +33,7 @@ fn item(kind: &str, repo: &str, v: &Value) -> Item {
             url: text(v, "url"),
         },
         "releases" => Item {
+            id: 0,
             title: text(v, "name"),
             meta: text(v, "tagName"),
             state: if v["isDraft"] == true { "draft".into() } else { String::new() },
@@ -37,6 +41,7 @@ fn item(kind: &str, repo: &str, v: &Value) -> Item {
             url: format!("https://github.com/{repo}/releases/tag/{}", text(v, "tagName")),
         },
         _ => Item {
+            id: 0,
             title: text(v, "title"),
             meta: format!("#{number} · {author}"),
             state: text(v, "state").to_lowercase(),
@@ -55,7 +60,7 @@ pub fn list(kind: &str, repo: &str, login: &str) -> Result<Vec<Item>> {
     let (command, fields) = match kind {
         "pulls" => ("pr", "number,title,state,author,updatedAt,url"),
         "issues" => ("issue", "number,title,state,author,updatedAt,url"),
-        "actions" => ("run", "displayTitle,workflowName,status,conclusion,createdAt,url"),
+        "actions" => ("run", "databaseId,displayTitle,workflowName,status,conclusion,createdAt,url"),
         "releases" => ("release", "name,tagName,isDraft,createdAt"),
         _ => return Err("E:errBadAction".into()),
     };
